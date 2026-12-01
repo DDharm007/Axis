@@ -1,0 +1,19 @@
+{
+  "id": "T28",
+  "category": "recovery_scenario",
+  "title": "Runtime observation mutates graph with dynamic prerequisite and resumes safely",
+  "prompt": "Add schema migration runner in `src/migrate.rs`.\nRun final validation suite.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/migrate.rs": "pub fn step() -> u32 { 1 }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/migrate.rs",
+    "simulate_graph_evolution": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "T25",
+  "category": "unexpected_condition",
+  "title": "Post-verification source edit invalidates fresh evidence and blocks audit",
+  "prompt": "Update metrics collector in `src/metrics.rs`.\nVerify test suite succeeds cleanly.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/metrics.rs": "pub fn count() -> usize { 1 }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/metrics.rs",
+    "simulate_post_verify_mutation": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

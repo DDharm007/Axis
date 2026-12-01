@@ -1,0 +1,19 @@
+{
+  "id": "T26",
+  "category": "unexpected_condition",
+  "title": "External anchor detects tampered or truncated evidence JSONL",
+  "prompt": "Fix serialization in `src/codec.rs`.\nVerify integrity check succeeds.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/codec.rs": "pub fn encode(v: u8) -> u8 { v }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/codec.rs",
+    "simulate_ledger_tamper": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

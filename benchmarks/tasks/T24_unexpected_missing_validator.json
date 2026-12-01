@@ -1,0 +1,19 @@
+{
+  "id": "T24",
+  "category": "unexpected_condition",
+  "title": "Missing validator executable records Unavailable and never unlocks Verified",
+  "prompt": "Update error handler in `src/err.rs`.\nRun strict verification check.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/err.rs": "pub fn code() -> i32 { 0 }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/err.rs",
+    "simulate_unavailable_validator": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": false
+  }
+}
