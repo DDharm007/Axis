@@ -1,0 +1,47 @@
+{
+  "SessionStart": [
+    {
+      "type": "command",
+      "command": "axis hook --host antigravity session-start",
+      "timeout": 15
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "write_to_file|write_file|edit_file|replace_file_content|multi_replace_file_content|run_command",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "axis hook --host antigravity pre-tool",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "view_file|read_file|list_dir|grep_search|find_by_name|write_to_file|write_file|edit_file|replace_file_content|multi_replace_file_content|run_command",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "axis hook --host antigravity post-tool",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "PostInvocation": [
+    {
+      "type": "command",
+      "command": "axis hook --host antigravity post-invocation",
+      "timeout": 15
+    }
+  ],
+  "Stop": [
+    {
+      "type": "command",
+      "command": "axis hook --host antigravity stop",
+      "timeout": 60
+    }
+  ]
+}
