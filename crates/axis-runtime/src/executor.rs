@@ -1,0 +1,234 @@
+use crate::scheduler::{node_prerequisites, ready_nodes, refresh_readiness};
+use crate::state_machine::RuntimeEngine;
+use axis_core::{
+    sha256_canonical, AxisError, EvidenceFreshness, ExecutionMode, ExecutionNode,
+    GraphMutationKind, LifecyclePhase, NodeId, NodeKind, NodeState, ReqId, Result, RunId,
+    TransitionPermit, UnifiedGraph, VerifId,
+};
+use chrono::Utc;
+use serde::{Deserialize, Serialize};
+
+/// Scoped contract handed to the host coding agent or local executor for one graph node.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaskContract {
+    pub run_id: RunId,
+    pub node_id: NodeId,
+    pub kind: NodeKind,
+    pub mode: ExecutionMode,
+    pub title: String,
+    pub description: String,
+    pub allowed_scope: Vec<String>,
+    pub forbidden_scope: Vec<String>,
+    pub req_ids: Vec<ReqId>,
+    pub context_paths: Vec<String>,
+    pub verification_ids: Vec<VerifId>,
+    pub max_retries: u32,
+    pub contract_sha256: String,
+}
+
+impl TaskContract {
+    pub fn from_node(
+        run_id: &RunId,
+        mode: ExecutionMode,
+        graph: &UnifiedGraph,
+        node: &ExecutionNode,
+    ) -> Result<Self> {
+        let context_paths: Vec<String> = node
+            .context_ids
+            .iter()
+            .filter_map(|cid| graph.context_items.get(cid).map(|c| c.path.clone()))
+            .collect();
+        let mut contract = Self {
+            run_id: run_id.clone(),
+            node_id: node.id.clone(),
+            kind: node.kind,
+            mode,
+            title: node.title.clone(),
+            description: node.description.clone(),
+            allowed_scope: node.allowed_scope.clone(),
+            forbidden_scope: node.forbidden_scope.clone(),
+            req_ids: node.req_ids.clone(),
+            context_paths,
+            verification_ids: node.verification_ids.clone(),
+            max_retries: node.max_retries,
+            contract_sha256: String::new(),
+        };
+        contract.contract_sha256 = sha256_canonical(&contract)?;
+        Ok(contract)
+    }
+}
+
+/// High-level execution orchestrator scheduling DAG tasks, enforcing contracts, and persisting checkpoints.
+pub struct ExecutionCoordinator {
+    pub runtime: RuntimeEngine,
+}
+
+impl ExecutionCoordinator {
+    pub fn new(runtime: RuntimeEngine) -> Self {
+        Self { runtime }
+    }
+
+    /// Refresh readiness on the latest graph and return the next runnable `TaskContract` (if any).
+    pub async fn next_task(&self, run_id: &RunId) -> Result<Option<TaskContract>> {
+        let run = self.runtime.store.get_run(run_id).await?;
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        let promoted = refresh_readiness(&mut graph);
+        if !promoted.is_empty() {
+            graph.version += 1;
+            graph.created_at = Utc::now();
+            self.runtime
+                .store
+                .save_graph_snapshot(&graph, None, "scheduler promoted ready nodes")
+                .await?;
+        }
+
+        let ready = ready_nodes(&graph);
+        let Some(next_id) = ready.into_iter().next() else {
+            return Ok(None);
+        };
+        let node = &graph.execution_nodes[&next_id];
+        Ok(Some(TaskContract::from_node(
+            &run.id, run.mode, &graph, node,
+        )?))
+    }
+
+    /// Transition a ready (or dependency-satisfied) node to `RUNNING` and record a checkpoint.
+    pub async fn start_task(&self, run_id: &RunId, node_id: &NodeId) -> Result<TaskContract> {
+        let run = self.runtime.store.get_run(run_id).await?;
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        refresh_readiness(&mut graph);
+
+        let node = graph
+            .execution_nodes
+            .get_mut(node_id)
+            .ok_or_else(|| AxisError::NotFound(format!("node {}", node_id)))?;
+
+        if node.state == NodeState::Blocked {
+            let prereqs = node_prerequisites(&graph, node_id);
+            return Err(AxisError::InvalidNodeTransition {
+                from: NodeState::Blocked.to_string(),
+                to: NodeState::Running.to_string(),
+                reason: format!(
+                    "node {} is BLOCKED (prereqs: {:?}); resolve blocker before starting",
+                    node_id, prereqs
+                ),
+            });
+        }
+
+        node.state = node.state.transition(
+            NodeState::Running,
+            node_id.as_str(),
+            &TransitionPermit::Scheduler,
+        )?;
+        let node_clone = node.clone();
+
+        graph.version += 1;
+        graph.created_at = Utc::now();
+        self.runtime
+            .store
+            .save_graph_snapshot(&graph, None, &format!("started task {}", node_id))
+            .await?;
+
+        if run.phase == LifecyclePhase::Plan {
+            self.runtime
+                .advance_phase(run_id, LifecyclePhase::Execute)
+                .await?;
+        }
+        self.runtime
+            .checkpoint(
+                run_id,
+                Some(node_id.clone()),
+                None,
+                &format!("started {}", node_id),
+            )
+            .await?;
+
+        TaskContract::from_node(&run.id, run.mode, &graph, &node_clone)
+    }
+
+    /// Mark a `RUNNING` node `COMPLETED` (never `VERIFIED`), invalidate stale evidence when files changed,
+    /// refresh downstream readiness, and persist a checkpoint.
+    pub async fn complete_task(
+        &self,
+        run_id: &RunId,
+        node_id: &NodeId,
+        summary: &str,
+        changed_files: &[String],
+    ) -> Result<Vec<NodeId>> {
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        let node = graph
+            .execution_nodes
+            .get_mut(node_id)
+            .ok_or_else(|| AxisError::NotFound(format!("node {}", node_id)))?;
+
+        if node.state == NodeState::Pending || node.state == NodeState::Ready {
+            return Err(AxisError::InvalidNodeTransition {
+                from: node.state.to_string(),
+                to: NodeState::Completed.to_string(),
+                reason: "task must be started (RUNNING) before it can be completed".into(),
+            });
+        }
+
+        node.state = node.state.transition(
+            NodeState::Completed,
+            node_id.as_str(),
+            &TransitionPermit::Scheduler,
+        )?;
+
+        if !changed_files.is_empty() {
+            for v in graph.verification_nodes.values_mut() {
+                if v.freshness == EvidenceFreshness::Fresh {
+                    v.freshness = EvidenceFreshness::Stale;
+                }
+            }
+            for other in graph.execution_nodes.values_mut() {
+                if other.state == NodeState::Verified {
+                    other.state = other.state.transition(
+                        NodeState::Completed,
+                        other.id.as_str(),
+                        &TransitionPermit::EvidenceInvalidated {
+                            reason: format!("source files changed by {}", node_id),
+                        },
+                    )?;
+                }
+            }
+            self.runtime.store.mark_evidence_stale(run_id).await?;
+            self.runtime
+                .store
+                .record_observation(
+                    run_id,
+                    Some(node_id.as_str()),
+                    "source_mutation",
+                    &serde_json::json!({ "changed_files": changed_files }),
+                )
+                .await?;
+        }
+
+        let newly_ready = refresh_readiness(&mut graph);
+        graph.version += 1;
+        graph.created_at = Utc::now();
+        self.runtime
+            .store
+            .save_graph_snapshot(
+                &graph,
+                if changed_files.is_empty() {
+                    None
+                } else {
+                    Some(GraphMutationKind::InvalidateStaleEvidence)
+                },
+                &format!("completed {}: {}", node_id, summary),
+            )
+            .await?;
+
+        self.runtime
+            .checkpoint(
+                run_id,
+                Some(node_id.clone()),
+                None,
+                &format!("completed {}: {}", node_id, summary),
+            )
+            .await?;
+
+        Ok(newly_ready)
+    }
+}
