@@ -1,0 +1,93 @@
+{
+  "arm": "axis",
+  "url": "http://127.0.0.1:4174",
+  "totalChecks": 10,
+  "passedChecks": 9,
+  "failedChecks": 1,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "ACC-01",
+      "category": "dashboard",
+      "description": "Dashboard summary metrics are populated and consistent",
+      "passed": true,
+      "durationMs": 36,
+      "detail": "projects=4, tasks=8, completed=2, pending=6, overdue=2"
+    },
+    {
+      "id": "ACC-02",
+      "category": "dashboard",
+      "description": "Dashboard shows recently updated projects and upcoming deadlines",
+      "passed": true,
+      "durationMs": 10,
+      "detail": "progressbar=25%"
+    },
+    {
+      "id": "ACC-03",
+      "category": "projects",
+      "description": "Project creation validates empty input and persists new project with color & deadline",
+      "passed": true,
+      "durationMs": 264,
+      "detail": "created Benchmark QA Project"
+    },
+    {
+      "id": "ACC-04",
+      "category": "projects",
+      "description": "Project can be edited and deleted with confirmation dialog",
+      "passed": true,
+      "durationMs": 296,
+      "detail": "edit + cancel + confirmed delete passed"
+    },
+    {
+      "id": "ACC-05",
+      "category": "tasks",
+      "description": "Task creation validates empty title and creates task with priority, status, and due date",
+      "passed": true,
+      "durationMs": 246,
+      "detail": "created Persistence Probe Task"
+    },
+    {
+      "id": "ACC-06",
+      "category": "tasks",
+      "description": "Task can be edited and marked completed via checkbox",
+      "passed": true,
+      "durationMs": 139,
+      "detail": "edit + toggle complete passed"
+    },
+    {
+      "id": "ACC-07",
+      "category": "organization",
+      "description": "Search, status, priority, project, overdue filters, sort, and empty state work",
+      "passed": true,
+      "durationMs": 30224,
+      "detail": "combined=1, overdue=2"
+    },
+    {
+      "id": "ACC-08",
+      "category": "persistence",
+      "description": "Created/updated task survives full browser page reload",
+      "passed": true,
+      "durationMs": 701,
+      "detail": "reload persistence + task delete verified"
+    },
+    {
+      "id": "ACC-09",
+      "category": "ui",
+      "description": "Desktop (1440), Tablet (768), and Mobile (390) render without horizontal overflow",
+      "passed": true,
+      "durationMs": 450,
+      "detail": "zero overflow across 1440, 768, 390 + mobile drawer works"
+    },
+    {
+      "id": "ACC-10",
+      "category": "ui",
+      "description": "Zero console errors or uncaught page errors occurred",
+      "passed": false,
+      "durationMs": 0,
+      "error": "consoleErrors=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"] pageErrors=[]"
+    }
+  ]
+}

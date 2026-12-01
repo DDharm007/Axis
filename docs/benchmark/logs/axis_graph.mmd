@@ -1,0 +1,199 @@
+﻿flowchart TD
+    NODE_CHK_START["NODE-CHK-START [CHECKPOINT / READY]: Ground repository & checkpoint starting tree"]
+    NODE_COND_SCOPE["NODE-COND-SCOPE [CONDITION / PENDING]: Verify scope boundaries and prohibition constraints"]
+    NODE_FINAL_AUDIT["NODE-FINAL-AUDIT [FINAL_AUDIT / PENDING]: Final requirement coverage and fresh-evidence completion audit"]
+    NODE_HUMAN_APPROVAL["NODE-HUMAN-APPROVAL [HUMAN_APPROVAL / BLOCKED]: Resolve flagged ambiguities, conflicts, or high-risk migration gate"]
+    NODE_MERGE_JOIN["NODE-MERGE-JOIN [MERGE / PENDING]: Merge parallel implementation branches"]
+    NODE_PARALLEL_FANOUT["NODE-PARALLEL-FANOUT [PARALLEL / PENDING]: Dispatch independent implementation tracks"]
+    NODE_PLAN_DECISION["NODE-PLAN-DECISION [DECISION / PENDING]: Adaptive planning gate (DEEP)"]
+    NODE_RETRY_POLICY["NODE-RETRY-POLICY [RETRY / PENDING]: Diagnostic retry & graph evolution gate"]
+    NODE_TASK_001["NODE-TASK-001 [TASK / PENDING]: Build **TaskFlow**, a modern, responsive project-management web applicat..."]
+    NODE_TASK_002["NODE-TASK-002 [TASK / PENDING]: [Functional requirements] Functional requirements"]
+    NODE_TASK_003["NODE-TASK-003 [TASK / PENDING]: [Functional requirements] **1."]
+    NODE_TASK_004["NODE-TASK-004 [TASK / PENDING]: [Functional requirements] Dashboard**"]
+    NODE_TASK_005["NODE-TASK-005 [TASK / PENDING]: [Functional requirements] Overview of total projects."]
+    NODE_TASK_006["NODE-TASK-006 [TASK / PENDING]: [Functional requirements] Total tasks."]
+    NODE_TASK_007["NODE-TASK-007 [TASK / PENDING]: [Functional requirements] Completed tasks."]
+    NODE_TASK_008["NODE-TASK-008 [TASK / PENDING]: [Functional requirements] Pending tasks."]
+    NODE_TASK_009["NODE-TASK-009 [TASK / PENDING]: [Functional requirements] Overdue tasks."]
+    NODE_TASK_010["NODE-TASK-010 [TASK / PENDING]: [Functional requirements] Progress indicators."]
+    NODE_TASK_011["NODE-TASK-011 [TASK / PENDING]: [Functional requirements] Recently updated projects."]
+    NODE_TASK_012["NODE-TASK-012 [TASK / PENDING]: [Functional requirements] Upcoming deadlines."]
+    NODE_TASK_013["NODE-TASK-013 [TASK / PENDING]: [Functional requirements] **2."]
+    NODE_TASK_014["NODE-TASK-014 [TASK / PENDING]: [Functional requirements] Project management**"]
+    NODE_TASK_015["NODE-TASK-015 [TASK / PENDING]: [Functional requirements] Create a project."]
+    NODE_TASK_016["NODE-TASK-016 [TASK / PENDING]: [Functional requirements] Edit project details."]
+    NODE_TASK_017["NODE-TASK-017 [TASK / PENDING]: [Functional requirements] Delete a project with confirmation."]
+    NODE_TASK_018["NODE-TASK-018 [TASK / PENDING]: [Functional requirements] Assign a project color."]
+    NODE_TASK_019["NODE-TASK-019 [TASK / PENDING]: [Functional requirements] Set project descriptions and deadlines."]
+    NODE_TASK_020["NODE-TASK-020 [TASK / PENDING]: [Functional requirements] Display project completion progress."]
+    NODE_TASK_021["NODE-TASK-021 [TASK / PENDING]: [Functional requirements] **3."]
+    NODE_TASK_022["NODE-TASK-022 [TASK / PENDING]: [Functional requirements] Task management**"]
+    NODE_TASK_023["NODE-TASK-023 [TASK / PENDING]: [Functional requirements] Create tasks."]
+    NODE_TASK_024["NODE-TASK-024 [TASK / PENDING]: [Functional requirements] Edit tasks."]
+    NODE_TASK_025["NODE-TASK-025 [TASK / PENDING]: [Functional requirements] Delete tasks."]
+    NODE_TASK_026["NODE-TASK-026 [TASK / PENDING]: [Functional requirements] Set task titles and descriptions."]
+    NODE_TASK_027["NODE-TASK-027 [TASK / PENDING]: [Functional requirements] Set priority: Low, Medium, High."]
+    NODE_TASK_028["NODE-TASK-028 [TASK / PENDING]: [Functional requirements] Set status: Todo, In Progress, Completed."]
+    NODE_TASK_029["NODE-TASK-029 [TASK / PENDING]: [Functional requirements] Set due dates."]
+    NODE_TASK_030["NODE-TASK-030 [TASK / PENDING]: [Functional requirements] Assign tasks to projects."]
+    NODE_TASK_031["NODE-TASK-031 [TASK / PENDING]: [Functional requirements] Mark tasks as completed."]
+    NODE_TASK_032["NODE-TASK-032 [TASK / PENDING]: [Functional requirements] **4."]
+    NODE_TASK_033["NODE-TASK-033 [TASK / PENDING]: [Functional requirements] Task organization**"]
+    NODE_TASK_034["NODE-TASK-034 [TASK / PENDING]: [Functional requirements] Search tasks."]
+    NODE_TASK_035["NODE-TASK-035 [TASK / PENDING]: [Functional requirements] Filter by status."]
+    NODE_TASK_036["NODE-TASK-036 [TASK / PENDING]: [Functional requirements] Filter by priority."]
+    NODE_TASK_037["NODE-TASK-037 [TASK / PENDING]: [Functional requirements] Filter by project."]
+    NODE_TASK_038["NODE-TASK-038 [TASK / PENDING]: [Functional requirements] Sort by due date and priority."]
+    NODE_TASK_039["NODE-TASK-039 [TASK / PENDING]: [Functional requirements] Display overdue tasks correctly."]
+    NODE_TASK_040["NODE-TASK-040 [TASK / PENDING]: [Functional requirements] **5."]
+    NODE_TASK_041["NODE-TASK-041 [TASK / PENDING]: [Functional requirements] Persistence**"]
+    NODE_TASK_042["NODE-TASK-042 [TASK / PENDING]: [Functional requirements] Use a suitable local persistence approach if no backend is explicitly re..."]
+    NODE_TASK_043["NODE-TASK-043 [TASK / PENDING]: [Functional requirements] Prevent accidental data loss."]
+    NODE_TASK_044["NODE-TASK-044 [TASK / PENDING]: [Functional requirements] Handle empty and invalid states."]
+    NODE_TASK_045["NODE-TASK-045 [TASK / PENDING]: [Functional requirements] **6."]
+    NODE_TASK_046["NODE-TASK-046 [TASK / PENDING]: [Functional requirements] Interface**"]
+    NODE_TASK_047["NODE-TASK-047 [TASK / PENDING]: [Functional requirements] Professional, modern SaaS design."]
+    NODE_TASK_048["NODE-TASK-048 [TASK / PENDING]: [Functional requirements] Responsive desktop, tablet, and mobile layouts."]
+    NODE_TASK_049["NODE-TASK-049 [TASK / PENDING]: [Functional requirements] Clear navigation."]
+    NODE_TASK_050["NODE-TASK-050 [TASK / PENDING]: [Functional requirements] Consistent typography and spacing."]
+    NODE_TASK_051["NODE-TASK-051 [TASK / PENDING]: [Functional requirements] Functional dialogs and interactive controls."]
+    NODE_TASK_052["NODE-TASK-052 [TASK / PENDING]: [Functional requirements] Accessible labels and keyboard navigation."]
+    NODE_TASK_053["NODE-TASK-053 [TASK / PENDING]: [Functional requirements] Loading, empty, and error states where relevant."]
+    NODE_TASK_054["NODE-TASK-054 [TASK / PENDING]: [Functional requirements] **7."]
+    NODE_TASK_055["NODE-TASK-055 [TASK / PENDING]: [Functional requirements] Initial data**"]
+    NODE_TASK_056["NODE-TASK-056 [TASK / PENDING]: [Functional requirements] Include realistic sample projects and tasks."]
+    NODE_TASK_057["NODE-TASK-057 [TASK / PENDING]: [Functional requirements] Make sure the dashboard contains meaningful data on first launch."]
+    NODE_TASK_058["NODE-TASK-058 [TASK / PENDING]: [Functional requirements] Provide enough sample records to exercise search, filtering, priority, c..."]
+    NODE_TASK_059["NODE-TASK-059 [TASK / PENDING]: [Technical constraints] Stack: React, TypeScript, Vite, CSS (or an appropriate styling library a..."]
+    NODE_TASK_060["NODE-TASK-060 [TASK / PENDING]: [Technical constraints] No backend, external paid service, or external API requirement."]
+    NODE_VAL_REQ_061["NODE-VAL-REQ-061 [VALIDATE / PENDING]: [Technical constraints] Verify that TypeScript type-checking (`tsc --noEmit`) and production bui..."]
+    NODE_CHK_START -->|DependsOn| NODE_PLAN_DECISION
+    NODE_PLAN_DECISION -->|DependsOn| NODE_HUMAN_APPROVAL
+    NODE_HUMAN_APPROVAL -->|DependsOn| NODE_COND_SCOPE
+    NODE_COND_SCOPE -->|DependsOn| NODE_PARALLEL_FANOUT
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_001
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_002
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_003
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_004
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_005
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_006
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_007
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_008
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_009
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_010
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_011
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_012
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_013
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_014
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_015
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_016
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_017
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_018
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_019
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_020
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_021
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_022
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_023
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_024
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_025
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_026
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_027
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_028
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_029
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_030
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_031
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_032
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_033
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_034
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_035
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_036
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_037
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_038
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_039
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_040
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_041
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_042
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_043
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_044
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_045
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_046
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_047
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_048
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_049
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_050
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_051
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_052
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_053
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_054
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_055
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_056
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_057
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_058
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_059
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_TASK_060
+    NODE_PARALLEL_FANOUT -->|DependsOn| NODE_VAL_REQ_061
+    NODE_TASK_001 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_002 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_003 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_004 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_005 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_006 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_007 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_008 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_009 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_010 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_011 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_012 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_013 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_014 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_015 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_016 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_017 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_018 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_019 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_020 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_021 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_022 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_023 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_024 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_025 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_026 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_027 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_028 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_029 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_030 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_031 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_032 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_033 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_034 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_035 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_036 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_037 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_038 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_039 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_040 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_041 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_042 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_043 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_044 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_045 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_046 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_047 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_048 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_049 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_050 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_051 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_052 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_053 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_054 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_055 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_056 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_057 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_058 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_059 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_TASK_060 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_VAL_REQ_061 -->|DependsOn| NODE_MERGE_JOIN
+    NODE_MERGE_JOIN -->|DependsOn| NODE_RETRY_POLICY
+    NODE_RETRY_POLICY -->|DependsOn| NODE_FINAL_AUDIT
+

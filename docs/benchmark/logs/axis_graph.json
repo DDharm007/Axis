@@ -1,0 +1,5373 @@
+﻿{
+  "run_id": "RUN-40f6f59bce56",
+  "version": 1,
+  "created_at": "2026-12-01T18:48:42.878138800Z",
+  "requirements": {
+    "REQ-001": {
+      "id": "REQ-001",
+      "title": "Build **TaskFlow**, a modern, responsive project-management web applicat...",
+      "text": "Build **TaskFlow**, a modern, responsive project-management web application for individuals and small development teams.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 0,
+        "end_byte": 120,
+        "start_line": 1,
+        "end_line": 1,
+        "excerpt": "Build **TaskFlow**, a modern, responsive project-management web application for individuals and small development teams."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-001"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-002": {
+      "id": "REQ-002",
+      "title": "[Functional requirements] Functional requirements",
+      "text": "Functional requirements",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 122,
+        "end_byte": 149,
+        "start_line": 3,
+        "end_line": 3,
+        "excerpt": "### Functional requirements"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-002"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-003": {
+      "id": "REQ-003",
+      "title": "[Functional requirements] **1.",
+      "text": "**1.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 151,
+        "end_byte": 155,
+        "start_line": 5,
+        "end_line": 5,
+        "excerpt": "**1."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-003"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-004": {
+      "id": "REQ-004",
+      "title": "[Functional requirements] Dashboard**",
+      "text": "Dashboard**",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 156,
+        "end_byte": 167,
+        "start_line": 5,
+        "end_line": 5,
+        "excerpt": "Dashboard**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-004"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-005": {
+      "id": "REQ-005",
+      "title": "[Functional requirements] Overview of total projects.",
+      "text": "Overview of total projects.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 170,
+        "end_byte": 197,
+        "start_line": 6,
+        "end_line": 6,
+        "excerpt": "Overview of total projects."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-005"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-006": {
+      "id": "REQ-006",
+      "title": "[Functional requirements] Total tasks.",
+      "text": "Total tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 200,
+        "end_byte": 212,
+        "start_line": 7,
+        "end_line": 7,
+        "excerpt": "Total tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-006"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-007": {
+      "id": "REQ-007",
+      "title": "[Functional requirements] Completed tasks.",
+      "text": "Completed tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 215,
+        "end_byte": 231,
+        "start_line": 8,
+        "end_line": 8,
+        "excerpt": "Completed tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-007"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-008": {
+      "id": "REQ-008",
+      "title": "[Functional requirements] Pending tasks.",
+      "text": "Pending tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 234,
+        "end_byte": 248,
+        "start_line": 9,
+        "end_line": 9,
+        "excerpt": "Pending tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-008"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-009": {
+      "id": "REQ-009",
+      "title": "[Functional requirements] Overdue tasks.",
+      "text": "Overdue tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 251,
+        "end_byte": 265,
+        "start_line": 10,
+        "end_line": 10,
+        "excerpt": "Overdue tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-009"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-010": {
+      "id": "REQ-010",
+      "title": "[Functional requirements] Progress indicators.",
+      "text": "Progress indicators.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 268,
+        "end_byte": 288,
+        "start_line": 11,
+        "end_line": 11,
+        "excerpt": "Progress indicators."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-010"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-011": {
+      "id": "REQ-011",
+      "title": "[Functional requirements] Recently updated projects.",
+      "text": "Recently updated projects.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 291,
+        "end_byte": 317,
+        "start_line": 12,
+        "end_line": 12,
+        "excerpt": "Recently updated projects."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-011"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-012": {
+      "id": "REQ-012",
+      "title": "[Functional requirements] Upcoming deadlines.",
+      "text": "Upcoming deadlines.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 320,
+        "end_byte": 339,
+        "start_line": 13,
+        "end_line": 13,
+        "excerpt": "Upcoming deadlines."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-012"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-013": {
+      "id": "REQ-013",
+      "title": "[Functional requirements] **2.",
+      "text": "**2.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 341,
+        "end_byte": 345,
+        "start_line": 15,
+        "end_line": 15,
+        "excerpt": "**2."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-013"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-014": {
+      "id": "REQ-014",
+      "title": "[Functional requirements] Project management**",
+      "text": "Project management**",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 346,
+        "end_byte": 366,
+        "start_line": 15,
+        "end_line": 15,
+        "excerpt": "Project management**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-014"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-015": {
+      "id": "REQ-015",
+      "title": "[Functional requirements] Create a project.",
+      "text": "Create a project.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 369,
+        "end_byte": 386,
+        "start_line": 16,
+        "end_line": 16,
+        "excerpt": "Create a project."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-015"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-016": {
+      "id": "REQ-016",
+      "title": "[Functional requirements] Edit project details.",
+      "text": "Edit project details.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 389,
+        "end_byte": 410,
+        "start_line": 17,
+        "end_line": 17,
+        "excerpt": "Edit project details."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-016"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-017": {
+      "id": "REQ-017",
+      "title": "[Functional requirements] Delete a project with confirmation.",
+      "text": "Delete a project with confirmation.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 413,
+        "end_byte": 448,
+        "start_line": 18,
+        "end_line": 18,
+        "excerpt": "Delete a project with confirmation."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-017"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-018": {
+      "id": "REQ-018",
+      "title": "[Functional requirements] Assign a project color.",
+      "text": "Assign a project color.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 451,
+        "end_byte": 474,
+        "start_line": 19,
+        "end_line": 19,
+        "excerpt": "Assign a project color."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-018"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-019": {
+      "id": "REQ-019",
+      "title": "[Functional requirements] Set project descriptions and deadlines.",
+      "text": "Set project descriptions and deadlines.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 477,
+        "end_byte": 516,
+        "start_line": 20,
+        "end_line": 20,
+        "excerpt": "Set project descriptions and deadlines."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-019"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-020": {
+      "id": "REQ-020",
+      "title": "[Functional requirements] Display project completion progress.",
+      "text": "Display project completion progress.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 519,
+        "end_byte": 555,
+        "start_line": 21,
+        "end_line": 21,
+        "excerpt": "Display project completion progress."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-020"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-021": {
+      "id": "REQ-021",
+      "title": "[Functional requirements] **3.",
+      "text": "**3.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 557,
+        "end_byte": 561,
+        "start_line": 23,
+        "end_line": 23,
+        "excerpt": "**3."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-021"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-022": {
+      "id": "REQ-022",
+      "title": "[Functional requirements] Task management**",
+      "text": "Task management**",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 562,
+        "end_byte": 579,
+        "start_line": 23,
+        "end_line": 23,
+        "excerpt": "Task management**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-022"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-023": {
+      "id": "REQ-023",
+      "title": "[Functional requirements] Create tasks.",
+      "text": "Create tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 582,
+        "end_byte": 595,
+        "start_line": 24,
+        "end_line": 24,
+        "excerpt": "Create tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-023"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-024": {
+      "id": "REQ-024",
+      "title": "[Functional requirements] Edit tasks.",
+      "text": "Edit tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 598,
+        "end_byte": 609,
+        "start_line": 25,
+        "end_line": 25,
+        "excerpt": "Edit tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-024"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-025": {
+      "id": "REQ-025",
+      "title": "[Functional requirements] Delete tasks.",
+      "text": "Delete tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 612,
+        "end_byte": 625,
+        "start_line": 26,
+        "end_line": 26,
+        "excerpt": "Delete tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-025"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-026": {
+      "id": "REQ-026",
+      "title": "[Functional requirements] Set task titles and descriptions.",
+      "text": "Set task titles and descriptions.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 628,
+        "end_byte": 661,
+        "start_line": 27,
+        "end_line": 27,
+        "excerpt": "Set task titles and descriptions."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-026"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-027": {
+      "id": "REQ-027",
+      "title": "[Functional requirements] Set priority: Low, Medium, High.",
+      "text": "Set priority: Low, Medium, High.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 664,
+        "end_byte": 696,
+        "start_line": 28,
+        "end_line": 28,
+        "excerpt": "Set priority: Low, Medium, High."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-027"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-028": {
+      "id": "REQ-028",
+      "title": "[Functional requirements] Set status: Todo, In Progress, Completed.",
+      "text": "Set status: Todo, In Progress, Completed.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 699,
+        "end_byte": 740,
+        "start_line": 29,
+        "end_line": 29,
+        "excerpt": "Set status: Todo, In Progress, Completed."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-028"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-029": {
+      "id": "REQ-029",
+      "title": "[Functional requirements] Set due dates.",
+      "text": "Set due dates.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 743,
+        "end_byte": 757,
+        "start_line": 30,
+        "end_line": 30,
+        "excerpt": "Set due dates."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-029"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-030": {
+      "id": "REQ-030",
+      "title": "[Functional requirements] Assign tasks to projects.",
+      "text": "Assign tasks to projects.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 760,
+        "end_byte": 785,
+        "start_line": 31,
+        "end_line": 31,
+        "excerpt": "Assign tasks to projects."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-030"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-031": {
+      "id": "REQ-031",
+      "title": "[Functional requirements] Mark tasks as completed.",
+      "text": "Mark tasks as completed.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 788,
+        "end_byte": 812,
+        "start_line": 32,
+        "end_line": 32,
+        "excerpt": "Mark tasks as completed."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-031"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-032": {
+      "id": "REQ-032",
+      "title": "[Functional requirements] **4.",
+      "text": "**4.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 814,
+        "end_byte": 818,
+        "start_line": 34,
+        "end_line": 34,
+        "excerpt": "**4."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-032"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-033": {
+      "id": "REQ-033",
+      "title": "[Functional requirements] Task organization**",
+      "text": "Task organization**",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 819,
+        "end_byte": 838,
+        "start_line": 34,
+        "end_line": 34,
+        "excerpt": "Task organization**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-033"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-034": {
+      "id": "REQ-034",
+      "title": "[Functional requirements] Search tasks.",
+      "text": "Search tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 841,
+        "end_byte": 854,
+        "start_line": 35,
+        "end_line": 35,
+        "excerpt": "Search tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-034"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-035": {
+      "id": "REQ-035",
+      "title": "[Functional requirements] Filter by status.",
+      "text": "Filter by status.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 857,
+        "end_byte": 874,
+        "start_line": 36,
+        "end_line": 36,
+        "excerpt": "Filter by status."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-035"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-036": {
+      "id": "REQ-036",
+      "title": "[Functional requirements] Filter by priority.",
+      "text": "Filter by priority.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 877,
+        "end_byte": 896,
+        "start_line": 37,
+        "end_line": 37,
+        "excerpt": "Filter by priority."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-036"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-037": {
+      "id": "REQ-037",
+      "title": "[Functional requirements] Filter by project.",
+      "text": "Filter by project.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 899,
+        "end_byte": 917,
+        "start_line": 38,
+        "end_line": 38,
+        "excerpt": "Filter by project."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-037"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-038": {
+      "id": "REQ-038",
+      "title": "[Functional requirements] Sort by due date and priority.",
+      "text": "Sort by due date and priority.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 920,
+        "end_byte": 950,
+        "start_line": 39,
+        "end_line": 39,
+        "excerpt": "Sort by due date and priority."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-038"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-039": {
+      "id": "REQ-039",
+      "title": "[Functional requirements] Display overdue tasks correctly.",
+      "text": "Display overdue tasks correctly.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 953,
+        "end_byte": 985,
+        "start_line": 40,
+        "end_line": 40,
+        "excerpt": "Display overdue tasks correctly."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-039"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-040": {
+      "id": "REQ-040",
+      "title": "[Functional requirements] **5.",
+      "text": "**5.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 987,
+        "end_byte": 991,
+        "start_line": 42,
+        "end_line": 42,
+        "excerpt": "**5."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-040"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-041": {
+      "id": "REQ-041",
+      "title": "[Functional requirements] Persistence**",
+      "text": "Persistence**",
+      "category": "non_functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 992,
+        "end_byte": 1005,
+        "start_line": 42,
+        "end_line": 42,
+        "excerpt": "Persistence**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-041"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-042": {
+      "id": "REQ-042",
+      "title": "[Functional requirements] Application data must survive a page refresh.",
+      "text": "Application data must survive a page refresh.",
+      "category": "constraint",
+      "priority": "must",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1008,
+        "end_byte": 1053,
+        "start_line": 43,
+        "end_line": 43,
+        "excerpt": "Application data must survive a page refresh."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-COND-SCOPE"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-043": {
+      "id": "REQ-043",
+      "title": "[Functional requirements] Use a suitable local persistence approach if no backend is explicitly re...",
+      "text": "Use a suitable local persistence approach if no backend is explicitly required.",
+      "category": "non_functional",
+      "priority": "must",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1056,
+        "end_byte": 1135,
+        "start_line": 44,
+        "end_line": 44,
+        "excerpt": "Use a suitable local persistence approach if no backend is explicitly required."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-042"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-044": {
+      "id": "REQ-044",
+      "title": "[Functional requirements] Prevent accidental data loss.",
+      "text": "Prevent accidental data loss.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1138,
+        "end_byte": 1167,
+        "start_line": 45,
+        "end_line": 45,
+        "excerpt": "Prevent accidental data loss."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-043"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-045": {
+      "id": "REQ-045",
+      "title": "[Functional requirements] Handle empty and invalid states.",
+      "text": "Handle empty and invalid states.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1170,
+        "end_byte": 1202,
+        "start_line": 46,
+        "end_line": 46,
+        "excerpt": "Handle empty and invalid states."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-044"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-046": {
+      "id": "REQ-046",
+      "title": "[Functional requirements] **6.",
+      "text": "**6.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1204,
+        "end_byte": 1208,
+        "start_line": 48,
+        "end_line": 48,
+        "excerpt": "**6."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-045"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-047": {
+      "id": "REQ-047",
+      "title": "[Functional requirements] Interface**",
+      "text": "Interface**",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1209,
+        "end_byte": 1220,
+        "start_line": 48,
+        "end_line": 48,
+        "excerpt": "Interface**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-046"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-048": {
+      "id": "REQ-048",
+      "title": "[Functional requirements] Professional, modern SaaS design.",
+      "text": "Professional, modern SaaS design.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1223,
+        "end_byte": 1256,
+        "start_line": 49,
+        "end_line": 49,
+        "excerpt": "Professional, modern SaaS design."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-047"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-049": {
+      "id": "REQ-049",
+      "title": "[Functional requirements] Responsive desktop, tablet, and mobile layouts.",
+      "text": "Responsive desktop, tablet, and mobile layouts.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1259,
+        "end_byte": 1306,
+        "start_line": 50,
+        "end_line": 50,
+        "excerpt": "Responsive desktop, tablet, and mobile layouts."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-048"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-050": {
+      "id": "REQ-050",
+      "title": "[Functional requirements] Clear navigation.",
+      "text": "Clear navigation.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1309,
+        "end_byte": 1326,
+        "start_line": 51,
+        "end_line": 51,
+        "excerpt": "Clear navigation."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-049"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-051": {
+      "id": "REQ-051",
+      "title": "[Functional requirements] Consistent typography and spacing.",
+      "text": "Consistent typography and spacing.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1329,
+        "end_byte": 1363,
+        "start_line": 52,
+        "end_line": 52,
+        "excerpt": "Consistent typography and spacing."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-050"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-052": {
+      "id": "REQ-052",
+      "title": "[Functional requirements] Functional dialogs and interactive controls.",
+      "text": "Functional dialogs and interactive controls.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1366,
+        "end_byte": 1410,
+        "start_line": 53,
+        "end_line": 53,
+        "excerpt": "Functional dialogs and interactive controls."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-051"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-053": {
+      "id": "REQ-053",
+      "title": "[Functional requirements] Accessible labels and keyboard navigation.",
+      "text": "Accessible labels and keyboard navigation.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1413,
+        "end_byte": 1455,
+        "start_line": 54,
+        "end_line": 54,
+        "excerpt": "Accessible labels and keyboard navigation."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-052"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-054": {
+      "id": "REQ-054",
+      "title": "[Functional requirements] Loading, empty, and error states where relevant.",
+      "text": "Loading, empty, and error states where relevant.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1458,
+        "end_byte": 1506,
+        "start_line": 55,
+        "end_line": 55,
+        "excerpt": "Loading, empty, and error states where relevant."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-053"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-055": {
+      "id": "REQ-055",
+      "title": "[Functional requirements] **7.",
+      "text": "**7.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1508,
+        "end_byte": 1512,
+        "start_line": 57,
+        "end_line": 57,
+        "excerpt": "**7."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-054"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-056": {
+      "id": "REQ-056",
+      "title": "[Functional requirements] Initial data**",
+      "text": "Initial data**",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1513,
+        "end_byte": 1527,
+        "start_line": 57,
+        "end_line": 57,
+        "excerpt": "Initial data**"
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-055"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-057": {
+      "id": "REQ-057",
+      "title": "[Functional requirements] Include realistic sample projects and tasks.",
+      "text": "Include realistic sample projects and tasks.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1530,
+        "end_byte": 1574,
+        "start_line": 58,
+        "end_line": 58,
+        "excerpt": "Include realistic sample projects and tasks."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-056"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-058": {
+      "id": "REQ-058",
+      "title": "[Functional requirements] Make sure the dashboard contains meaningful data on first launch.",
+      "text": "Make sure the dashboard contains meaningful data on first launch.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1577,
+        "end_byte": 1642,
+        "start_line": 59,
+        "end_line": 59,
+        "excerpt": "Make sure the dashboard contains meaningful data on first launch."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-057"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-059": {
+      "id": "REQ-059",
+      "title": "[Functional requirements] Provide enough sample records to exercise search, filtering, priority, c...",
+      "text": "Provide enough sample records to exercise search, filtering, priority, completion, and overdue states.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1645,
+        "end_byte": 1747,
+        "start_line": 60,
+        "end_line": 60,
+        "excerpt": "Provide enough sample records to exercise search, filtering, priority, completion, and overdue states."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-058"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-060": {
+      "id": "REQ-060",
+      "title": "[Technical constraints] Stack: React, TypeScript, Vite, CSS (or an appropriate styling library a...",
+      "text": "Stack: React, TypeScript, Vite, CSS (or an appropriate styling library already available in the environment).",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1778,
+        "end_byte": 1887,
+        "start_line": 64,
+        "end_line": 64,
+        "excerpt": "Stack: React, TypeScript, Vite, CSS (or an appropriate styling library already available in the environment)."
+      },
+      "depends_on": [],
+      "ambiguous": true,
+      "ambiguity_reason": "vague qualifier 'appropriate' lacks measurable criteria",
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-059"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-061": {
+      "id": "REQ-061",
+      "title": "[Technical constraints] No backend, external paid service, or external API requirement.",
+      "text": "No backend, external paid service, or external API requirement.",
+      "category": "functional",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1890,
+        "end_byte": 1953,
+        "start_line": 65,
+        "end_line": 65,
+        "excerpt": "No backend, external paid service, or external API requirement."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-TASK-060"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    },
+    "REQ-062": {
+      "id": "REQ-062",
+      "title": "[Technical constraints] Verify that TypeScript type-checking (`tsc --noEmit`) and production bui...",
+      "text": "Verify that TypeScript type-checking (`tsc --noEmit`) and production build (`npm run build`) pass cleanly.",
+      "category": "acceptance_criterion",
+      "priority": "should",
+      "extraction": "explicit",
+      "source_span": {
+        "start_byte": 1956,
+        "end_byte": 2062,
+        "start_line": 66,
+        "end_line": 66,
+        "excerpt": "Verify that TypeScript type-checking (`tsc --noEmit`) and production build (`npm run build`) pass cleanly."
+      },
+      "depends_on": [],
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "blocked": false,
+      "block_reason": null,
+      "mapped_execution_nodes": [
+        "NODE-VAL-REQ-061"
+      ],
+      "mapped_verification_nodes": [
+        "VERIF-001"
+      ]
+    }
+  },
+  "execution_nodes": {
+    "NODE-CHK-START": {
+      "id": "NODE-CHK-START",
+      "kind": "CHECKPOINT",
+      "state": "READY",
+      "title": "Ground repository & checkpoint starting tree",
+      "description": "Capture starting tree snapshot, instructions, and relevant targets before editing.",
+      "req_ids": [],
+      "context_ids": [
+        "CTX-001",
+        "CTX-002",
+        "CTX-003",
+        "CTX-004",
+        "CTX-005"
+      ],
+      "verification_ids": [],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-COND-SCOPE": {
+      "id": "NODE-COND-SCOPE",
+      "kind": "CONDITION",
+      "state": "PENDING",
+      "title": "Verify scope boundaries and prohibition constraints",
+      "description": "allowed_scope=[\".\"], forbidden_scope=[]",
+      "req_ids": [
+        "REQ-042"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-FINAL-AUDIT": {
+      "id": "NODE-FINAL-AUDIT",
+      "kind": "FINAL_AUDIT",
+      "state": "PENDING",
+      "title": "Final requirement coverage and fresh-evidence completion audit",
+      "description": "Blocks completion until all requirements are mapped, implemented, and backed by fresh evidence.",
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032",
+        "REQ-033",
+        "REQ-034",
+        "REQ-035",
+        "REQ-036",
+        "REQ-037",
+        "REQ-038",
+        "REQ-039",
+        "REQ-040",
+        "REQ-041",
+        "REQ-042",
+        "REQ-043",
+        "REQ-044",
+        "REQ-045",
+        "REQ-046",
+        "REQ-047",
+        "REQ-048",
+        "REQ-049",
+        "REQ-050",
+        "REQ-051",
+        "REQ-052",
+        "REQ-053",
+        "REQ-054",
+        "REQ-055",
+        "REQ-056",
+        "REQ-057",
+        "REQ-058",
+        "REQ-059",
+        "REQ-060",
+        "REQ-061",
+        "REQ-062"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 0,
+      "assigned_agent": null
+    },
+    "NODE-HUMAN-APPROVAL": {
+      "id": "NODE-HUMAN-APPROVAL",
+      "kind": "HUMAN_APPROVAL",
+      "state": "BLOCKED",
+      "title": "Resolve flagged ambiguities, conflicts, or high-risk migration gate",
+      "description": "conflicts=0, ambiguities=1, mode=Implement",
+      "req_ids": [
+        "REQ-060"
+      ],
+      "context_ids": [],
+      "verification_ids": [],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 0,
+      "assigned_agent": null
+    },
+    "NODE-MERGE-JOIN": {
+      "id": "NODE-MERGE-JOIN",
+      "kind": "MERGE",
+      "state": "PENDING",
+      "title": "Merge parallel implementation branches",
+      "description": "Consolidate branch outputs before full verification",
+      "req_ids": [],
+      "context_ids": [],
+      "verification_ids": [],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 0,
+      "assigned_agent": null
+    },
+    "NODE-PARALLEL-FANOUT": {
+      "id": "NODE-PARALLEL-FANOUT",
+      "kind": "PARALLEL",
+      "state": "PENDING",
+      "title": "Dispatch independent implementation tracks",
+      "description": "60 independent requirements",
+      "req_ids": [],
+      "context_ids": [],
+      "verification_ids": [],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 0,
+      "assigned_agent": null
+    },
+    "NODE-PLAN-DECISION": {
+      "id": "NODE-PLAN-DECISION",
+      "kind": "DECISION",
+      "state": "PENDING",
+      "title": "Adaptive planning gate (DEEP)",
+      "description": "Selected DEEP planning due to complexity/risk factors (high-requirement-count, broad-dependency-fanout).",
+      "req_ids": [],
+      "context_ids": [],
+      "verification_ids": [],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-RETRY-POLICY": {
+      "id": "NODE-RETRY-POLICY",
+      "kind": "RETRY",
+      "state": "PENDING",
+      "title": "Diagnostic retry & graph evolution gate",
+      "description": "Evaluates failures and blocks identical retries without changed diagnosis/strategy.",
+      "req_ids": [],
+      "context_ids": [],
+      "verification_ids": [],
+      "allowed_scope": [],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-001": {
+      "id": "NODE-TASK-001",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "Build **TaskFlow**, a modern, responsive project-management web applicat...",
+      "description": "Build **TaskFlow**, a modern, responsive project-management web application for individuals and small development teams.",
+      "req_ids": [
+        "REQ-001"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-002": {
+      "id": "NODE-TASK-002",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Functional requirements",
+      "description": "Functional requirements",
+      "req_ids": [
+        "REQ-002"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-003": {
+      "id": "NODE-TASK-003",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **1.",
+      "description": "**1.",
+      "req_ids": [
+        "REQ-003"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-004": {
+      "id": "NODE-TASK-004",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Dashboard**",
+      "description": "Dashboard**",
+      "req_ids": [
+        "REQ-004"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-005": {
+      "id": "NODE-TASK-005",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Overview of total projects.",
+      "description": "Overview of total projects.",
+      "req_ids": [
+        "REQ-005"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-006": {
+      "id": "NODE-TASK-006",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Total tasks.",
+      "description": "Total tasks.",
+      "req_ids": [
+        "REQ-006"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-007": {
+      "id": "NODE-TASK-007",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Completed tasks.",
+      "description": "Completed tasks.",
+      "req_ids": [
+        "REQ-007"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-008": {
+      "id": "NODE-TASK-008",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Pending tasks.",
+      "description": "Pending tasks.",
+      "req_ids": [
+        "REQ-008"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-009": {
+      "id": "NODE-TASK-009",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Overdue tasks.",
+      "description": "Overdue tasks.",
+      "req_ids": [
+        "REQ-009"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-010": {
+      "id": "NODE-TASK-010",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Progress indicators.",
+      "description": "Progress indicators.",
+      "req_ids": [
+        "REQ-010"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-011": {
+      "id": "NODE-TASK-011",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Recently updated projects.",
+      "description": "Recently updated projects.",
+      "req_ids": [
+        "REQ-011"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-012": {
+      "id": "NODE-TASK-012",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Upcoming deadlines.",
+      "description": "Upcoming deadlines.",
+      "req_ids": [
+        "REQ-012"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-013": {
+      "id": "NODE-TASK-013",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **2.",
+      "description": "**2.",
+      "req_ids": [
+        "REQ-013"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-014": {
+      "id": "NODE-TASK-014",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Project management**",
+      "description": "Project management**",
+      "req_ids": [
+        "REQ-014"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-015": {
+      "id": "NODE-TASK-015",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Create a project.",
+      "description": "Create a project.",
+      "req_ids": [
+        "REQ-015"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-016": {
+      "id": "NODE-TASK-016",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Edit project details.",
+      "description": "Edit project details.",
+      "req_ids": [
+        "REQ-016"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-017": {
+      "id": "NODE-TASK-017",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Delete a project with confirmation.",
+      "description": "Delete a project with confirmation.",
+      "req_ids": [
+        "REQ-017"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-018": {
+      "id": "NODE-TASK-018",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Assign a project color.",
+      "description": "Assign a project color.",
+      "req_ids": [
+        "REQ-018"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-019": {
+      "id": "NODE-TASK-019",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Set project descriptions and deadlines.",
+      "description": "Set project descriptions and deadlines.",
+      "req_ids": [
+        "REQ-019"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-020": {
+      "id": "NODE-TASK-020",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Display project completion progress.",
+      "description": "Display project completion progress.",
+      "req_ids": [
+        "REQ-020"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-021": {
+      "id": "NODE-TASK-021",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **3.",
+      "description": "**3.",
+      "req_ids": [
+        "REQ-021"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-022": {
+      "id": "NODE-TASK-022",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Task management**",
+      "description": "Task management**",
+      "req_ids": [
+        "REQ-022"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-023": {
+      "id": "NODE-TASK-023",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Create tasks.",
+      "description": "Create tasks.",
+      "req_ids": [
+        "REQ-023"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-024": {
+      "id": "NODE-TASK-024",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Edit tasks.",
+      "description": "Edit tasks.",
+      "req_ids": [
+        "REQ-024"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-025": {
+      "id": "NODE-TASK-025",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Delete tasks.",
+      "description": "Delete tasks.",
+      "req_ids": [
+        "REQ-025"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-026": {
+      "id": "NODE-TASK-026",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Set task titles and descriptions.",
+      "description": "Set task titles and descriptions.",
+      "req_ids": [
+        "REQ-026"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-027": {
+      "id": "NODE-TASK-027",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Set priority: Low, Medium, High.",
+      "description": "Set priority: Low, Medium, High.",
+      "req_ids": [
+        "REQ-027"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-028": {
+      "id": "NODE-TASK-028",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Set status: Todo, In Progress, Completed.",
+      "description": "Set status: Todo, In Progress, Completed.",
+      "req_ids": [
+        "REQ-028"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-029": {
+      "id": "NODE-TASK-029",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Set due dates.",
+      "description": "Set due dates.",
+      "req_ids": [
+        "REQ-029"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-030": {
+      "id": "NODE-TASK-030",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Assign tasks to projects.",
+      "description": "Assign tasks to projects.",
+      "req_ids": [
+        "REQ-030"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-031": {
+      "id": "NODE-TASK-031",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Mark tasks as completed.",
+      "description": "Mark tasks as completed.",
+      "req_ids": [
+        "REQ-031"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-032": {
+      "id": "NODE-TASK-032",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **4.",
+      "description": "**4.",
+      "req_ids": [
+        "REQ-032"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-033": {
+      "id": "NODE-TASK-033",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Task organization**",
+      "description": "Task organization**",
+      "req_ids": [
+        "REQ-033"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-034": {
+      "id": "NODE-TASK-034",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Search tasks.",
+      "description": "Search tasks.",
+      "req_ids": [
+        "REQ-034"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-035": {
+      "id": "NODE-TASK-035",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Filter by status.",
+      "description": "Filter by status.",
+      "req_ids": [
+        "REQ-035"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-036": {
+      "id": "NODE-TASK-036",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Filter by priority.",
+      "description": "Filter by priority.",
+      "req_ids": [
+        "REQ-036"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-037": {
+      "id": "NODE-TASK-037",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Filter by project.",
+      "description": "Filter by project.",
+      "req_ids": [
+        "REQ-037"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-038": {
+      "id": "NODE-TASK-038",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Sort by due date and priority.",
+      "description": "Sort by due date and priority.",
+      "req_ids": [
+        "REQ-038"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-039": {
+      "id": "NODE-TASK-039",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Display overdue tasks correctly.",
+      "description": "Display overdue tasks correctly.",
+      "req_ids": [
+        "REQ-039"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-040": {
+      "id": "NODE-TASK-040",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **5.",
+      "description": "**5.",
+      "req_ids": [
+        "REQ-040"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-041": {
+      "id": "NODE-TASK-041",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Persistence**",
+      "description": "Persistence**",
+      "req_ids": [
+        "REQ-041"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-042": {
+      "id": "NODE-TASK-042",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Use a suitable local persistence approach if no backend is explicitly re...",
+      "description": "Use a suitable local persistence approach if no backend is explicitly required.",
+      "req_ids": [
+        "REQ-043"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-043": {
+      "id": "NODE-TASK-043",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Prevent accidental data loss.",
+      "description": "Prevent accidental data loss.",
+      "req_ids": [
+        "REQ-044"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-044": {
+      "id": "NODE-TASK-044",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Handle empty and invalid states.",
+      "description": "Handle empty and invalid states.",
+      "req_ids": [
+        "REQ-045"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-045": {
+      "id": "NODE-TASK-045",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **6.",
+      "description": "**6.",
+      "req_ids": [
+        "REQ-046"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-046": {
+      "id": "NODE-TASK-046",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Interface**",
+      "description": "Interface**",
+      "req_ids": [
+        "REQ-047"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-047": {
+      "id": "NODE-TASK-047",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Professional, modern SaaS design.",
+      "description": "Professional, modern SaaS design.",
+      "req_ids": [
+        "REQ-048"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-048": {
+      "id": "NODE-TASK-048",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Responsive desktop, tablet, and mobile layouts.",
+      "description": "Responsive desktop, tablet, and mobile layouts.",
+      "req_ids": [
+        "REQ-049"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-049": {
+      "id": "NODE-TASK-049",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Clear navigation.",
+      "description": "Clear navigation.",
+      "req_ids": [
+        "REQ-050"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-050": {
+      "id": "NODE-TASK-050",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Consistent typography and spacing.",
+      "description": "Consistent typography and spacing.",
+      "req_ids": [
+        "REQ-051"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-051": {
+      "id": "NODE-TASK-051",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Functional dialogs and interactive controls.",
+      "description": "Functional dialogs and interactive controls.",
+      "req_ids": [
+        "REQ-052"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-052": {
+      "id": "NODE-TASK-052",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Accessible labels and keyboard navigation.",
+      "description": "Accessible labels and keyboard navigation.",
+      "req_ids": [
+        "REQ-053"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-053": {
+      "id": "NODE-TASK-053",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Loading, empty, and error states where relevant.",
+      "description": "Loading, empty, and error states where relevant.",
+      "req_ids": [
+        "REQ-054"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-054": {
+      "id": "NODE-TASK-054",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] **7.",
+      "description": "**7.",
+      "req_ids": [
+        "REQ-055"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-055": {
+      "id": "NODE-TASK-055",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Initial data**",
+      "description": "Initial data**",
+      "req_ids": [
+        "REQ-056"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-056": {
+      "id": "NODE-TASK-056",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Include realistic sample projects and tasks.",
+      "description": "Include realistic sample projects and tasks.",
+      "req_ids": [
+        "REQ-057"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-057": {
+      "id": "NODE-TASK-057",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Make sure the dashboard contains meaningful data on first launch.",
+      "description": "Make sure the dashboard contains meaningful data on first launch.",
+      "req_ids": [
+        "REQ-058"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-058": {
+      "id": "NODE-TASK-058",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Functional requirements] Provide enough sample records to exercise search, filtering, priority, c...",
+      "description": "Provide enough sample records to exercise search, filtering, priority, completion, and overdue states.",
+      "req_ids": [
+        "REQ-059"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-059": {
+      "id": "NODE-TASK-059",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Technical constraints] Stack: React, TypeScript, Vite, CSS (or an appropriate styling library a...",
+      "description": "Stack: React, TypeScript, Vite, CSS (or an appropriate styling library already available in the environment).",
+      "req_ids": [
+        "REQ-060"
+      ],
+      "context_ids": [
+        "CTX-003"
+      ],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        ".",
+        "vite.config.ts"
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-TASK-060": {
+      "id": "NODE-TASK-060",
+      "kind": "TASK",
+      "state": "PENDING",
+      "title": "[Technical constraints] No backend, external paid service, or external API requirement.",
+      "description": "No backend, external paid service, or external API requirement.",
+      "req_ids": [
+        "REQ-061"
+      ],
+      "context_ids": [],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        "."
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    },
+    "NODE-VAL-REQ-061": {
+      "id": "NODE-VAL-REQ-061",
+      "kind": "VALIDATE",
+      "state": "PENDING",
+      "title": "[Technical constraints] Verify that TypeScript type-checking (`tsc --noEmit`) and production bui...",
+      "description": "Verify that TypeScript type-checking (`tsc --noEmit`) and production build (`npm run build`) pass cleanly.",
+      "req_ids": [
+        "REQ-062"
+      ],
+      "context_ids": [
+        "CTX-002",
+        "CTX-004",
+        "CTX-005"
+      ],
+      "verification_ids": [
+        "VERIF-001"
+      ],
+      "allowed_scope": [
+        ".",
+        "tsconfig.json",
+        "tsconfig.app.json",
+        "tsconfig.node.json"
+      ],
+      "forbidden_scope": [],
+      "retry_count": 0,
+      "max_retries": 3,
+      "assigned_agent": null
+    }
+  },
+  "context_items": {
+    "CTX-001": {
+      "id": "CTX-001",
+      "kind": "config",
+      "path": "package.json",
+      "language": null,
+      "summary": "Build / package configuration",
+      "content_sha256": "9016436e42956b02f07e5f3786b27d584a4b18672355a09acff5151d2286d2da",
+      "linked_requirements": []
+    },
+    "CTX-002": {
+      "id": "CTX-002",
+      "kind": "config",
+      "path": "tsconfig.json",
+      "language": null,
+      "summary": "Build / package configuration",
+      "content_sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "linked_requirements": [
+        "REQ-062"
+      ]
+    },
+    "CTX-003": {
+      "id": "CTX-003",
+      "kind": "file",
+      "path": "vite.config.ts",
+      "language": "TypeScript",
+      "summary": "0 symbols, 2 imports, 0 callers",
+      "content_sha256": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088",
+      "linked_requirements": [
+        "REQ-060"
+      ]
+    },
+    "CTX-004": {
+      "id": "CTX-004",
+      "kind": "file",
+      "path": "tsconfig.app.json",
+      "language": "Other(.json)",
+      "summary": "0 symbols, 0 imports, 0 callers",
+      "content_sha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0",
+      "linked_requirements": [
+        "REQ-062"
+      ]
+    },
+    "CTX-005": {
+      "id": "CTX-005",
+      "kind": "file",
+      "path": "tsconfig.node.json",
+      "language": "Other(.json)",
+      "summary": "0 symbols, 0 imports, 0 callers",
+      "content_sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
+      "linked_requirements": [
+        "REQ-062"
+      ]
+    }
+  },
+  "verification_nodes": {
+    "VERIF-001": {
+      "id": "VERIF-001",
+      "title": "Compiler/build check: npm run build",
+      "method": "compiler_check",
+      "command_argv": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "required": true,
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032",
+        "REQ-033",
+        "REQ-034",
+        "REQ-035",
+        "REQ-036",
+        "REQ-037",
+        "REQ-038",
+        "REQ-039",
+        "REQ-040",
+        "REQ-041",
+        "REQ-042",
+        "REQ-043",
+        "REQ-044",
+        "REQ-045",
+        "REQ-046",
+        "REQ-047",
+        "REQ-048",
+        "REQ-049",
+        "REQ-050",
+        "REQ-051",
+        "REQ-052",
+        "REQ-053",
+        "REQ-054",
+        "REQ-055",
+        "REQ-056",
+        "REQ-057",
+        "REQ-058",
+        "REQ-059",
+        "REQ-060",
+        "REQ-061",
+        "REQ-062"
+      ],
+      "execution_node_ids": [
+        "NODE-TASK-001",
+        "NODE-TASK-002",
+        "NODE-TASK-003",
+        "NODE-TASK-004",
+        "NODE-TASK-005",
+        "NODE-TASK-006",
+        "NODE-TASK-007",
+        "NODE-TASK-008",
+        "NODE-TASK-009",
+        "NODE-TASK-010",
+        "NODE-TASK-011",
+        "NODE-TASK-012",
+        "NODE-TASK-013",
+        "NODE-TASK-014",
+        "NODE-TASK-015",
+        "NODE-TASK-016",
+        "NODE-TASK-017",
+        "NODE-TASK-018",
+        "NODE-TASK-019",
+        "NODE-TASK-020",
+        "NODE-TASK-021",
+        "NODE-TASK-022",
+        "NODE-TASK-023",
+        "NODE-TASK-024",
+        "NODE-TASK-025",
+        "NODE-TASK-026",
+        "NODE-TASK-027",
+        "NODE-TASK-028",
+        "NODE-TASK-029",
+        "NODE-TASK-030",
+        "NODE-TASK-031",
+        "NODE-TASK-032",
+        "NODE-TASK-033",
+        "NODE-TASK-034",
+        "NODE-TASK-035",
+        "NODE-TASK-036",
+        "NODE-TASK-037",
+        "NODE-TASK-038",
+        "NODE-TASK-039",
+        "NODE-TASK-040",
+        "NODE-TASK-041",
+        "NODE-COND-SCOPE",
+        "NODE-TASK-042",
+        "NODE-TASK-043",
+        "NODE-TASK-044",
+        "NODE-TASK-045",
+        "NODE-TASK-046",
+        "NODE-TASK-047",
+        "NODE-TASK-048",
+        "NODE-TASK-049",
+        "NODE-TASK-050",
+        "NODE-TASK-051",
+        "NODE-TASK-052",
+        "NODE-TASK-053",
+        "NODE-TASK-054",
+        "NODE-TASK-055",
+        "NODE-TASK-056",
+        "NODE-TASK-057",
+        "NODE-TASK-058",
+        "NODE-TASK-059",
+        "NODE-TASK-060",
+        "NODE-VAL-REQ-061"
+      ],
+      "latest_evidence_id": null,
+      "freshness": "MISSING"
+    }
+  },
+  "edges": [
+    {
+      "from": "REQ-060",
+      "to": "CTX-003",
+      "from_dimension": "requirement",
+      "to_dimension": "context",
+      "relation": "requires_context",
+      "rationale": "Requirement REQ-060 matches repository artifact vite.config.ts"
+    },
+    {
+      "from": "REQ-062",
+      "to": "CTX-004",
+      "from_dimension": "requirement",
+      "to_dimension": "context",
+      "relation": "requires_context",
+      "rationale": "Requirement REQ-062 matches repository artifact tsconfig.app.json"
+    },
+    {
+      "from": "REQ-062",
+      "to": "CTX-002",
+      "from_dimension": "requirement",
+      "to_dimension": "context",
+      "relation": "requires_context",
+      "rationale": "Requirement REQ-062 matches repository artifact tsconfig.json"
+    },
+    {
+      "from": "REQ-062",
+      "to": "CTX-005",
+      "from_dimension": "requirement",
+      "to_dimension": "context",
+      "relation": "requires_context",
+      "rationale": "Requirement REQ-062 matches repository artifact tsconfig.node.json"
+    },
+    {
+      "from": "NODE-PLAN-DECISION",
+      "to": "NODE-CHK-START",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Grounding precedes planning decision"
+    },
+    {
+      "from": "NODE-HUMAN-APPROVAL",
+      "to": "NODE-PLAN-DECISION",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Clarification / approval follows planning decision"
+    },
+    {
+      "from": "NODE-COND-SCOPE",
+      "to": "NODE-HUMAN-APPROVAL",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Scope guard follows planning/approval"
+    },
+    {
+      "from": "NODE-PARALLEL-FANOUT",
+      "to": "NODE-COND-SCOPE",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Parallel fan-out starts after scope guard"
+    },
+    {
+      "from": "REQ-001",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-001 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-001",
+      "to": "NODE-TASK-001",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-001 implemented by NODE-TASK-001"
+    },
+    {
+      "from": "NODE-TASK-001",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-002",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-002 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-002",
+      "to": "NODE-TASK-002",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-002 implemented by NODE-TASK-002"
+    },
+    {
+      "from": "NODE-TASK-002",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-003",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-003 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-003",
+      "to": "NODE-TASK-003",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-003 implemented by NODE-TASK-003"
+    },
+    {
+      "from": "NODE-TASK-003",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-004",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-004 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-004",
+      "to": "NODE-TASK-004",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-004 implemented by NODE-TASK-004"
+    },
+    {
+      "from": "NODE-TASK-004",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-005",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-005 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-005",
+      "to": "NODE-TASK-005",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-005 implemented by NODE-TASK-005"
+    },
+    {
+      "from": "NODE-TASK-005",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-006",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-006 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-006",
+      "to": "NODE-TASK-006",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-006 implemented by NODE-TASK-006"
+    },
+    {
+      "from": "NODE-TASK-006",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-007",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-007 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-007",
+      "to": "NODE-TASK-007",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-007 implemented by NODE-TASK-007"
+    },
+    {
+      "from": "NODE-TASK-007",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-008",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-008 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-008",
+      "to": "NODE-TASK-008",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-008 implemented by NODE-TASK-008"
+    },
+    {
+      "from": "NODE-TASK-008",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-009",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-009 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-009",
+      "to": "NODE-TASK-009",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-009 implemented by NODE-TASK-009"
+    },
+    {
+      "from": "NODE-TASK-009",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-010",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-010 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-010",
+      "to": "NODE-TASK-010",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-010 implemented by NODE-TASK-010"
+    },
+    {
+      "from": "NODE-TASK-010",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-011",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-011 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-011",
+      "to": "NODE-TASK-011",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-011 implemented by NODE-TASK-011"
+    },
+    {
+      "from": "NODE-TASK-011",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-012",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-012 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-012",
+      "to": "NODE-TASK-012",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-012 implemented by NODE-TASK-012"
+    },
+    {
+      "from": "NODE-TASK-012",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-013",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-013 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-013",
+      "to": "NODE-TASK-013",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-013 implemented by NODE-TASK-013"
+    },
+    {
+      "from": "NODE-TASK-013",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-014",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-014 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-014",
+      "to": "NODE-TASK-014",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-014 implemented by NODE-TASK-014"
+    },
+    {
+      "from": "NODE-TASK-014",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-015",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-015 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-015",
+      "to": "NODE-TASK-015",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-015 implemented by NODE-TASK-015"
+    },
+    {
+      "from": "NODE-TASK-015",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-016",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-016 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-016",
+      "to": "NODE-TASK-016",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-016 implemented by NODE-TASK-016"
+    },
+    {
+      "from": "NODE-TASK-016",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-017",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-017 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-017",
+      "to": "NODE-TASK-017",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-017 implemented by NODE-TASK-017"
+    },
+    {
+      "from": "NODE-TASK-017",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-018",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-018 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-018",
+      "to": "NODE-TASK-018",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-018 implemented by NODE-TASK-018"
+    },
+    {
+      "from": "NODE-TASK-018",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-019",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-019 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-019",
+      "to": "NODE-TASK-019",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-019 implemented by NODE-TASK-019"
+    },
+    {
+      "from": "NODE-TASK-019",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-020",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-020 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-020",
+      "to": "NODE-TASK-020",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-020 implemented by NODE-TASK-020"
+    },
+    {
+      "from": "NODE-TASK-020",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-021",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-021 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-021",
+      "to": "NODE-TASK-021",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-021 implemented by NODE-TASK-021"
+    },
+    {
+      "from": "NODE-TASK-021",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-022",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-022 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-022",
+      "to": "NODE-TASK-022",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-022 implemented by NODE-TASK-022"
+    },
+    {
+      "from": "NODE-TASK-022",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-023",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-023 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-023",
+      "to": "NODE-TASK-023",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-023 implemented by NODE-TASK-023"
+    },
+    {
+      "from": "NODE-TASK-023",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-024",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-024 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-024",
+      "to": "NODE-TASK-024",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-024 implemented by NODE-TASK-024"
+    },
+    {
+      "from": "NODE-TASK-024",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-025",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-025 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-025",
+      "to": "NODE-TASK-025",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-025 implemented by NODE-TASK-025"
+    },
+    {
+      "from": "NODE-TASK-025",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-026",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-026 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-026",
+      "to": "NODE-TASK-026",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-026 implemented by NODE-TASK-026"
+    },
+    {
+      "from": "NODE-TASK-026",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-027",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-027 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-027",
+      "to": "NODE-TASK-027",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-027 implemented by NODE-TASK-027"
+    },
+    {
+      "from": "NODE-TASK-027",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-028",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-028 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-028",
+      "to": "NODE-TASK-028",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-028 implemented by NODE-TASK-028"
+    },
+    {
+      "from": "NODE-TASK-028",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-029",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-029 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-029",
+      "to": "NODE-TASK-029",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-029 implemented by NODE-TASK-029"
+    },
+    {
+      "from": "NODE-TASK-029",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-030",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-030 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-030",
+      "to": "NODE-TASK-030",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-030 implemented by NODE-TASK-030"
+    },
+    {
+      "from": "NODE-TASK-030",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-031",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-031 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-031",
+      "to": "NODE-TASK-031",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-031 implemented by NODE-TASK-031"
+    },
+    {
+      "from": "NODE-TASK-031",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-032",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-032 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-032",
+      "to": "NODE-TASK-032",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-032 implemented by NODE-TASK-032"
+    },
+    {
+      "from": "NODE-TASK-032",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-033",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-033 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-033",
+      "to": "NODE-TASK-033",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-033 implemented by NODE-TASK-033"
+    },
+    {
+      "from": "NODE-TASK-033",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-034",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-034 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-034",
+      "to": "NODE-TASK-034",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-034 implemented by NODE-TASK-034"
+    },
+    {
+      "from": "NODE-TASK-034",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-035",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-035 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-035",
+      "to": "NODE-TASK-035",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-035 implemented by NODE-TASK-035"
+    },
+    {
+      "from": "NODE-TASK-035",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-036",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-036 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-036",
+      "to": "NODE-TASK-036",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-036 implemented by NODE-TASK-036"
+    },
+    {
+      "from": "NODE-TASK-036",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-037",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-037 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-037",
+      "to": "NODE-TASK-037",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-037 implemented by NODE-TASK-037"
+    },
+    {
+      "from": "NODE-TASK-037",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-038",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-038 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-038",
+      "to": "NODE-TASK-038",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-038 implemented by NODE-TASK-038"
+    },
+    {
+      "from": "NODE-TASK-038",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-039",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-039 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-039",
+      "to": "NODE-TASK-039",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-039 implemented by NODE-TASK-039"
+    },
+    {
+      "from": "NODE-TASK-039",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-040",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-040 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-040",
+      "to": "NODE-TASK-040",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-040 implemented by NODE-TASK-040"
+    },
+    {
+      "from": "NODE-TASK-040",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-041",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-041 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-041",
+      "to": "NODE-TASK-041",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-041 implemented by NODE-TASK-041"
+    },
+    {
+      "from": "NODE-TASK-041",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-042",
+      "to": "NODE-COND-SCOPE",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Constraint/prohibition REQ-042 enforced by scope condition"
+    },
+    {
+      "from": "REQ-042",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Bound to project verification suite"
+    },
+    {
+      "from": "REQ-043",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-043 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-043",
+      "to": "NODE-TASK-042",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-043 implemented by NODE-TASK-042"
+    },
+    {
+      "from": "NODE-TASK-042",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-044",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-044 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-044",
+      "to": "NODE-TASK-043",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-044 implemented by NODE-TASK-043"
+    },
+    {
+      "from": "NODE-TASK-043",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-045",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-045 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-045",
+      "to": "NODE-TASK-044",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-045 implemented by NODE-TASK-044"
+    },
+    {
+      "from": "NODE-TASK-044",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-046",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-046 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-046",
+      "to": "NODE-TASK-045",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-046 implemented by NODE-TASK-045"
+    },
+    {
+      "from": "NODE-TASK-045",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-047",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-047 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-047",
+      "to": "NODE-TASK-046",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-047 implemented by NODE-TASK-046"
+    },
+    {
+      "from": "NODE-TASK-046",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-048",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-048 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-048",
+      "to": "NODE-TASK-047",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-048 implemented by NODE-TASK-047"
+    },
+    {
+      "from": "NODE-TASK-047",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-049",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-049 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-049",
+      "to": "NODE-TASK-048",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-049 implemented by NODE-TASK-048"
+    },
+    {
+      "from": "NODE-TASK-048",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-050",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-050 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-050",
+      "to": "NODE-TASK-049",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-050 implemented by NODE-TASK-049"
+    },
+    {
+      "from": "NODE-TASK-049",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-051",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-051 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-051",
+      "to": "NODE-TASK-050",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-051 implemented by NODE-TASK-050"
+    },
+    {
+      "from": "NODE-TASK-050",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-052",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-052 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-052",
+      "to": "NODE-TASK-051",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-052 implemented by NODE-TASK-051"
+    },
+    {
+      "from": "NODE-TASK-051",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-053",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-053 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-053",
+      "to": "NODE-TASK-052",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-053 implemented by NODE-TASK-052"
+    },
+    {
+      "from": "NODE-TASK-052",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-054",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-054 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-054",
+      "to": "NODE-TASK-053",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-054 implemented by NODE-TASK-053"
+    },
+    {
+      "from": "NODE-TASK-053",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-055",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-055 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-055",
+      "to": "NODE-TASK-054",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-055 implemented by NODE-TASK-054"
+    },
+    {
+      "from": "NODE-TASK-054",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-056",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-056 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-056",
+      "to": "NODE-TASK-055",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-056 implemented by NODE-TASK-055"
+    },
+    {
+      "from": "NODE-TASK-055",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-057",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-057 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-057",
+      "to": "NODE-TASK-056",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-057 implemented by NODE-TASK-056"
+    },
+    {
+      "from": "NODE-TASK-056",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-058",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-058 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-058",
+      "to": "NODE-TASK-057",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-058 implemented by NODE-TASK-057"
+    },
+    {
+      "from": "NODE-TASK-057",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-059",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-059 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-059",
+      "to": "NODE-TASK-058",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-059 implemented by NODE-TASK-058"
+    },
+    {
+      "from": "NODE-TASK-058",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-060",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-060 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-060",
+      "to": "NODE-TASK-059",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-060 implemented by NODE-TASK-059"
+    },
+    {
+      "from": "NODE-TASK-059",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-061",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-061 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-061",
+      "to": "NODE-TASK-060",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-061 implemented by NODE-TASK-060"
+    },
+    {
+      "from": "NODE-TASK-060",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "REQ-062",
+      "to": "VERIF-001",
+      "from_dimension": "requirement",
+      "to_dimension": "verification",
+      "relation": "verified_by",
+      "rationale": "Requirement REQ-062 verified by VERIF-001"
+    },
+    {
+      "from": "REQ-062",
+      "to": "NODE-VAL-REQ-061",
+      "from_dimension": "requirement",
+      "to_dimension": "execution",
+      "relation": "implemented_by",
+      "rationale": "Requirement REQ-062 implemented by NODE-VAL-REQ-061"
+    },
+    {
+      "from": "NODE-VAL-REQ-061",
+      "to": "NODE-PARALLEL-FANOUT",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Execution task starts after planning/scope anchor"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-001",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-002",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-003",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-004",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-005",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-006",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-007",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-008",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-009",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-010",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-011",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-012",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-013",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-014",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-015",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-016",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-017",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-018",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-019",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-020",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-021",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-022",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-023",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-024",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-025",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-026",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-027",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-028",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-029",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-030",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-031",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-032",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-033",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-034",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-035",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-036",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-037",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-038",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-039",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-040",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-041",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-042",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-043",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-044",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-045",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-046",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-047",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-048",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-049",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-050",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-051",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-052",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-053",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-054",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-055",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-056",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-057",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-058",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-059",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-TASK-060",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-MERGE-JOIN",
+      "to": "NODE-VAL-REQ-061",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Merge waits for task"
+    },
+    {
+      "from": "NODE-RETRY-POLICY",
+      "to": "NODE-MERGE-JOIN",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Diagnostic gate inspects merged/validated execution"
+    },
+    {
+      "from": "NODE-FINAL-AUDIT",
+      "to": "NODE-RETRY-POLICY",
+      "from_dimension": "execution",
+      "to_dimension": "execution",
+      "relation": "depends_on",
+      "rationale": "Final audit is terminal gate"
+    }
+  ],
+  "conflicts": [],
+  "ambiguities": [
+    {
+      "req_id": "REQ-060",
+      "reason": "vague qualifier 'appropriate' lacks measurable criteria",
+      "span": {
+        "start_byte": 1778,
+        "end_byte": 1887,
+        "start_line": 64,
+        "end_line": 64,
+        "excerpt": "Stack: React, TypeScript, Vite, CSS (or an appropriate styling library already available in the environment)."
+      }
+    }
+  ]
+}

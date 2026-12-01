@@ -1,0 +1,91 @@
+{
+  "arm": "prompt-only",
+  "url": "http://127.0.0.1:4173",
+  "totalChecks": 10,
+  "passedChecks": 10,
+  "failedChecks": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "ACC-01",
+      "category": "dashboard",
+      "description": "Dashboard summary metrics are populated and consistent",
+      "passed": true,
+      "durationMs": 37,
+      "detail": "projects=4, tasks=14, completed=4, pending=10, overdue=2"
+    },
+    {
+      "id": "ACC-02",
+      "category": "dashboard",
+      "description": "Dashboard shows recently updated projects and upcoming deadlines",
+      "passed": true,
+      "durationMs": 5,
+      "detail": "progressbar=29%"
+    },
+    {
+      "id": "ACC-03",
+      "category": "projects",
+      "description": "Project creation validates empty input and persists new project with color & deadline",
+      "passed": true,
+      "durationMs": 311,
+      "detail": "created Benchmark QA Project"
+    },
+    {
+      "id": "ACC-04",
+      "category": "projects",
+      "description": "Project can be edited and deleted with confirmation dialog",
+      "passed": true,
+      "durationMs": 299,
+      "detail": "edit + cancel + confirmed delete passed"
+    },
+    {
+      "id": "ACC-05",
+      "category": "tasks",
+      "description": "Task creation validates empty title and creates task with priority, status, and due date",
+      "passed": true,
+      "durationMs": 265,
+      "detail": "created Persistence Probe Task"
+    },
+    {
+      "id": "ACC-06",
+      "category": "tasks",
+      "description": "Task can be edited and marked completed via checkbox",
+      "passed": true,
+      "durationMs": 173,
+      "detail": "edit + toggle complete passed"
+    },
+    {
+      "id": "ACC-07",
+      "category": "organization",
+      "description": "Search, status, priority, project, overdue filters, sort, and empty state work",
+      "passed": true,
+      "durationMs": 252,
+      "detail": "combined=4, overdue=2"
+    },
+    {
+      "id": "ACC-08",
+      "category": "persistence",
+      "description": "Created/updated task survives full browser page reload",
+      "passed": true,
+      "durationMs": 768,
+      "detail": "reload persistence + task delete verified"
+    },
+    {
+      "id": "ACC-09",
+      "category": "ui",
+      "description": "Desktop (1440), Tablet (768), and Mobile (390) render without horizontal overflow",
+      "passed": true,
+      "durationMs": 448,
+      "detail": "zero overflow across 1440, 768, 390 + mobile drawer works"
+    },
+    {
+      "id": "ACC-10",
+      "category": "ui",
+      "description": "Zero console errors or uncaught page errors occurred",
+      "passed": true,
+      "durationMs": 0,
+      "detail": "0 console errors, 0 page errors"
+    }
+  ]
+}

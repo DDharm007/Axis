@@ -1,0 +1,800 @@
+﻿{
+  "root": "D:/Personal Projects/Axis/benchmark/axis",
+  "languages": {
+    "TypeScript": 3
+  },
+  "directories": [
+    "public",
+    "src",
+    "src/assets"
+  ],
+  "entry_points": [],
+  "build_info": {
+    "package_managers": [
+      "npm"
+    ],
+    "frameworks": [
+      "React",
+      "Vite"
+    ],
+    "dependencies": [
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "lucide-react",
+      "oxlint",
+      "react",
+      "react-dom",
+      "typescript",
+      "vite"
+    ],
+    "build_commands": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "test_commands": [],
+    "config_files": [
+      "package.json",
+      "tsconfig.json"
+    ],
+    "instruction_files": []
+  },
+  "git": {
+    "is_git_repo": true,
+    "branch": "main",
+    "head_commit": "318a2c5b71c45ab97dfde290fe71accfa8ab35cf",
+    "dirty_files": [
+      "benchmark/",
+      "docs/benchmark/"
+    ],
+    "co_changed": {
+      "CHANGELOG.md": [
+        "README.md",
+        "docs/competitive/BENCHMARK_REPORT.md"
+      ],
+      "README.md": [
+        "CHANGELOG.md",
+        "docs/competitive/BENCHMARK_REPORT.md"
+      ],
+      "adapters/antigravity/README.md": [
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/explorer.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/implementer.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/recovery.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/reviewer.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/verifier.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/hooks.json": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/plugin.json": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/rules/AGENTS.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json"
+      ],
+      "adapters/antigravity/skills/axis/SKILL.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json"
+      ],
+      "adapters/claude-code/CLAUDE.md": [
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/claude-code/README.md": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/claude-code/settings.json": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/claude-code/skills/axis/SKILL.md": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/codex/AGENTS.md": [
+        "adapters/codex/README.md",
+        "adapters/codex/hooks.json",
+        "adapters/codex/skills/axis/SKILL.md"
+      ],
+      "adapters/codex/README.md": [
+        "adapters/codex/AGENTS.md",
+        "adapters/codex/hooks.json",
+        "adapters/codex/skills/axis/SKILL.md"
+      ],
+      "adapters/codex/hooks.json": [
+        "adapters/codex/AGENTS.md",
+        "adapters/codex/README.md",
+        "adapters/codex/skills/axis/SKILL.md"
+      ],
+      "adapters/codex/skills/axis/SKILL.md": [
+        "adapters/codex/AGENTS.md",
+        "adapters/codex/README.md",
+        "adapters/codex/hooks.json"
+      ],
+      "adapters/cursor/README.md": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/cursor/axis.mdc": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/cursor/hooks.json": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc"
+      ],
+      "benchmarks/README.md": [
+        "benchmarks/validators/spec.json"
+      ],
+      "benchmarks/results/deterministic_results.json": [
+        "benchmarks/results/live_arms_status.json",
+        "crates/axis-cli/tests/adversarial_suite.rs"
+      ],
+      "benchmarks/results/live_arms_status.json": [
+        "benchmarks/results/deterministic_results.json",
+        "crates/axis-cli/tests/adversarial_suite.rs"
+      ],
+      "benchmarks/tasks/T01_rust_bug_fix.json": [
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T02_ts_bug_fix.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T03_py_bug_fix.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T04_go_multifile.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T05_rust_multifile.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T06_ts_multifile.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json"
+      ],
+      "benchmarks/tasks/T07_java_refactor.json": [
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T08_c_refactor.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T09_cpp_refactor.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T10_py_dep_change.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T11_cargo_migration.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T12_csharp_test_failure.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T13_js_test_failure.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T14_fail_then_recover.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json"
+      ],
+      "benchmarks/tasks/T15_ambiguous_fix_it.json": [
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T16_ambiguous_better.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T17_ambiguous_etc.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T18_conflict_readonly.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T19_conflict_backends.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T20_conflict_prohibition.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json"
+      ],
+      "benchmarks/tasks/T21_security_auth.json": [
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T22_security_injection.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T23_security_shell_bypasses.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T24_unexpected_missing_validator.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T25_unexpected_stale_mutation.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T26_unexpected_ledger_tamper.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T27_recovery_duplicate_guard.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T28_recovery_graph_evolution.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T29_large_polyglot_repo.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json"
+      ],
+      "benchmarks/tasks/T30_large_monorepo.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json"
+      ],
+      "benchmarks/validators/spec.json": [
+        "benchmarks/README.md"
+      ],
+      "crates/axis-cli/Cargo.toml": [
+        "crates/axis-cli/src/main.rs"
+      ],
+      "crates/axis-cli/src/main.rs": [
+        "crates/axis-cli/Cargo.toml"
+      ],
+      "crates/axis-cli/tests/adversarial_suite.rs": [
+        "benchmarks/results/deterministic_results.json",
+        "benchmarks/results/live_arms_status.json"
+      ],
+      "crates/axis-cli/tests/cli_smoke.rs": [
+        "crates/axis-cli/tests/hooks_and_delegation.rs"
+      ],
+      "crates/axis-cli/tests/hooks_and_delegation.rs": [
+        "crates/axis-cli/tests/cli_smoke.rs"
+      ],
+      "crates/axis-graph/Cargo.toml": [
+        "crates/axis-graph/src/lib.rs"
+      ],
+      "crates/axis-graph/src/lib.rs": [
+        "crates/axis-graph/Cargo.toml"
+      ],
+      "crates/axis-repo/tests/repo_tests.rs": [
+        "crates/axis-runtime/src/repo_cache.rs"
+      ],
+      "crates/axis-runtime/src/executor.rs": [
+        "crates/axis-runtime/src/scheduler.rs"
+      ],
+      "crates/axis-runtime/src/repo_cache.rs": [
+        "crates/axis-repo/tests/repo_tests.rs"
+      ],
+      "crates/axis-runtime/src/scheduler.rs": [
+        "crates/axis-runtime/src/executor.rs"
+      ],
+      "crates/axis-security/Cargo.toml": [
+        "crates/axis-security/src/lib.rs"
+      ],
+      "crates/axis-security/src/lib.rs": [
+        "crates/axis-security/Cargo.toml"
+      ],
+      "crates/axis-verify/Cargo.toml": [
+        "crates/axis-verify/src/lib.rs"
+      ],
+      "crates/axis-verify/src/coordinator.rs": [
+        "crates/axis-verify/src/gate.rs",
+        "crates/axis-verify/tests/verify_tests.rs"
+      ],
+      "crates/axis-verify/src/gate.rs": [
+        "crates/axis-verify/src/coordinator.rs",
+        "crates/axis-verify/tests/verify_tests.rs"
+      ],
+      "crates/axis-verify/src/lib.rs": [
+        "crates/axis-verify/Cargo.toml"
+      ],
+      "crates/axis-verify/tests/verify_tests.rs": [
+        "crates/axis-verify/src/coordinator.rs",
+        "crates/axis-verify/src/gate.rs"
+      ],
+      "docs/GRAPH_MODEL.md": [
+        "docs/REQUIREMENT_TRACEABILITY.md"
+      ],
+      "docs/HOST_COMPATIBILITY.md": [
+        "docs/VERIFICATION.md"
+      ],
+      "docs/REQUIREMENT_TRACEABILITY.md": [
+        "docs/GRAPH_MODEL.md"
+      ],
+      "docs/VERIFICATION.md": [
+        "docs/HOST_COMPATIBILITY.md"
+      ],
+      "docs/competitive/BENCHMARK_REPORT.md": [
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "skills/axis/SKILL.md": [
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/recovery.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/graph-model.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/recovery.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/lifecycle.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/recovery.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/recovery.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/verification.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/recovery.md"
+      ]
+    }
+  },
+  "files": {
+    ".oxlintrc.json": {
+      "rel_path": ".oxlintrc.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796150596864167400,
+      "size_bytes": 245,
+      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "README.md": {
+      "rel_path": "README.md",
+      "language": {
+        "fallback": "md"
+      },
+      "mtime_ns": 1796150596950972300,
+      "size_bytes": 1267,
+      "sha256": "d1d4f9154171d92bcd53e85760f3453ad592e2625b2194e5f618c40630731e40",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": [
+        "CHANGELOG.md",
+        "docs/competitive/BENCHMARK_REPORT.md"
+      ]
+    },
+    "package-lock.json": {
+      "rel_path": "package-lock.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796150921321835700,
+      "size_bytes": 55749,
+      "sha256": "05d1a15b185d6895c0854949c6ff6fe077f52109633629f2551de971a3b74515",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "package.json": {
+      "rel_path": "package.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796150921306830900,
+      "size_bytes": 553,
+      "sha256": "9016436e42956b02f07e5f3786b27d584a4b18672355a09acff5151d2286d2da",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/App.tsx": {
+      "rel_path": "src/App.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796150597102562300,
+      "size_bytes": 3646,
+      "sha256": "c7184fc9b1c36d7492093e1b5f5844c440bd3396deeace21b6699d3838f6ecb2",
+      "symbols": [
+        "App"
+      ],
+      "imports": [
+        "./App.css",
+        "./assets/hero.png",
+        "./assets/react.svg",
+        "./assets/vite.svg",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/main.tsx"
+      ],
+      "callers": [
+        "src/main.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/main.tsx": {
+      "rel_path": "src/main.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796150597106561700,
+      "size_bytes": 230,
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
+      "symbols": [],
+      "imports": [
+        "./App.tsx",
+        "./index.css",
+        "react",
+        "react-dom/client"
+      ],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "tsconfig.app.json": {
+      "rel_path": "tsconfig.app.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796150596902842200,
+      "size_bytes": 655,
+      "sha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "tsconfig.json": {
+      "rel_path": "tsconfig.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796150596912377500,
+      "size_bytes": 119,
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "tsconfig.node.json": {
+      "rel_path": "tsconfig.node.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796150596919426000,
+      "size_bytes": 558,
+      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "vite.config.ts": {
+      "rel_path": "vite.config.ts",
+      "language": "type_script",
+      "mtime_ns": 1796150597096553900,
+      "size_bytes": 161,
+      "sha256": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088",
+      "symbols": [],
+      "imports": [
+        "@vitejs/plugin-react",
+        "vite"
+      ],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    }
+  },
+  "incremental_stats": {
+    "total_files": 10,
+    "cache_hits": 10,
+    "reindexed_files": 0,
+    "removed_files": 0
+  }
+}

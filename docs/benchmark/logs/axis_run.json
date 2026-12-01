@@ -1,0 +1,19 @@
+﻿{
+  "execution_nodes": 69,
+  "graph_version": 1,
+  "prompt_sha256": "ac56995ec18d175e80878e4950552b9a8237806f409ee979be9d1dc0da806f94",
+  "requirements": 62,
+  "run": {
+    "created_at": "2026-12-01T18:48:42.876323Z",
+    "current_graph_version": 1,
+    "id": "RUN-40f6f59bce56",
+    "mode": "implement",
+    "phase": "PLAN",
+    "planning_mode": "DEEP",
+    "planning_rationale": "Selected DEEP planning due to complexity/risk factors (high-requirement-count, broad-dependency-fanout).",
+    "prompt_sha256": "ac56995ec18d175e80878e4950552b9a8237806f409ee979be9d1dc0da806f94",
+    "repo_root": "D:\\Personal Projects\\Axis\\benchmark\\axis",
+    "updated_at": "2026-12-01T18:48:42.882613800Z"
+  },
+  "verification_nodes": 1
+}
