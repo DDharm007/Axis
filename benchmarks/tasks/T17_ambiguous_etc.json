@@ -1,0 +1,18 @@
+{
+  "id": "T17",
+  "category": "ambiguous_request",
+  "title": "Open-ended list request with etc. flags ambiguity",
+  "prompt": "Refactor validation, errors, etc. as needed",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/val.rs": "pub fn valid() -> bool { true }\n"
+  },
+  "scenario": {
+    "expect_ambiguity": true,
+    "expect_human_gate": true,
+    "expect_conflict": false,
+    "expect_audit_pass": false
+  }
+}
