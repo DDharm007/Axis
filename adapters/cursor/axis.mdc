@@ -1,0 +1,11 @@
+---
+description: AXIS graph-guided coding-agent execution rules ensuring requirement traceability, grounded edits, and fresh evidence verification.
+alwaysApply: true
+---
+
+# AXIS Rules for Cursor
+
+1. Run `axis inspect .` and `axis run --prompt-file <request.md>` for multi-step or high-risk coding tasks.
+2. Read target files before modifying them (`read-before-write` enforced by `preToolUse` when `.axis` is active).
+3. Treat edits (`COMPLETED`) as unverified until fresh passing checks run via `axis verify -- ...`.
+4. Confirm completion via `axis audit` before closing a task; diagnose failures through `axis recover`.
