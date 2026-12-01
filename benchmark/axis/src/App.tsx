@@ -1,11 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   CheckSquare,
+  Download,
   FolderKanban,
   LayoutDashboard,
   Menu,
   Plus,
   RotateCcw,
+  Upload,
   X,
 } from 'lucide-react';
 import { ConfirmModal } from './components/ConfirmModal';
@@ -22,9 +24,13 @@ import {
   writeWorkspace,
   type WorkspacePayload,
 } from './storage';
+import {
+  exportWorkspaceJSON,
+  filterAndSortTasks,
+  parseWorkspacePayload,
+} from './workspace';
 import type {
   ActiveTab,
-  Priority,
   Project,
   TaskFilterState,
   TaskItem,
@@ -38,12 +44,6 @@ const DEFAULT_FILTERS: TaskFilterState = {
   projectId: 'all',
   overdueOnly: false,
   sort: 'due_asc',
-};
-
-const PRIO_WEIGHT: Record<Priority, number> = {
-  high: 3,
-  medium: 2,
-  low: 1,
 };
 
 export function App() {
@@ -62,6 +62,84 @@ export function App() {
   const [deleteProjectTarget, setDeleteProjectTarget] = useState<Project | null>(null);
   const [deleteTaskTarget, setDeleteTaskTarget] = useState<TaskItem | null>(null);
   const [resetOpen, setResetOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<'list' | 'board'>('list');
+  const importInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT';
+
+      if (e.key === 'Escape') {
+        setProjectModalOpen(false);
+        setEditingProject(null);
+        setTaskModalOpen(false);
+        setEditingTask(null);
+        setDeleteProjectTarget(null);
+        setDeleteTaskTarget(null);
+        setResetOpen(false);
+        return;
+      }
+
+      if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === '/') {
+        e.preventDefault();
+        setTab('tasks');
+        window.setTimeout(() => {
+          const searchEl = document.querySelector<HTMLInputElement>(
+            'input[aria-label="Search tasks"]',
+          );
+          searchEl?.focus();
+        }, 0);
+      } else if (e.key === 'n') {
+        e.preventDefault();
+        setEditingTask(null);
+        setTaskModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleExportWorkspace = () => {
+    const json = exportWorkspaceJSON(workspace.data);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `taskflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportWorkspace = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const text = await file.text();
+    const parsed = parseWorkspacePayload(text);
+    if (!parsed.ok) {
+      setWorkspace((prev) => ({
+        ...prev,
+        warning: `Import failed: ${parsed.error}`,
+      }));
+      return;
+    }
+    const err = writeWorkspace(parsed.data);
+    setWorkspace({
+      data: parsed.data,
+      warning:
+        err ??
+        (parsed.droppedInvalid > 0
+          ? `Imported backup (${parsed.droppedInvalid} invalid record(s) skipped).`
+          : null),
+    });
+    setFilters(DEFAULT_FILTERS);
+  };
 
   const updateData = (updater: (prev: WorkspacePayload) => WorkspacePayload) => {
     setWorkspace((prev) => {
@@ -73,33 +151,7 @@ export function App() {
 
   const { projects, tasks } = workspace.data;
 
-  const visibleTasks = useMemo(() => {
-    const q = filters.search.trim().toLowerCase();
-    const list = tasks.filter((t) => {
-      if (filters.status !== 'all' && t.status !== filters.status) return false;
-      if (filters.priority !== 'all' && t.priority !== filters.priority) return false;
-      if (filters.projectId !== 'all' && t.projectId !== filters.projectId) return false;
-      if (filters.overdueOnly && !isOverdueTask(t)) return false;
-      if (q && !t.title.toLowerCase().includes(q) && !t.description.toLowerCase().includes(q)) {
-        return false;
-      }
-      return true;
-    });
-
-    list.sort((a, b) => {
-      if (filters.sort === 'due_asc') {
-        return (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31');
-      }
-      if (filters.sort === 'due_desc') {
-        return (b.dueDate || '0000-01-01').localeCompare(a.dueDate || '0000-01-01');
-      }
-      if (filters.sort === 'priority_desc') {
-        return PRIO_WEIGHT[b.priority] - PRIO_WEIGHT[a.priority];
-      }
-      return PRIO_WEIGHT[a.priority] - PRIO_WEIGHT[b.priority];
-    });
-    return list;
-  }, [tasks, filters]);
+  const visibleTasks = useMemo(() => filterAndSortTasks(tasks, filters), [tasks, filters]);
 
   const overdueCount = tasks.filter(isOverdueTask).length;
 
@@ -160,7 +212,44 @@ export function App() {
           </button>
         </nav>
 
-        <div style={{ marginTop: 'auto', paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+        <div
+          style={{
+            marginTop: 'auto',
+            paddingTop: 12,
+            borderTop: '1px solid var(--border)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+          }}
+        >
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ padding: '7px 8px', fontSize: '0.8rem' }}
+              onClick={handleExportWorkspace}
+              aria-label="Export workspace JSON backup"
+            >
+              <Download size={13} /> Export
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ padding: '7px 8px', fontSize: '0.8rem' }}
+              onClick={() => importInputRef.current?.click()}
+              aria-label="Import workspace JSON backup"
+            >
+              <Upload size={13} /> Import
+            </button>
+          </div>
+          <input
+            ref={importInputRef}
+            type="file"
+            accept=".json,application/json"
+            style={{ display: 'none' }}
+            aria-label="Import workspace JSON file"
+            onChange={handleImportWorkspace}
+          />
           <button
             type="button"
             className="btn btn-secondary"
@@ -169,6 +258,9 @@ export function App() {
           >
             <RotateCcw size={14} /> Reset Sample Data
           </button>
+          <div style={{ fontSize: '0.72rem', color: 'var(--soft)', textAlign: 'center' }}>
+            Shortcuts: <code>/</code> search · <code>n</code> new task
+          </div>
         </div>
       </aside>
 
@@ -279,6 +371,8 @@ export function App() {
               totalTaskCount={tasks.length}
               projects={projects}
               filters={filters}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
               onFiltersChange={setFilters}
               onCreate={() => {
                 setEditingTask(null);
@@ -292,6 +386,15 @@ export function App() {
               onToggleComplete={(task) => {
                 const now = new Date().toISOString();
                 const nextStatus: TaskStatus = task.status === 'completed' ? 'todo' : 'completed';
+                updateData((prev) => ({
+                  ...prev,
+                  tasks: prev.tasks.map((t) =>
+                    t.id === task.id ? { ...t, status: nextStatus, updatedAt: now } : t,
+                  ),
+                }));
+              }}
+              onStatusChange={(task, nextStatus) => {
+                const now = new Date().toISOString();
                 updateData((prev) => ({
                   ...prev,
                   tasks: prev.tasks.map((t) =>

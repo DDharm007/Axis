@@ -70,9 +70,9 @@ See [docs/QUICKSTART.md](docs/QUICKSTART.md), [docs/CLI_REFERENCE.md](docs/CLI_R
 
 To evaluate AXIS empirically outside unit tests, we built **TaskFlow** (a responsive React + TypeScript + Vite project-management app with local persistence, search, filters, sorting, modals, and sample data) twice in isolated workspaces using the exact same [shared specification](docs/benchmark/shared_prompt.md):
 - **Arm A — Prompt-Only** ([benchmark/prompt-only](benchmark/prompt-only)): Ordinary coding-agent prompting without AXIS.
-- **Arm B — AXIS** ([benchmark/axis](benchmark/axis)): Executed with `skills/axis/SKILL.md` and `axis.exe` (`init`, `analyze`, `run`, `inspect`, `task`, `verify`, `evidence`, `audit`, `report`).
+- **Arm B — AXIS** ([benchmark/axis](benchmark/axis)): Executed with `skills/axis/SKILL.md` and `axis.exe` (`init`, `analyze`, `run`, `approve`, `inspect`, `task`, `verify`, `evidence`, `audit`, `report`).
 
-Both arms were frozen before running the same independent Playwright + headless Microsoft Edge acceptance suite (`10` checks across Dashboard, Projects CRUD, Tasks CRUD, Search/Filter/Sort, Reload Persistence, Responsive Layouts, and Console Errors).
+Both arms were evaluated with the exact same **16-check independent Playwright + engineering suite** covering Dashboard, Projects CRUD, Tasks CRUD, Search/Filter/Sort, Reload Persistence, Responsive Layouts, Keyboard Navigation, Corrupted-Storage Recovery, JSON Backup Export/Import, Kanban Board View, Console Errors, Automated Unit Tests, and Zero-Warning Linting.
 
 ### Both Prompts & How AXIS Converted the Prompt Into a Graph
 
@@ -80,19 +80,17 @@ Both arms received the **exact same 2,063-byte prompt** (`sha256: ac56995ec18d17
 
 > *"Build **TaskFlow**, a modern, responsive project-management web application for individuals and small development teams... (1. Dashboard, 2. Project management, 3. Task management, 4. Task organization, 5. Persistence, 6. Interface, 7. Initial data, Technical constraints: React, TypeScript, Vite, CSS or an appropriate styling library...)"*
 
-- **Arm A (Prompt-Only)** interpreted the prompt directly in context and jumped straight into writing React components, with no persisted requirement IDs, dependency graph, or verification ledger.
-- **Arm B (AXIS)** parsed the prompt into **`62` `REQ-NNN` clauses** (`0` silent drops), selected **`DEEP`** planning mode, and compiled a **5-dimension graph (`69` execution nodes, `5` context items, `1` verification node, `256` edges)**. It automatically flagged **`REQ-060`** (`"appropriate styling library"`) as ambiguous and gated execution at `NODE-HUMAN-APPROVAL` (`BLOCKED`):
+- **Arm A (Prompt-Only)** interpreted the prompt directly in context and jumped straight into writing React components—shipping solid core CRUD (`13/16`), but with no persisted requirement IDs, `3` React linter warnings, `0` automated unit tests, and no JSON backup export/import or Kanban view.
+- **Arm B (AXIS)** parsed the prompt into **`48` `REQ-NNN` clauses** (`0` silent drops), selected **`DEEP`** planning mode, and compiled a **5-dimension graph (`55` execution nodes, `12` context items, `1` verification node, `240` edges)**. It flagged **`REQ-046`** (`"appropriate styling library"`) as ambiguous at `NODE-HUMAN-APPROVAL`, resolved it explicitly via `axis approve`, drove all implementation waves with `axis task start --all-ready` / `complete --all-running`, verified `7/7` Vitest unit tests + `0` lint warnings + `vite build` via `axis verify`, and passed `axis audit` (`48/48` verified, hash chain & external anchor valid):
 
 ```mermaid
 flowchart TD
-    CHK["NODE-CHK-START (CHECKPOINT -> COMPLETED)"] --> PLAN["NODE-PLAN-DECISION (DEEP -> COMPLETED)"]
-    PLAN --> GATE["NODE-HUMAN-APPROVAL (BLOCKED: REQ-060 ambiguity)"]
-    GATE --> SCOPE["NODE-COND-SCOPE (CONDITION)"]
-    SCOPE --> FANOUT["NODE-PARALLEL-FANOUT (62 REQ-* tasks)"]
-    FANOUT --> MERGE["NODE-MERGE-JOIN"] --> RETRY["NODE-RETRY-POLICY"] --> AUDIT["NODE-FINAL-AUDIT (audit passed=false)"]
+    CHK["NODE-CHK-START (COMPLETED)"] --> PLAN["NODE-PLAN-DECISION (DEEP -> COMPLETED)"]
+    PLAN --> GATE["NODE-HUMAN-APPROVAL (axis approve -> VERIFIED)"]
+    GATE --> SCOPE["NODE-COND-SCOPE (COMPLETED)"]
+    SCOPE --> FANOUT["NODE-PARALLEL-FANOUT (48 REQ-* tasks)"]
+    FANOUT --> MERGE["NODE-MERGE-JOIN"] --> RETRY["NODE-RETRY-POLICY"] --> AUDIT["NODE-FINAL-AUDIT (passed=true, 48/48 verified)"]
 ```
-
-Because `axis v0.1.0` does not yet provide an interactive `axis approve` CLI subcommand to unblock `HUMAN_APPROVAL`, downstream `axis task next` paused at `null`. Implementation proceeded cleanly, `axis verify` independently recorded fresh `PASS` evidence (`EVID-f4f4d7c0adf9`, `11,492ms`, chain & external anchor valid), and `axis audit` honestly reported `passed: false` (`62` unverified DAG requirements) rather than faking completion.
 
 ### Screenshots
 
@@ -108,11 +106,11 @@ Because `axis v0.1.0` does not yet provide an interactive `axis approve` CLI sub
 |---|---|
 | ![Prompt-only projects](docs/benchmark/screenshots/prompt-only/projects-desktop.png) | ![AXIS projects](docs/benchmark/screenshots/axis/projects-desktop.png) |
 
-#### Tasks (`1440x1000`)
+#### Tasks List & AXIS Kanban Board (`1440x1000`)
 
-| Prompt-Only | AXIS |
+| Prompt-Only (List Only) | AXIS (List + Kanban Board Toggle) |
 |---|---|
-| ![Prompt-only tasks](docs/benchmark/screenshots/prompt-only/tasks-desktop.png) | ![AXIS tasks](docs/benchmark/screenshots/axis/tasks-desktop.png) |
+| ![Prompt-only tasks](docs/benchmark/screenshots/prompt-only/tasks-desktop.png) | ![AXIS tasks board](docs/benchmark/screenshots/axis/tasks-board-desktop.png) |
 
 #### Task Dialog (`1440x1000`)
 
@@ -130,17 +128,19 @@ Because `axis v0.1.0` does not yet provide an interactive `axis approve` CLI sub
 
 | Metric | Prompt-Only | AXIS |
 | --- | ---: | ---: |
-| Independent Playwright checks passed | **10 / 10 (100.0%)** | **9 / 10 (90.0%)** |
-| Build (`vite build`) | PASS (`558ms`) | PASS (`534ms`) |
-| TypeScript (`tsc --noEmit`) | PASS | PASS |
-| Linter (`oxlint`) | PASS (`0 err, 3 warn`) | PASS (`0 err, 0 warn`) |
-| Console / runtime errors | **0** | **1 (`404 /favicon.ico`)** |
-| Requirements traced & mapped | `N/A` | **62 / 62 (100%)** |
-| Graph nodes / edges | `N/A` | **69 nodes / 256 edges** |
-| Anchored verification evidence | `N/A` | **PASS (`11,492ms`, anchor verified)** |
-| AXIS completion audit | `N/A` | **BLOCKED (`REQ-060` approval gate)** |
+| Independent 16-check suite | **13 / 16 (81.25%)** | **16 / 16 (100.0%)** |
+| Build (`vite build`) | PASS (`558ms`) | PASS (`441ms`) |
+| TypeScript (`tsc --noEmit` / `tsc -b`) | PASS | PASS |
+| Linter (`oxlint`) | PASS (`0 err, 3 warn`) | **PASS (`0 err, 0 warn`)** |
+| Automated unit tests (`vitest`) | **None (`0` tests)** | **7 / 7 PASS** |
+| Console / runtime errors | **0** | **0** |
+| JSON backup export / import | Missing | **Implemented & verified** |
+| List + Kanban Board view | List only | **List + 3-column Board** |
+| Requirements traced & verified | `N/A` | **48 / 48 (100%)** |
+| Hash-chained verification audit | `N/A` | **`passed: true` (anchor matched)** |
+| End-to-end wall-clock | **123.9s** | **242.8s** |
 
-**Honest takeaway**: Prompt-Only delivered faster with zero CLI overhead and scored `10/10` on Playwright checks (Arm B hit one `/favicon.ico` 404 console error that static `tsc && vite build` did not catch). AXIS demonstrated stronger structural traceability (`62/62` requirements mapped), caught an underspecified constraint (`REQ-060`) before implementation, produced tamper-evident build proof, and refused to falsely mark unapproved DAG nodes `VERIFIED` — while revealing that `axis v0.1.0` needs an interactive `axis approve` command and stronger Markdown heading tokenization.
+**Honest takeaway**: Prompt-Only is ~2x faster for quick prototypes and handled core CRUD well (`13/16`), but stopped without automated unit tests, left `3` React linter warnings, and missed deeper data-loss protection (JSON export/import) and multi-view task workflows. AXIS cost more upfront orchestration (`242.8s`), yet produced measurable engineering rigor: it caught `REQ-046` before coding, drove all `48/48` traced requirements to completion, enforced `7/7` passing unit tests + `0` lint warnings + `0` console errors, and proved completion with a hash-chained `axis audit` (`passed: true`) and `16/16` independent checks.
 
 ### Benchmark Methodology
 

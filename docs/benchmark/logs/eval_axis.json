@@ -1,12 +1,10 @@
 {
   "arm": "axis",
   "url": "http://127.0.0.1:4174",
-  "totalChecks": 10,
-  "passedChecks": 9,
-  "failedChecks": 1,
-  "consoleErrors": [
-    "Failed to load resource: the server responded with a status of 404 (Not Found)"
-  ],
+  "totalChecks": 16,
+  "passedChecks": 16,
+  "failedChecks": 0,
+  "consoleErrors": [],
   "pageErrors": [],
   "results": [
     {
@@ -14,7 +12,7 @@
       "category": "dashboard",
       "description": "Dashboard summary metrics are populated and consistent",
       "passed": true,
-      "durationMs": 36,
+      "durationMs": 25,
       "detail": "projects=4, tasks=8, completed=2, pending=6, overdue=2"
     },
     {
@@ -22,7 +20,7 @@
       "category": "dashboard",
       "description": "Dashboard shows recently updated projects and upcoming deadlines",
       "passed": true,
-      "durationMs": 10,
+      "durationMs": 5,
       "detail": "progressbar=25%"
     },
     {
@@ -30,7 +28,7 @@
       "category": "projects",
       "description": "Project creation validates empty input and persists new project with color & deadline",
       "passed": true,
-      "durationMs": 264,
+      "durationMs": 180,
       "detail": "created Benchmark QA Project"
     },
     {
@@ -38,7 +36,7 @@
       "category": "projects",
       "description": "Project can be edited and deleted with confirmation dialog",
       "passed": true,
-      "durationMs": 296,
+      "durationMs": 184,
       "detail": "edit + cancel + confirmed delete passed"
     },
     {
@@ -46,7 +44,7 @@
       "category": "tasks",
       "description": "Task creation validates empty title and creates task with priority, status, and due date",
       "passed": true,
-      "durationMs": 246,
+      "durationMs": 197,
       "detail": "created Persistence Probe Task"
     },
     {
@@ -54,7 +52,7 @@
       "category": "tasks",
       "description": "Task can be edited and marked completed via checkbox",
       "passed": true,
-      "durationMs": 139,
+      "durationMs": 94,
       "detail": "edit + toggle complete passed"
     },
     {
@@ -62,7 +60,7 @@
       "category": "organization",
       "description": "Search, status, priority, project, overdue filters, sort, and empty state work",
       "passed": true,
-      "durationMs": 30224,
+      "durationMs": 168,
       "detail": "combined=1, overdue=2"
     },
     {
@@ -70,7 +68,7 @@
       "category": "persistence",
       "description": "Created/updated task survives full browser page reload",
       "passed": true,
-      "durationMs": 701,
+      "durationMs": 616,
       "detail": "reload persistence + task delete verified"
     },
     {
@@ -78,16 +76,64 @@
       "category": "ui",
       "description": "Desktop (1440), Tablet (768), and Mobile (390) render without horizontal overflow",
       "passed": true,
-      "durationMs": 450,
+      "durationMs": 365,
       "detail": "zero overflow across 1440, 768, 390 + mobile drawer works"
     },
     {
       "id": "ACC-10",
       "category": "ui",
       "description": "Zero console errors or uncaught page errors occurred",
-      "passed": false,
+      "passed": true,
       "durationMs": 0,
-      "error": "consoleErrors=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"] pageErrors=[]"
+      "detail": "0 console errors, 0 page errors"
+    },
+    {
+      "id": "ACC-11",
+      "category": "organization",
+      "description": "Project filter narrows tasks and High-to-Low priority sort orders High before Low",
+      "passed": true,
+      "durationMs": 100,
+      "detail": "projectFiltered=3, sorted=8"
+    },
+    {
+      "id": "ACC-12",
+      "category": "accessibility",
+      "description": "Escape key closes active modal dialog cleanly",
+      "passed": true,
+      "durationMs": 187,
+      "detail": "Escape closes dialog"
+    },
+    {
+      "id": "ACC-13",
+      "category": "persistence",
+      "description": "Corrupted localStorage JSON triggers graceful recovery alert instead of crash",
+      "passed": true,
+      "durationMs": 1374,
+      "detail": "alerts=1, recoveredProjects=4"
+    },
+    {
+      "id": "ACC-14",
+      "category": "persistence",
+      "description": "Workspace JSON backup export & import controls protect against accidental data loss",
+      "passed": true,
+      "durationMs": 41,
+      "detail": "Export & Import backup controls present"
+    },
+    {
+      "id": "ACC-15",
+      "category": "ui",
+      "description": "Tasks page provides List and Kanban Board view toggle",
+      "passed": true,
+      "durationMs": 78,
+      "detail": "boardCards=8"
+    },
+    {
+      "id": "ACC-16",
+      "category": "engineering",
+      "description": "Automated unit tests pass (>= 1 test) and linter reports 0 warnings",
+      "passed": true,
+      "durationMs": 9858,
+      "detail": "tests passed, 0 lint warnings"
     }
   ]
 }

@@ -1,4 +1,13 @@
-import { AlertTriangle, Calendar, ListChecks, Pencil, Search, Trash2 } from 'lucide-react';
+import {
+  AlertTriangle,
+  Calendar,
+  Columns3,
+  List,
+  ListChecks,
+  Pencil,
+  Search,
+  Trash2,
+} from 'lucide-react';
 import { isOverdueTask } from '../storage';
 import type { Priority, Project, SortMode, TaskFilterState, TaskItem, TaskStatus } from '../types';
 
@@ -7,11 +16,14 @@ interface TasksPageProps {
   totalTaskCount: number;
   projects: Project[];
   filters: TaskFilterState;
+  viewMode: 'list' | 'board';
+  onViewModeChange: (mode: 'list' | 'board') => void;
   onFiltersChange: (next: TaskFilterState) => void;
   onCreate: () => void;
   onEdit: (task: TaskItem) => void;
   onDelete: (task: TaskItem) => void;
   onToggleComplete: (task: TaskItem) => void;
+  onStatusChange: (task: TaskItem, status: TaskStatus) => void;
 }
 
 const STATUS_LABEL: Record<TaskStatus, string> = {
@@ -31,11 +43,14 @@ export function TasksPage({
   totalTaskCount,
   projects,
   filters,
+  viewMode,
+  onViewModeChange,
   onFiltersChange,
   onCreate,
   onEdit,
   onDelete,
   onToggleComplete,
+  onStatusChange,
 }: TasksPageProps) {
   const projectMap = new Map(projects.map((p) => [p.id, p]));
   const filtered =
@@ -122,6 +137,25 @@ export function TasksPage({
           <option value="priority_asc">Priority (Low to High)</option>
         </select>
 
+        <div className="tf-view-toggle" role="group" aria-label="Task view mode">
+          <button
+            type="button"
+            className={`tf-view-btn ${viewMode === 'list' ? 'active' : ''}`}
+            aria-pressed={viewMode === 'list'}
+            onClick={() => onViewModeChange('list')}
+          >
+            <List size={14} /> List
+          </button>
+          <button
+            type="button"
+            className={`tf-view-btn ${viewMode === 'board' ? 'active' : ''}`}
+            aria-pressed={viewMode === 'board'}
+            onClick={() => onViewModeChange('board')}
+          >
+            <Columns3 size={14} /> Board
+          </button>
+        </div>
+
         {filtered && (
           <button
             type="button"
@@ -158,6 +192,87 @@ export function TasksPage({
               New Task
             </button>
           )}
+        </div>
+      ) : viewMode === 'board' ? (
+        <div className="tf-board" role="region" aria-label="Task board by status">
+          {(['todo', 'in_progress', 'completed'] as TaskStatus[]).map((colStatus) => {
+            const colTasks = tasks.filter((t) => t.status === colStatus);
+            return (
+              <section key={colStatus} className="tf-board-col" aria-label={STATUS_LABEL[colStatus]}>
+                <div className="tf-board-col-head">
+                  <span>{STATUS_LABEL[colStatus]}</span>
+                  <span className="tf-pill">{colTasks.length}</span>
+                </div>
+                {colTasks.length === 0 ? (
+                  <div style={{ fontSize: '0.8rem', color: 'var(--soft)', padding: '12px 4px' }}>
+                    No {STATUS_LABEL[colStatus].toLowerCase()} tasks
+                  </div>
+                ) : (
+                  colTasks.map((task) => {
+                    const overdue = isOverdueTask(task);
+                    const proj = projectMap.get(task.projectId);
+                    return (
+                      <article
+                        key={task.id}
+                        className={`tf-board-card ${overdue ? 'overdue' : ''}`}
+                        data-testid={`board-card-${task.id}`}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
+                          <strong style={{ fontSize: '0.9rem' }}>{task.title}</strong>
+                          <span className={`badge badge-${task.priority}`}>
+                            {PRIO_LABEL[task.priority]}
+                          </span>
+                        </div>
+                        {proj && (
+                          <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
+                            {proj.name}
+                          </span>
+                        )}
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            gap: 6,
+                          }}
+                        >
+                          <select
+                            aria-label={`Change status for ${task.title}`}
+                            className="tf-select"
+                            style={{ padding: '4px 6px', fontSize: '0.78rem' }}
+                            value={task.status}
+                            onChange={(e) => onStatusChange(task, e.target.value as TaskStatus)}
+                          >
+                            <option value="todo">Todo</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                          </select>
+                          <div style={{ display: 'flex', gap: 2 }}>
+                            <button
+                              type="button"
+                              className="btn-icon"
+                              aria-label={`Edit task ${task.title}`}
+                              onClick={() => onEdit(task)}
+                            >
+                              <Pencil size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-icon danger"
+                              aria-label={`Delete task ${task.title}`}
+                              onClick={() => onDelete(task)}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })
+                )}
+              </section>
+            );
+          })}
         </div>
       ) : (
         <div className="tf-task-list">

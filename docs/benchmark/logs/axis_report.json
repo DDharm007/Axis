@@ -1,30 +1,30 @@
 ﻿{
-  "evidence_count": 1,
+  "evidence_count": 12,
   "failure_count": 0,
   "graph_summary": {
-    "context_items": 5,
-    "edges": 256,
-    "execution_nodes": 69,
-    "requirements": 62,
+    "context_items": 12,
+    "edges": 240,
+    "execution_nodes": 55,
+    "requirements": 48,
     "verification_nodes": 1,
-    "version": 6
+    "version": 16
   },
   "prompt": {
     "bytes": 2063,
-    "captured_at": "2026-12-01T18:48:42.876323Z",
+    "captured_at": "2026-12-01T19:12:23.789871200Z",
     "sha256": "ac56995ec18d175e80878e4950552b9a8237806f409ee979be9d1dc0da806f94"
   },
   "run": {
-    "created_at": "2026-12-01T18:48:42.876323Z",
-    "current_graph_version": 6,
-    "id": "RUN-40f6f59bce56",
+    "created_at": "2026-12-01T19:12:23.789871200Z",
+    "current_graph_version": 16,
+    "id": "RUN-8174bc754a87",
     "mode": "implement",
-    "phase": "EXECUTE",
+    "phase": "REPORT",
     "planning_mode": "DEEP",
     "planning_rationale": "Selected DEEP planning due to complexity/risk factors (high-requirement-count, broad-dependency-fanout).",
     "prompt_sha256": "ac56995ec18d175e80878e4950552b9a8237806f409ee979be9d1dc0da806f94",
     "repo_root": "D:\\Personal Projects\\Axis\\benchmark\\axis",
-    "updated_at": "2026-12-01T18:51:50.105540900Z"
+    "updated_at": "2026-12-01T19:16:23.468413500Z"
   },
   "version": "0.1.0"
 }

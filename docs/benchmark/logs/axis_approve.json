@@ -1,0 +1,8 @@
+﻿{
+  "newly_ready": [
+    "NODE-COND-SCOPE"
+  ],
+  "node_id": "NODE-HUMAN-APPROVAL",
+  "note": "Use native modular CSS with custom properties; zero external styling dependencies",
+  "state": "VERIFIED"
+}

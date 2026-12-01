@@ -1,4 +1,5 @@
-import type { Priority, Project, TaskItem, TaskStatus } from '../src/types';
+import type { Project, TaskItem } from '../src/types';
+import { parseWorkspacePayload } from './workspace';
 
 const WORKSPACE_STORAGE_KEY = 'taskflow_workspace_data_v1';
 
@@ -155,9 +156,6 @@ export function createSampleWorkspace(): WorkspacePayload {
   return { projects, tasks };
 }
 
-const VALID_PRIORITIES = new Set<Priority>(['low', 'medium', 'high']);
-const VALID_STATUSES = new Set<TaskStatus>(['todo', 'in_progress', 'completed']);
-
 export function readWorkspace(): { data: WorkspacePayload; warning: string | null } {
   try {
     const raw = window.localStorage.getItem(WORKSPACE_STORAGE_KEY);
@@ -166,28 +164,11 @@ export function readWorkspace(): { data: WorkspacePayload; warning: string | nul
       writeWorkspace(seed);
       return { data: seed, warning: null };
     }
-    const parsed = JSON.parse(raw) as Partial<WorkspacePayload>;
-    if (!Array.isArray(parsed.projects) || !Array.isArray(parsed.tasks)) {
-      throw new Error('Invalid persisted schema');
+    const parsed = parseWorkspacePayload(raw);
+    if (!parsed.ok) {
+      throw new Error(parsed.error);
     }
-    const projects = parsed.projects.filter(
-      (p): p is Project =>
-        Boolean(p) &&
-        typeof p.id === 'string' &&
-        typeof p.name === 'string' &&
-        typeof p.color === 'string',
-    );
-    const validIds = new Set(projects.map((p) => p.id));
-    const tasks = parsed.tasks.filter(
-      (t): t is TaskItem =>
-        Boolean(t) &&
-        typeof t.id === 'string' &&
-        typeof t.title === 'string' &&
-        validIds.has(t.projectId) &&
-        VALID_PRIORITIES.has(t.priority) &&
-        VALID_STATUSES.has(t.status),
-    );
-    return { data: { projects, tasks }, warning: null };
+    return { data: parsed.data, warning: null };
   } catch {
     const seed = createSampleWorkspace();
     return {
