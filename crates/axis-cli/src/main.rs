@@ -250,6 +250,17 @@ enum Commands {
         #[arg(long)]
         run_id: Option<String>,
     },
+    /// Approve a blocked approval/ambiguity gate node and unlock downstream dependencies
+    Approve {
+        #[arg(long, default_value = ".")]
+        repo: PathBuf,
+        #[arg(long)]
+        run_id: Option<String>,
+        #[arg(long, default_value = "NODE-HUMAN-APPROVAL")]
+        node_id: String,
+        #[arg(long, default_value = "Approved by operator")]
+        note: String,
+    },
     /// Generate a run status and traceability summary report
     Report {
         #[arg(long, default_value = ".")]
@@ -303,23 +314,27 @@ enum TaskCommands {
         #[arg(long)]
         run_id: Option<String>,
     },
-    /// Transition a ready task node to RUNNING and create a checkpoint
+    /// Transition ready task node(s) to RUNNING and create checkpoints
     Start {
         #[arg(long, default_value = ".")]
         repo: PathBuf,
         #[arg(long)]
         run_id: Option<String>,
         #[arg(long)]
-        node_id: String,
+        node_id: Option<String>,
+        #[arg(long)]
+        all_ready: bool,
     },
-    /// Mark a running task node COMPLETED (never VERIFIED) and refresh downstream readiness
+    /// Mark running task node(s) COMPLETED (never VERIFIED) and refresh downstream readiness
     Complete {
         #[arg(long, default_value = ".")]
         repo: PathBuf,
         #[arg(long)]
         run_id: Option<String>,
         #[arg(long)]
-        node_id: String,
+        node_id: Option<String>,
+        #[arg(long)]
+        all_running: bool,
         #[arg(long, default_value = "completed")]
         summary: String,
         #[arg(long)]
@@ -784,7 +799,11 @@ async fn main() -> Result<()> {
                 repo,
                 run_id,
                 node_id,
+                all_ready,
             } => {
+                if !all_ready && node_id.is_none() {
+                    anyhow::bail!("pass --node-id <ID> or --all-ready");
+                }
                 let abs = resolve_repo(repo);
                 let config = AxisConfig::load_or_default(&abs)?;
                 let store = AxisStore::open(&config).await?;
@@ -796,25 +815,46 @@ async fn main() -> Result<()> {
                         .context("no runs recorded in this workspace")?,
                 };
                 let coord = ExecutionCoordinator::new(RuntimeEngine::new(config, store));
-                let contract = coord.start_task(&run.id, &NodeId::new(node_id)).await?;
-                if cli.json {
-                    println!("{}", serde_json::to_string_pretty(&contract)?);
-                } else {
-                    println!(
-                        "Started {} ({}) [contract: {}]",
-                        contract.node_id,
-                        contract.title,
-                        &contract.contract_sha256[..12]
-                    );
+                if all_ready {
+                    let contracts = coord.start_all_ready(&run.id).await?;
+                    if cli.json {
+                        println!("{}", serde_json::to_string_pretty(&contracts)?);
+                    } else {
+                        println!("Started {} ready task node(s)", contracts.len());
+                        for c in &contracts {
+                            println!(
+                                "  {} ({}) [contract: {}]",
+                                c.node_id,
+                                c.title,
+                                &c.contract_sha256[..12]
+                            );
+                        }
+                    }
+                } else if let Some(nid) = node_id {
+                    let contract = coord.start_task(&run.id, &NodeId::new(nid)).await?;
+                    if cli.json {
+                        println!("{}", serde_json::to_string_pretty(&contract)?);
+                    } else {
+                        println!(
+                            "Started {} ({}) [contract: {}]",
+                            contract.node_id,
+                            contract.title,
+                            &contract.contract_sha256[..12]
+                        );
+                    }
                 }
             }
             TaskCommands::Complete {
                 repo,
                 run_id,
                 node_id,
+                all_running,
                 summary,
                 changed,
             } => {
+                if !all_running && node_id.is_none() {
+                    anyhow::bail!("pass --node-id <ID> or --all-running");
+                }
                 let abs = resolve_repo(repo);
                 let config = AxisConfig::load_or_default(&abs)?;
                 let store = AxisStore::open(&config).await?;
@@ -826,23 +866,45 @@ async fn main() -> Result<()> {
                         .context("no runs recorded in this workspace")?,
                 };
                 let coord = ExecutionCoordinator::new(RuntimeEngine::new(config, store));
-                let newly_ready = coord
-                    .complete_task(&run.id, &NodeId::new(&node_id), &summary, &changed)
-                    .await?;
-                if cli.json {
-                    println!(
-                        "{}",
-                        serde_json::to_string_pretty(&serde_json::json!({
-                            "node_id": node_id,
-                            "state": "COMPLETED",
-                            "newly_ready": newly_ready,
-                        }))?
-                    );
-                } else {
-                    println!(
-                        "Completed {} (state=COMPLETED; awaiting verification). Newly ready: {:?}",
-                        node_id, newly_ready
-                    );
+                if all_running {
+                    let (completed, newly_ready) = coord
+                        .complete_all_running(&run.id, &summary, &changed)
+                        .await?;
+                    if cli.json {
+                        println!(
+                            "{}",
+                            serde_json::to_string_pretty(&serde_json::json!({
+                                "completed": completed,
+                                "state": "COMPLETED",
+                                "newly_ready": newly_ready,
+                            }))?
+                        );
+                    } else {
+                        println!(
+                            "Completed {} running node(s) (state=COMPLETED; awaiting verification). Newly ready: {:?}",
+                            completed.len(),
+                            newly_ready
+                        );
+                    }
+                } else if let Some(nid) = node_id {
+                    let newly_ready = coord
+                        .complete_task(&run.id, &NodeId::new(&nid), &summary, &changed)
+                        .await?;
+                    if cli.json {
+                        println!(
+                            "{}",
+                            serde_json::to_string_pretty(&serde_json::json!({
+                                "node_id": nid,
+                                "state": "COMPLETED",
+                                "newly_ready": newly_ready,
+                            }))?
+                        );
+                    } else {
+                        println!(
+                            "Completed {} (state=COMPLETED; awaiting verification). Newly ready: {:?}",
+                            nid, newly_ready
+                        );
+                    }
                 }
             }
         },
@@ -1386,6 +1448,43 @@ async fn main() -> Result<()> {
                     checkpoints.len(),
                     evidence.len(),
                     failures.len()
+                );
+            }
+        }
+        Commands::Approve {
+            repo,
+            run_id,
+            node_id,
+            note,
+        } => {
+            let abs = resolve_repo(repo);
+            let config = AxisConfig::load_or_default(&abs)?;
+            let store = AxisStore::open(&config).await?;
+            let run = match run_id {
+                Some(id) => store.get_run(&RunId::new(id)).await?,
+                None => store
+                    .get_latest_run()
+                    .await?
+                    .context("no runs recorded in this workspace")?,
+            };
+            let coord = ExecutionCoordinator::new(RuntimeEngine::new(config, store));
+            let newly_ready = coord
+                .approve_node(&run.id, &NodeId::new(&node_id), &note)
+                .await?;
+            if cli.json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&serde_json::json!({
+                        "node_id": node_id,
+                        "state": "VERIFIED",
+                        "note": note,
+                        "newly_ready": newly_ready,
+                    }))?
+                );
+            } else {
+                println!(
+                    "Approved {} (state=VERIFIED). Newly ready: {:?}",
+                    node_id, newly_ready
                 );
             }
         }

@@ -270,6 +270,12 @@ fn strip_heading_prefix(line: &str) -> Option<&str> {
             return Some(rest);
         }
     }
+    if line.starts_with("**") && line.ends_with("**") && line.len() > 4 {
+        let inner = line[2..line.len() - 2].trim();
+        if !inner.is_empty() && !inner.contains("**") && inner.split_whitespace().count() <= 8 {
+            return Some(inner);
+        }
+    }
     None
 }
 
@@ -322,8 +328,14 @@ fn split_sentences_carefully(input: &str) -> Vec<&str> {
                 let abbrev = prefix_slice.ends_with("e.g.")
                     || prefix_slice.ends_with("i.e.")
                     || prefix_slice.ends_with("etc.");
+                let ordinal_prefix = {
+                    let trimmed_num = prefix_slice.trim().trim_end_matches('.');
+                    !trimmed_num.is_empty()
+                        && trimmed_num.len() <= 4
+                        && trimmed_num.chars().all(|c| c.is_ascii_digit())
+                };
 
-                if is_boundary && !(prev_is_digit && next_is_digit) && !abbrev {
+                if is_boundary && !(prev_is_digit && next_is_digit) && !abbrev && !ordinal_prefix {
                     let seg = input[start..=i].trim();
                     if !seg.is_empty() {
                         out.push(seg);

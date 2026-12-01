@@ -251,3 +251,112 @@ fn cli_end_to_end_stage2_lifecycle() {
         serde_json::json!("allow")
     );
 }
+
+#[test]
+fn cli_approve_and_batch_task_lifecycle_reaches_passing_audit() {
+    let bin = env!("CARGO_BIN_EXE_axis");
+    let dir = TempDir::new().unwrap();
+    let repo = dir.path();
+
+    assert!(Command::new(bin)
+        .args(["init", "--repo"])
+        .arg(repo)
+        .status()
+        .unwrap()
+        .success());
+
+    let run = Command::new(bin)
+        .args(["--json", "run", "--repo"])
+        .arg(repo)
+        .args([
+            "--prompt",
+            "Create widget module.\nUse an appropriate layout pattern.",
+            "--mode",
+            "implement",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        run.status.success(),
+        "run failed: {}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let run_json: serde_json::Value = serde_json::from_slice(&run.stdout).unwrap();
+    let run_id = run_json["run"]["id"].as_str().unwrap().to_string();
+
+    // Approve ambiguity gate if present.
+    let approve = Command::new(bin)
+        .args(["--json", "approve", "--repo"])
+        .arg(repo)
+        .args([
+            "--run-id",
+            &run_id,
+            "--node-id",
+            "NODE-HUMAN-APPROVAL",
+            "--note",
+            "Use CSS grid layout",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        approve.status.success(),
+        "approve failed: {}",
+        String::from_utf8_lossy(&approve.stderr)
+    );
+
+    // Drive graph waves via --all-ready / --all-running until no more ready tasks remain.
+    for _ in 0..8 {
+        let start = Command::new(bin)
+            .args(["--json", "task", "start", "--repo"])
+            .arg(repo)
+            .args(["--run-id", &run_id, "--all-ready"])
+            .output()
+            .unwrap();
+        assert!(start.status.success());
+        let started: serde_json::Value = serde_json::from_slice(&start.stdout).unwrap();
+        if started.as_array().is_none_or(|a| a.is_empty()) {
+            break;
+        }
+        let complete = Command::new(bin)
+            .args(["--json", "task", "complete", "--repo"])
+            .arg(repo)
+            .args([
+                "--run-id",
+                &run_id,
+                "--all-running",
+                "--summary",
+                "wave completed",
+            ])
+            .output()
+            .unwrap();
+        assert!(complete.status.success());
+    }
+
+    let ok_cmd = if cfg!(windows) {
+        vec!["--", "cmd", "/C", "echo verified"]
+    } else {
+        vec!["--", "sh", "-c", "echo verified"]
+    };
+    let verify = Command::new(bin)
+        .args(["--json", "verify", "--repo"])
+        .arg(repo)
+        .args(["--run-id", &run_id])
+        .args(&ok_cmd)
+        .output()
+        .unwrap();
+    assert!(verify.status.success());
+
+    let audit = Command::new(bin)
+        .args(["--json", "audit", "--repo"])
+        .arg(repo)
+        .args(["--run-id", &run_id])
+        .output()
+        .unwrap();
+    assert!(
+        audit.status.success(),
+        "audit did not pass: {}",
+        String::from_utf8_lossy(&audit.stdout)
+    );
+    let audit_json: serde_json::Value = serde_json::from_slice(&audit.stdout).unwrap();
+    assert_eq!(audit_json["passed"], true);
+}

@@ -161,6 +161,37 @@ fn coverage_report_tracks_unmapped_implemented_and_verified() {
     assert!(verify_zero_silent_drops(&analysis.requirements, &graph).is_err());
 }
 
+#[test]
+fn bold_numbered_headings_do_not_split_on_ordinal_dot() {
+    let raw = r#"**1. Dashboard**
+- Show total projects and overdue tasks.
+
+**2. Persistence**
+- Use an appropriate local storage mechanism."#;
+
+    let analysis = analyze_prompt(RunId::new("RUN-BOLD"), raw, "test").unwrap();
+    assert!(analysis.silent_drop_check_passed);
+    assert!(
+        !analysis
+            .requirements
+            .iter()
+            .any(|r| r.text == "**1." || r.text == "Dashboard**"),
+        "bold ordinal heading must not split into bogus fragments: {:?}",
+        analysis
+            .requirements
+            .iter()
+            .map(|r| &r.text)
+            .collect::<Vec<_>>()
+    );
+    assert!(
+        analysis
+            .requirements
+            .iter()
+            .any(|r| r.text.contains("Show total projects and overdue tasks.")),
+        "bullet requirement under bold heading must remain intact"
+    );
+}
+
 proptest! {
     #[test]
     fn non_empty_lines_never_silently_dropped(lines in prop::collection::vec("[a-zA-Z0-9 _./-]{5,40}", 1..8)) {

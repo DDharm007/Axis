@@ -231,4 +231,232 @@ impl ExecutionCoordinator {
 
         Ok(newly_ready)
     }
+
+    /// Record explicit operator approval for a `Blocked` gate (such as `NODE-HUMAN-APPROVAL`),
+    /// resolve it cleanly (`Blocked -> Ready -> Running -> Completed`), and unlock downstream nodes.
+    pub async fn approve_node(
+        &self,
+        run_id: &RunId,
+        node_id: &NodeId,
+        note: &str,
+    ) -> Result<Vec<NodeId>> {
+        if note.trim().is_empty() {
+            return Err(AxisError::InvalidNodeTransition {
+                from: "BLOCKED".into(),
+                to: "COMPLETED".into(),
+                reason: "approval note cannot be empty".into(),
+            });
+        }
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        {
+            let node = graph
+                .execution_nodes
+                .get_mut(node_id)
+                .ok_or_else(|| AxisError::NotFound(format!("node {}", node_id)))?;
+            if node.state == NodeState::Blocked {
+                node.state = node.state.transition(
+                    NodeState::Ready,
+                    node_id.as_str(),
+                    &TransitionPermit::Scheduler,
+                )?;
+            }
+            if node.state == NodeState::Ready {
+                node.state = node.state.transition(
+                    NodeState::Running,
+                    node_id.as_str(),
+                    &TransitionPermit::Scheduler,
+                )?;
+            }
+            if node.state == NodeState::Running {
+                node.state = node.state.transition(
+                    NodeState::Completed,
+                    node_id.as_str(),
+                    &TransitionPermit::Scheduler,
+                )?;
+            }
+        }
+
+        self.runtime
+            .store
+            .record_observation(
+                run_id,
+                Some(node_id.as_str()),
+                "human_approval",
+                &serde_json::json!({ "note": note.trim() }),
+            )
+            .await?;
+
+        let newly_ready = refresh_readiness(&mut graph);
+        graph.version += 1;
+        graph.created_at = Utc::now();
+        self.runtime
+            .store
+            .save_graph_snapshot(
+                &graph,
+                None,
+                &format!("approved {}: {}", node_id, note.trim()),
+            )
+            .await?;
+        self.runtime
+            .checkpoint(
+                run_id,
+                Some(node_id.clone()),
+                None,
+                &format!("approved {}: {}", node_id, note.trim()),
+            )
+            .await?;
+        Ok(newly_ready)
+    }
+
+    /// Start all currently dependency-satisfied `Ready` non-audit nodes in parallel-safe batch.
+    pub async fn start_all_ready(&self, run_id: &RunId) -> Result<Vec<TaskContract>> {
+        let run = self.runtime.store.get_run(run_id).await?;
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        refresh_readiness(&mut graph);
+
+        let candidate_ids: Vec<NodeId> = ready_nodes(&graph)
+            .into_iter()
+            .filter(|nid| {
+                graph
+                    .execution_nodes
+                    .get(nid)
+                    .is_some_and(|n| n.kind != NodeKind::FinalAudit)
+            })
+            .collect();
+
+        if candidate_ids.is_empty() {
+            return Ok(Vec::new());
+        }
+
+        let mut started_nodes = Vec::with_capacity(candidate_ids.len());
+        for nid in &candidate_ids {
+            if let Some(node) = graph.execution_nodes.get_mut(nid) {
+                node.state = node.state.transition(
+                    NodeState::Running,
+                    nid.as_str(),
+                    &TransitionPermit::Scheduler,
+                )?;
+                started_nodes.push(node.clone());
+            }
+        }
+
+        graph.version += 1;
+        graph.created_at = Utc::now();
+        self.runtime
+            .store
+            .save_graph_snapshot(
+                &graph,
+                None,
+                &format!("started {} ready task(s)", started_nodes.len()),
+            )
+            .await?;
+
+        if run.phase == LifecyclePhase::Plan {
+            self.runtime
+                .advance_phase(run_id, LifecyclePhase::Execute)
+                .await?;
+        }
+        self.runtime
+            .checkpoint(
+                run_id,
+                None,
+                None,
+                &format!("batch started {} node(s)", started_nodes.len()),
+            )
+            .await?;
+
+        let mut contracts = Vec::with_capacity(started_nodes.len());
+        for node in &started_nodes {
+            contracts.push(TaskContract::from_node(&run.id, run.mode, &graph, node)?);
+        }
+        Ok(contracts)
+    }
+
+    /// Complete all currently `RUNNING` non-audit nodes, invalidate stale evidence if files changed,
+    /// refresh downstream readiness, and record a single checkpoint.
+    pub async fn complete_all_running(
+        &self,
+        run_id: &RunId,
+        summary: &str,
+        changed_files: &[String],
+    ) -> Result<(Vec<NodeId>, Vec<NodeId>)> {
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        let running_ids: Vec<NodeId> = graph
+            .execution_nodes
+            .values()
+            .filter(|n| n.state == NodeState::Running && n.kind != NodeKind::FinalAudit)
+            .map(|n| n.id.clone())
+            .collect();
+
+        if running_ids.is_empty() {
+            let newly = refresh_readiness(&mut graph);
+            return Ok((Vec::new(), newly));
+        }
+
+        for nid in &running_ids {
+            if let Some(node) = graph.execution_nodes.get_mut(nid) {
+                node.state = node.state.transition(
+                    NodeState::Completed,
+                    nid.as_str(),
+                    &TransitionPermit::Scheduler,
+                )?;
+            }
+        }
+
+        if !changed_files.is_empty() {
+            for v in graph.verification_nodes.values_mut() {
+                if v.freshness == EvidenceFreshness::Fresh {
+                    v.freshness = EvidenceFreshness::Stale;
+                }
+            }
+            for other in graph.execution_nodes.values_mut() {
+                if other.state == NodeState::Verified {
+                    other.state = other.state.transition(
+                        NodeState::Completed,
+                        other.id.as_str(),
+                        &TransitionPermit::EvidenceInvalidated {
+                            reason: "source files changed by batch completion".to_string(),
+                        },
+                    )?;
+                }
+            }
+            self.runtime.store.mark_evidence_stale(run_id).await?;
+            self.runtime
+                .store
+                .record_observation(
+                    run_id,
+                    None,
+                    "source_mutation",
+                    &serde_json::json!({ "changed_files": changed_files }),
+                )
+                .await?;
+        }
+
+        let newly_ready = refresh_readiness(&mut graph);
+        graph.version += 1;
+        graph.created_at = Utc::now();
+        self.runtime
+            .store
+            .save_graph_snapshot(
+                &graph,
+                if changed_files.is_empty() {
+                    None
+                } else {
+                    Some(GraphMutationKind::InvalidateStaleEvidence)
+                },
+                &format!("batch completed {} node(s): {}", running_ids.len(), summary),
+            )
+            .await?;
+
+        self.runtime
+            .checkpoint(
+                run_id,
+                None,
+                None,
+                &format!("batch completed {} node(s): {}", running_ids.len(), summary),
+            )
+            .await?;
+
+        Ok((running_ids, newly_ready))
+    }
 }

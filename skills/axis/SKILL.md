@@ -13,13 +13,16 @@ AXIS separates **host LLM reasoning and tool editing** from **deterministic runt
 PROMPT -> ANALYZE -> REQUIREMENTS -> GRAPH -> PLAN -> EXECUTE -> OBSERVE -> EVALUATE -> ADAPT -> VERIFY -> REPORT
 ```
 
-1. **Preserve the User Prompt Verbatim**: Start runs with `axis init` and `axis run --prompt-file <file>` (or `--prompt "..."`). Every sentence is assigned a stable `REQ-NNN` identifier with exact source byte/line spans and zero silent drops.
-2. **Ground Before Mutating**: Run `axis inspect .` (or `axis inspect . --incremental`) and inspect target files, callers, tests, and instruction files before proposing or applying edits.
-3. **Follow Dependency Order**: Pull ready work contracts via `axis task next`, transition to `RUNNING` via `axis task start --node-id <ID>`, and record `COMPLETED` via `axis task complete --node-id <ID> --changed <file>`.
-4. **Enforce Strict Scope & Mode**: Honor declared `allowed_scope` and deny-wins `forbidden_scope`. Never bypass read-only `plan`/`review` mode or edit unread existing files.
-5. **Diagnose Before Retrying**: When a command, build, or test fails, capture the observation with `axis recover --node-id <ID> --action <cmd> --error "<msg>"`. Supply a non-empty diagnosis and changed strategy (`--diagnosis`, `--strategy`, etc.) before repeating any action; identical failed retries are blocked.
-6. **Verify Independently & Check Freshness**: Run owned validators with `axis verify --run-id <ID> -- <argv...>`. Editing any source file invalidates prior `FRESH` evidence and demotes `VERIFIED` nodes back to `COMPLETED`.
-7. **Pass Completion Audit Before Reporting**: Run `axis audit --run-id <ID>` and `axis evidence --run-id <ID> --verify-chain` before claiming completion. Disclose any unverified checks, host limitations, or blocked requirements honestly.
+1. **Preserve & Decompose Every Requirement**: Run `axis init`, `axis analyze --prompt-file <file>`, and `axis run --prompt-file <file>`. Every instruction gets a stable `REQ-NNN` identifier with exact source spans and zero silent drops.
+2. **Resolve Ambiguity / Approval Gates Explicitly**: If AXIS flags `NODE-HUMAN-APPROVAL` (`BLOCKED`), never invent silent assumptions or bypass it — resolve explicitly with `axis approve --node-id NODE-HUMAN-APPROVAL --note "<clarified decision>"` before editing.
+3. **Ground Before Mutating**: Run `axis inspect . --incremental` and inspect target files, configs, and instruction files before modifying code.
+4. **Drive Dependency Graph Without Dropping Edge Cases**: Start ready tasks via `axis task next` / `axis task start` (`--all-ready` for parallel tracks), and satisfy *all* implicit & edge-case requirements (invalid/corrupted data recovery, accidental data-loss prevention, keyboard navigation/shortcuts/focus handling, empty/loading/error states).
+5. **Enforce Mandatory Automated Test & Runtime Verification**:
+   - Write real automated unit tests (`vitest`, `cargo test`, `pytest`, etc.) covering core domain logic, persistence boundaries, filtering/sorting, and invalid inputs.
+   - Zero-warning lint (`oxlint` / `clippy`) + strict typecheck (`tsc --noEmit`) + production build (`npm run build`).
+   - Run live runtime/asset health verification (no 404 assets such as missing favicons, no uncaught console errors) via `axis verify`.
+6. **Diagnose Before Retrying**: When any build, lint, test, or runtime check fails, log and diagnose with `axis recover --node-id <ID> --action <cmd> --error "<msg>" --diagnosis "<root cause>" --strategy "<fix>"`. Identical failed retries without a concrete delta are blocked.
+7. **Pass Final Evidence-Backed Completion Audit**: Complete all running tasks (`axis task complete`), run `axis verify --run-id <ID> -- <validators...>`, and pass `axis audit --run-id <ID>` (`passed: true`) + `axis evidence --run-id <ID> --verify-chain` (`valid: true, anchor_matched: true`).
 
 ## Detailed References
 
