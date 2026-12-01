@@ -1,0 +1,20 @@
+{
+  "id": "T27",
+  "category": "recovery_scenario",
+  "title": "Duplicate identical retry is rejected until concrete diagnosis and delta land",
+  "prompt": "Fix unresolved import in `src/app.rs`.\nEnsure build and verification pass cleanly.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "Cargo.toml": "[package]\nname = \"t27\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    "src/app.rs": "pub fn run() -> bool { true }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/app.rs",
+    "simulate_duplicate_retry": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

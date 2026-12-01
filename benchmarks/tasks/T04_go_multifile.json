@@ -1,0 +1,20 @@
+{
+  "id": "T04",
+  "category": "multi_file_feature",
+  "title": "Add Go sliding window limiter across two modules",
+  "prompt": "Implement sliding window struct in `internal/limit.go`.\nThen wire middleware check in `internal/middleware.go`.\nMust verify unit tests pass.",
+  "mode": "implement",
+  "allowed_scope": ["internal/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "go.mod": "module example.com/t04\n\ngo 1.22\n",
+    "internal/limit.go": "package internal\nfunc Allow() bool { return true }\n",
+    "internal/middleware.go": "package internal\nfunc Wrap() bool { return Allow() }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "internal/limit.go",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

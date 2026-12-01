@@ -1,0 +1,20 @@
+[package]
+name = "axis-graph"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Five-dimension graph compiler, petgraph invariant validator, visualization, and dynamic evolution engine for AXIS"
+
+[dependencies]
+axis-core = { path = "../axis-core" }
+axis-repo = { path = "../axis-repo" }
+axis-requirements = { path = "../axis-requirements" }
+chrono.workspace = true
+petgraph.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true

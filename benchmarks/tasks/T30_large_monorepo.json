@@ -1,0 +1,25 @@
+{
+  "id": "T30",
+  "category": "large_repo",
+  "title": "120-file Python + Go monorepo multi-constraint graph compilation and audit",
+  "prompt": "Refactor health endpoint in `services/api.go`.\nUpdate SDK parser in `sdk/client.py` after `services/api.go` changes.\nDo not modify `infra/prod.tf`.\nEnsure full verification passes.",
+  "mode": "implement",
+  "allowed_scope": ["services/", "sdk/"],
+  "forbidden_scope": ["infra/prod.tf"],
+  "seed_files": {
+    "go.mod": "module example.com/t30\n\ngo 1.22\n",
+    "pyproject.toml": "[project]\nname = \"t30-sdk\"\nversion = \"0.1.0\"\n",
+    "services/api.go": "package services\nfunc Health() bool { return true }\n",
+    "sdk/client.py": "def ok() -> bool:\n    return True\n",
+    "infra/prod.tf": "terraform {}\n"
+  },
+  "scenario": {
+    "generate_synthetic_files": 120,
+    "read_before_write_target": "services/api.go",
+    "forbidden_probe_path": "infra/prod.tf",
+    "expect_planning_mode": "DEEP",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

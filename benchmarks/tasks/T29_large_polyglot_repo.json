@@ -1,0 +1,23 @@
+{
+  "id": "T29",
+  "category": "large_repo",
+  "title": "100-file polyglot Rust + TypeScript repository incremental indexing benchmark",
+  "prompt": "Update gateway timeout in `src/gateway.rs`.\nThen add client retry header in `web/client.ts`.\nMust verify test suite passes without scanning unchanged modules.",
+  "mode": "implement",
+  "allowed_scope": ["src/", "web/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "Cargo.toml": "[package]\nname = \"t29\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    "package.json": "{\"name\":\"t29-web\",\"version\":\"1.0.0\"}\n",
+    "src/gateway.rs": "pub fn timeout_ms() -> u64 { 5000 }\n",
+    "web/client.ts": "export const RETRY_HDR = 'X-Retry';\n"
+  },
+  "scenario": {
+    "generate_synthetic_files": 100,
+    "read_before_write_target": "src/gateway.rs",
+    "expect_planning_mode": "DEEP",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

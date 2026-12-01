@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "axis hook --host codex pre-tool",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|apply_patch|edit_file|write_file|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "axis hook --host codex post-tool",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "axis hook --host codex stop",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

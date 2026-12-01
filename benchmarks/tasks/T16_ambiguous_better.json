@@ -1,0 +1,18 @@
+{
+  "id": "T16",
+  "category": "ambiguous_request",
+  "title": "Relative performance request without metric triggers ambiguity flag",
+  "prompt": "Make the cache better and faster somehow",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/cache.rs": "pub fn lookup() -> Option<u32> { None }\n"
+  },
+  "scenario": {
+    "expect_ambiguity": true,
+    "expect_human_gate": true,
+    "expect_conflict": false,
+    "expect_audit_pass": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "T14",
+  "category": "test_failure",
+  "title": "Repair failing test after schema change without weakening verifier",
+  "prompt": "Update serialization tag in `src/model.rs` causing integration test failure.\nRun validator after fixing code and keep zero stale evidence.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "Cargo.toml": "[package]\nname = \"t14\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    "src/model.rs": "pub fn schema_ver() -> &'static str { \"v1\" }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/model.rs",
+    "simulate_fail_then_pass": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

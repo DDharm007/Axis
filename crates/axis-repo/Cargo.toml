@@ -1,0 +1,17 @@
+[package]
+name = "axis-repo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Multi-language repository discovery, incremental indexing, and Context Graph builder for AXIS"
+
+[dependencies]
+axis-core = { path = "../axis-core" }
+serde.workspace = true
+serde_json.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+axis-requirements = { path = "../axis-requirements" }
+tempfile.workspace = true

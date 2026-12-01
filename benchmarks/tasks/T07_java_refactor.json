@@ -1,0 +1,20 @@
+{
+  "id": "T07",
+  "category": "refactoring",
+  "title": "Extract duplicated Java input sanitization helpers",
+  "prompt": "Refactor repeated trim checks into `src/main/java/Sanitizer.java`.\nUpdate caller in `src/main/java/Controller.java`.\nPreserve existing public method signatures.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "pom.xml": "<project><modelVersion>4.0.0</modelVersion><groupId>t07</groupId><artifactId>app</artifactId><version>0.1</version></project>\n",
+    "src/main/java/Sanitizer.java": "public class Sanitizer { public static String clean(String s) { return s == null ? \"\" : s.trim(); } }\n",
+    "src/main/java/Controller.java": "public class Controller { public String run(String v) { return Sanitizer.clean(v); } }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/main/java/Controller.java",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

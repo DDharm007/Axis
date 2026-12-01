@@ -1,0 +1,20 @@
+{
+  "id": "T12",
+  "category": "test_failure",
+  "title": "Fix failing C# invoice tax calculation test",
+  "prompt": "Fix rounding precision bug causing `tests/TaxTests.cs` failure in `src/TaxCalc.cs`.\nEnsure test suite exits zero.",
+  "mode": "implement",
+  "allowed_scope": ["src/", "tests/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "TaxApp.csproj": "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>\n",
+    "src/TaxCalc.cs": "public static class TaxCalc { public static decimal Rate() => 0.10m; }\n",
+    "tests/TaxTests.cs": "public class TaxTests { public bool Check() => TaxCalc.Rate() == 0.10m; }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/TaxCalc.cs",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "axis hook --host cursor pre-tool",
+        "timeout": 15,
+        "failClosed": true
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "axis hook --host cursor pre-tool",
+        "matcher": "Edit|Write|Bash|edit_file|write_file",
+        "timeout": 15,
+        "failClosed": true
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "axis hook --host cursor post-tool",
+        "timeout": 15
+      }
+    ],
+    "stop": [
+      {
+        "command": "axis hook --host cursor stop",
+        "timeout": 60
+      }
+    ]
+  }
+}

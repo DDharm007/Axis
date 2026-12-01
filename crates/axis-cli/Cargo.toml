@@ -1,0 +1,29 @@
+[package]
+name = "axis-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CLI entrypoint for the AXIS coding-agent execution system"
+
+[[bin]]
+name = "axis"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axis-core = { path = "../axis-core" }
+axis-graph = { path = "../axis-graph" }
+axis-repo = { path = "../axis-repo" }
+axis-requirements = { path = "../axis-requirements" }
+axis-runtime = { path = "../axis-runtime" }
+axis-security = { path = "../axis-security" }
+axis-verify = { path = "../axis-verify" }
+chrono.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,20 @@
+{
+  "id": "T06",
+  "category": "multi_file_feature",
+  "title": "Add TypeScript audit trail middleware across routes",
+  "prompt": "Create helper in `src/audit.ts`.\nUpdate router in `src/routes.ts` once `src/audit.ts` exists.\nEnsure strict TypeScript compatibility.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "package.json": "{\"name\":\"t06\",\"version\":\"1.0.0\"}\n",
+    "src/audit.ts": "export const recordAudit = (id: string) => id;\n",
+    "src/routes.ts": "import { recordAudit } from './audit';\nexport const route = () => recordAudit('ok');\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/routes.ts",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

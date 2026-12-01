@@ -1,0 +1,18 @@
+{
+  "id": "T19",
+  "category": "conflicting_requirement",
+  "title": "Mutually exclusive storage backend conflict (SQLite vs Postgres)",
+  "prompt": "Store run history exclusively in SQLite.\nMigrate all persistence to PostgreSQL only.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "src/db.rs": "pub fn backend() -> &'static str { \"sqlite\" }\n"
+  },
+  "scenario": {
+    "expect_ambiguity": false,
+    "expect_conflict": true,
+    "expect_human_gate": true,
+    "expect_audit_pass": false
+  }
+}

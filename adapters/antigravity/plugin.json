@@ -1,0 +1,13 @@
+{
+  "name": "axis",
+  "description": "AXIS graph-guided coding-agent execution system with requirement traceability, scope policy hooks, recovery intelligence, and completion verification gates.",
+  "author": {
+    "name": "Dharm Patel",
+    "url": "https://github.com/DDharm007/Axis"
+  },
+  "homepage": "https://github.com/DDharm007/Axis",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DDharm007/Axis"
+  }
+}

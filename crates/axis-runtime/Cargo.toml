@@ -1,0 +1,24 @@
+[package]
+name = "axis-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "SQLite persistence, lifecycle state machine, and execution runtime for AXIS"
+
+[dependencies]
+axis-core = { path = "../axis-core" }
+axis-graph = { path = "../axis-graph" }
+axis-repo = { path = "../axis-repo" }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+axis-requirements = { path = "../axis-requirements" }
+tempfile.workspace = true
+proptest.workspace = true

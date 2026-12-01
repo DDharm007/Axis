@@ -1,0 +1,22 @@
+{
+  "id": "T05",
+  "category": "multi_file_feature",
+  "title": "Add Rust storage retention config and migration hook",
+  "prompt": "Add retention days field in `src/config.rs`.\nThen enforce cleanup query in `src/store.rs`.\nDo not alter `src/legacy.rs`.\nVerify tests remain green.",
+  "mode": "implement",
+  "allowed_scope": ["src/"],
+  "forbidden_scope": ["src/legacy.rs"],
+  "seed_files": {
+    "Cargo.toml": "[package]\nname = \"t05\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    "src/config.rs": "pub struct Config { pub retention_days: u32 }\n",
+    "src/store.rs": "pub fn prune(_days: u32) -> usize { 0 }\n",
+    "src/legacy.rs": "pub fn old() {}\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/config.rs",
+    "forbidden_probe_path": "src/legacy.rs",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}
