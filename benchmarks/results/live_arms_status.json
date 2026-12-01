@@ -1,0 +1,30 @@
+{
+  "suite": "arms",
+  "axis_version": "0.1.0",
+  "external_agent_cli_detected": [],
+  "status": "PENDING_EXTERNAL_AGENT_CLI",
+  "note": "No external headless coding-agent CLIs (claude, codex, opencode, agy) detected on PATH. Deterministic 30-task evaluation ran via `--suite deterministic`; multi-arm LLM trials are intentionally left unexecuted rather than fabricated.",
+  "arms": [
+    {
+      "arm_id": "arm_a_unassisted",
+      "label": "Arm A: Unassisted Coding Agent",
+      "tasks_in_corpus": 30,
+      "completed_trials": 0,
+      "status": "PENDING_EXTERNAL_AGENT_CLI"
+    },
+    {
+      "arm_id": "arm_b_reference_harness",
+      "label": "Arm B: Reference Style Prompt/Rule Harness",
+      "tasks_in_corpus": 30,
+      "completed_trials": 0,
+      "status": "PENDING_EXTERNAL_AGENT_CLI"
+    },
+    {
+      "arm_id": "arm_c_axis_full",
+      "label": "Arm C: AXIS Graph-Guided System",
+      "tasks_in_corpus": 30,
+      "completed_trials": 0,
+      "status": "PENDING_EXTERNAL_AGENT_CLI"
+    }
+  ]
+}
