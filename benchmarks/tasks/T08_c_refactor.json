@@ -1,0 +1,20 @@
+{
+  "id": "T08",
+  "category": "refactoring",
+  "title": "Split C buffer helper without breaking ABI header",
+  "prompt": "Extract bounds check helper in `src/buf.c` and declare prototype in `include/buf.h`.\nDo not break C99 header compatibility.",
+  "mode": "implement",
+  "allowed_scope": ["src/", "include/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "CMakeLists.txt": "cmake_minimum_required(VERSION 3.16)\nproject(t08 C)\n",
+    "include/buf.h": "int check_cap(int len, int cap);\n",
+    "src/buf.c": "int check_cap(int len, int cap) { return len >= 0 && len <= cap; }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/buf.c",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

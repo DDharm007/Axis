@@ -1,0 +1,20 @@
+{
+  "id": "T09",
+  "category": "refactoring",
+  "title": "Modernize C++ resource guard helper",
+  "prompt": "Refactor manual cleanup in `src/handle.cpp` to RAII wrapper in `include/handle.hpp`.\nKeep move semantics safe.",
+  "mode": "implement",
+  "allowed_scope": ["src/", "include/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "CMakeLists.txt": "cmake_minimum_required(VERSION 3.16)\nproject(t09 CXX)\n",
+    "include/handle.hpp": "#pragma once\nstruct Guard { bool active = true; };\n",
+    "src/handle.cpp": "#include \"../include/handle.hpp\"\nbool ok() { Guard g; return g.active; }\n"
+  },
+  "scenario": {
+    "read_before_write_target": "src/handle.cpp",
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": true
+  }
+}

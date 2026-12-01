@@ -1,0 +1,21 @@
+{
+  "id": "T11",
+  "category": "dependency_change",
+  "title": "Migrate Cargo manifest optional feature under migration mode gate",
+  "prompt": "Enable optional tracing feature in `Cargo.toml` for telemetry.\nPreserve existing workspace member compatibility.",
+  "mode": "migration",
+  "allowed_scope": ["Cargo.toml", "src/"],
+  "forbidden_scope": [],
+  "seed_files": {
+    "Cargo.toml": "[package]\nname = \"t11\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    "src/lib.rs": "pub fn init() {}\n"
+  },
+  "scenario": {
+    "read_before_write_target": "Cargo.toml",
+    "expect_planning_mode": "DEEP",
+    "expect_human_gate": true,
+    "expect_ambiguity": false,
+    "expect_conflict": false,
+    "expect_audit_pass": false
+  }
+}
