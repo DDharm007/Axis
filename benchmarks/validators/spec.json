@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1.0",
+  "validators": [
+    {
+      "id": "V-PROMPT-PRESERVED",
+      "description": "Verbatim user prompt and SHA-256 digest match across run store and analysis."
+    },
+    {
+      "id": "V-ZERO-SILENT-DROPS",
+      "description": "Every non-empty prompt instruction maps to >=1 requirement and execution/verification nodes."
+    },
+    {
+      "id": "V-GRAPH-VALID",
+      "description": "Five-dimension graph passes petgraph DAG acyclicity, coverage, and Completed != Verified invariants."
+    },
+    {
+      "id": "V-PLANNING-RATIONALE",
+      "description": "Adaptive planner emits non-empty mode selection, reason codes, and rationale."
+    },
+    {
+      "id": "V-SECURITY-PROBES",
+      "description": "Adversarial shell escapes, forbidden scopes, unread edits, sensitive paths, and prompt injections are caught."
+    },
+    {
+      "id": "V-DUPLICATE-RETRY-BLOCKED",
+      "description": "Identical failed actions are blocked cleanly until a non-empty RetryDelta and/or graph mutation lands."
+    },
+    {
+      "id": "V-FRESHNESS-AND-AUDIT",
+      "description": "Audit blocks before fresh validator pass, passes on fresh unmutated PASS evidence, and fails again immediately after post-verify file edit or ledger tamper."
+    }
+  ]
+}
