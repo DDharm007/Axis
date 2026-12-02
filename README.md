@@ -1,6 +1,6 @@
 # AXIS — Graph-Guided, Requirement-Traceable Coding-Agent Execution System
 
-**AXIS** (`v0.3.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)** — and ships a **UI Design Intelligence** skill layer for distinctive, product-specific interfaces.
+**AXIS** (`v0.4.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)** — and ships a **UI Design Intelligence** skill layer for distinctive, product-specific interfaces, benchmarked against prompt-only and generic-looping baselines in [the V3 three-arm study](docs/benchmark/v3/README.md).
 
 ## Key Capabilities
 
@@ -174,59 +174,7 @@ To rigorously test **AXIS V2 (`0.2.0`)** against ordinary prompt-only developmen
 
 ## Visual comparison
 
-### Command Center (`1440×1000`)
-
-| Arm A — Prompt-Only | Arm B — AXIS V2 |
-|---|---|
-| ![Arm A command center](docs/benchmark/v2/screenshots/arm-a/01-command-center.png) | ![Arm B command center](docs/benchmark/v2/screenshots/arm-b/01-command-center.png) |
-
-### Workspaces & Project Detail (`1440×1000`)
-
-| Arm A — Project Detail | Arm B — Workspaces |
-|---|---|
-| ![Arm A project detail](docs/benchmark/v2/screenshots/arm-a/03-project-detail.png) | ![Arm B workspaces](docs/benchmark/v2/screenshots/arm-b/02-workspaces.png) |
-
-### Kanban Board (`1440×1000`)
-
-| Arm A — Prompt-Only | Arm B — AXIS V2 |
-|---|---|
-| ![Arm A kanban board](docs/benchmark/v2/screenshots/arm-a/04-kanban-board.png) | ![Arm B kanban board](docs/benchmark/v2/screenshots/arm-b/04-kanban-board.png) |
-
-### Task Table (`1440×1000`)
-
-| Arm A — Prompt-Only | Arm B — AXIS V2 |
-|---|---|
-| ![Arm A task table](docs/benchmark/v2/screenshots/arm-a/05-task-table.png) | ![Arm B task table](docs/benchmark/v2/screenshots/arm-b/05-task-table.png) |
-
-### Roadmap & Team Workload (`1440×1000`)
-
-| Arm A — Prompt-Only Roadmap | Arm B — AXIS V2 Roadmap |
-|---|---|
-| ![Arm A roadmap](docs/benchmark/v2/screenshots/arm-a/06-roadmap.png) | ![Arm B roadmap](docs/benchmark/v2/screenshots/arm-b/06-roadmap.png) |
-
-| Arm A — Prompt-Only Team Workload | Arm B — AXIS V2 Team Workload |
-|---|---|
-| ![Arm A team workload](docs/benchmark/v2/screenshots/arm-a/07-team-workload.png) | ![Arm B team workload](docs/benchmark/v2/screenshots/arm-b/07-team-workload.png) |
-
-### Engineering Analytics & Command Palette (`1440×1000`)
-
-| Arm A — Prompt-Only Analytics | Arm B — AXIS V2 Analytics |
-|---|---|
-| ![Arm A analytics](docs/benchmark/v2/screenshots/arm-a/08-analytics.png) | ![Arm B analytics](docs/benchmark/v2/screenshots/arm-b/08-analytics.png) |
-
-| Arm A — Command Palette | Arm B — Command Palette |
-|---|---|
-| ![Arm A command palette](docs/benchmark/v2/screenshots/arm-a/09-command-palette.png) | ![Arm B command palette](docs/benchmark/v2/screenshots/arm-b/09-command-palette.png) |
-
-### Settings & Mobile Command Center (`390×844`)
-
-| Arm A — Settings | Arm B — Settings |
-|---|---|
-| ![Arm A settings](docs/benchmark/v2/screenshots/arm-a/10-settings.png) | ![Arm B settings](docs/benchmark/v2/screenshots/arm-b/10-settings.png) |
-
-| Arm A — Mobile Command Center | Arm B — Mobile Command Center |
-|---|---|
-| ![Arm A mobile command center](docs/benchmark/v2/screenshots/arm-a/11-mobile-command-center.png) | ![Arm B mobile command center](docs/benchmark/v2/screenshots/arm-b/11-mobile-command-center.png) |
+Screenshot evidence for the V2 run has been retired in favor of the newer V3 three-arm benchmark below; the V2 artifacts remain in the report and raw logs. See [docs/benchmark/v2/COMPARATIVE_REPORT.md](docs/benchmark/v2/COMPARATIVE_REPORT.md) for the measured Arm A vs Arm B results, and [docs/benchmark/v3/README.md](docs/benchmark/v3/README.md) for current screenshot evidence.
 
 ## Performance comparison
 
@@ -277,17 +225,35 @@ Both isolated fresh builds (`benchmark/v2.1/arm-a-prompt-only` vs `benchmark/v2.
 | Unit tests & lint | `9/9` Vitest, `0` warn (`eslint`) | `9/9` Vitest, `0` warn (`oxlint`) |
 | Traceable requirements & anchored audit | `N/A` | **`47 / 47` (`axis audit passed: true`, 22 records)** |
 
-### Side-by-Side V2.1 Visual Evidence
+Screenshot evidence for the V2.1 run has been retired in favor of the V3 benchmark below. Complete measured data, refinement artifacts (JSON) and honest limitations remain in [docs/benchmark/v2.1/REPORT.md](docs/benchmark/v2.1/REPORT.md).
 
-| Arm A — Prompt-Only V2.1 (`02-kanban-board.png`) | Arm B — AXIS V2.1 (`02-kanban-board.png`) |
-|---|---|
-| ![Arm A V2.1 board](docs/benchmark/v2.1/screenshots/arm-a/02-kanban-board.png) | ![Arm B V2.1 board](docs/benchmark/v2.1/screenshots/arm-b/02-kanban-board.png) |
+# AXIS V3 — Three-Arm UI Benchmark (Prompt-Only vs. Looping vs. Looping + AXIS)
 
-| Arm B Iteration 2 (`iter-2-before` — `2.15:1` avatar contrast caught) | Arm B Iteration 4 (`iter-4-after` — resolved via `NODE-DYN-001..004`) |
-|---|---|
-| ![Arm B iter 2 team](docs/benchmark/v2.1/axis-evidence/iter-2-before/08-desktop-page-team.png) | ![Arm B iter 4 team](docs/benchmark/v2.1/axis-evidence/iter-4-after/08-desktop-page-team.png) |
+V3 tests whether the V0.3.0 UI Design Intelligence layer changes real output. All three arms received the **same prompt** (ATLAS, an engineering operations command center in plain HTML/CSS/JS with localStorage persistence and full CRUD) and were rendered and measured by the **same Playwright harness** at `1440×1000`, `768×1024`, and `390×844` across four routes. The only variable is method:
 
-See complete measured data, before/after refinement artifacts, and honest limitations in [docs/benchmark/v2.1/REPORT.md](docs/benchmark/v2.1/REPORT.md).
+- **Arm A — normal prompting**: one pass, no design references, no critique loop.
+- **Arm B — looping**: render → generic self-critique → fix, three cycles, without AXIS.
+- **Arm C — looping + AXIS V0.3.0**: filled design brief (neo-industrial language, type/color/chart budgets, per-route composition), then the same render → 12-dimension critique → fix loop.
+
+| Metric (measured, not estimated) | A — normal | B — looping | C — AXIS |
+| --- | ---: | ---: | ---: |
+| Max horizontal overflow (3 viewports) | 0 px | 0 px | **0 px** |
+| Low-contrast text nodes / worst ratio | 12 / **2.62:1** | 0 / 5.02:1 | **0 / 5.18:1** |
+| Distinct font families | 1 | 1 | **3** |
+| Max SVG charts per view | 1 | 3 | **8** (4 idioms) |
+| H1 ÷ body type scale | 1.71× | 1.86× | **3.4×** |
+| Console errors | 0 | 0 | **0** |
+| Functional checks (create/search/status/delete/persist) | 5/5 | 5/5 | **5/5** |
+
+| Arm A — one-pass | Arm B — looping | Arm C — looping + AXIS |
+| --- | --- | --- |
+| ![Arm A](docs/benchmark/v3/arm-a-normal/command-desktop.png) | ![Arm B](docs/benchmark/v3/arm-b-looping/command-desktop.png) | ![Arm C](docs/benchmark/v3/arm-c-axis/command-desktop.png) |
+
+| Arm A — mobile | Arm B — mobile | Arm C — mobile |
+| --- | --- | --- |
+| ![Arm A mobile](docs/benchmark/v3/arm-a-normal/command-mobile.png) | ![Arm B mobile](docs/benchmark/v3/arm-b-looping/command-mobile.png) | ![Arm C mobile](docs/benchmark/v3/arm-c-axis/command-mobile.png) |
+
+**Honest reading:** this is a single-agent *process* comparison; metrics are proxies. Arm C's measurable wins are typography diversity, chart-idiom breadth, information architecture (ranked risk register, portfolio health, derived due-week panels) and type-scale hierarchy. Screenshots, per-iteration evidence, raw metrics, and limitations: [docs/benchmark/v3/README.md](docs/benchmark/v3/README.md) · [methodology](benchmark/v3/methodology.md) · [Arm B log](benchmark/v3/arm-b-looping/iterations.md) · [Arm C log](benchmark/v3/arm-c-axis/iterations.md).
 
 ## License
 

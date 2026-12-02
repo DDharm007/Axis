@@ -4,6 +4,24 @@ All notable changes to AXIS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-02
+
+### Added
+- **V3 three-arm benchmark (`benchmark/v3/`, `docs/benchmark/v3/`)**: Same prompt, stack, and Playwright harness across three methods for building ATLAS, an engineering operations command center (plain HTML/CSS/JS, localStorage, full CRUD): **Arm A** one-pass prompting, **Arm B** generic looping without AXIS (three measured cycles), and **Arm C** looping + AXIS V0.3.0 (filled design brief, quality budgets, per-route composition, 12-dimension critique loop). Published real screenshots, per-iteration evidence, raw `metrics.json` per arm, methodology, and an honest limitations section.
+- **Reproducible capture harness (`benchmark/v3/capture.mjs`)**: Playwright-core + system Edge, four routes × Desktop `1440×1000` / Tablet `768×1024` / Mobile `390×844`, measuring overflow, WCAG contrast samples, heading/body ratio, font families, SVG chart count, console/request errors, and five functional CRUD/persistence checks.
+- **Measured Arm C results**: 3 font families (vs 1/1), 8 chart instances across 4 idioms (vs 1/3), minimum sampled contrast 5.18:1 with 0 violations (vs 12 nodes at 2.62:1 for Arm A; 0 at 5.02:1 for Arm B), H1/body scale 3.4× (vs 1.71×/1.86×), 0 px overflow at all three viewports, 0 console errors, and 5/5 functional checks for every arm.
+
+### Changed
+- **README**: Replaced the retired V2/V2.1 screenshot galleries with textual report links and added a V3 section with the measured comparison table and current screenshot evidence.
+- **Version**: Workspace bumped to `0.4.0` (`Cargo.toml`, `Cargo.lock`).
+
+### Removed
+- **Old experiment screenshots**: Deleted all image assets under `docs/benchmark/v2/` and `docs/benchmark/v2.1/` (85 files) so published visual evidence is not stale; their text reports, JSON results, and logs remain.
+
+### Validation
+- All V3 numbers and screenshots come from `capture.mjs` runs against the three served apps; no results are hand-written.
+- `cargo metadata --offline` regenerated `Cargo.lock` at `0.4.0`.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added

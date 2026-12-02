@@ -20,8 +20,10 @@ Start here for AXIS usage, architecture, and the UI Design Intelligence skill la
 - [UI Design Intelligence guide](UI_DESIGN_INTELLIGENCE.md) — languages, selection, adaptation, validation status.
 - [Skill reference index](../skills/axis/references/README.md) — the on-demand reference library.
 - [Release notes V0.3.0](RELEASE_NOTES_V0_3_0.md).
+- [Release notes V0.4.0](RELEASE_NOTES_V0_4_0.md) — V3 three-arm benchmark results.
 
 ## Benchmarks
+- [V3 Three-Arm Benchmark](benchmark/v3/README.md) — prompt-only vs. looping vs. looping + AXIS, with real screenshots and metrics.
 - [V2.1 Report](benchmark/v2.1/REPORT.md)
 - [Comparative Benchmark](benchmark/COMPARATIVE_BENCHMARK.md)
 - [Competitive Analysis](competitive/BENCHMARK_REPORT.md)
