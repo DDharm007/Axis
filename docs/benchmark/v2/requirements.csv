@@ -1,0 +1,21 @@
+id,category,requirement,arm_a_status,arm_b_status,evidence_notes
+ORB-01,Command Center,Populated command center KPIs & real calculations,PASS,PASS,Evaluated live DOM & KPIs in Edge
+ORB-02,Visualization,Data-driven SVG/Canvas charts rendered on Command Center,PASS,PASS,Arm A: burndown/donut SVGs; Arm B: Status + Project SVGs
+ORB-03,Workspaces,Multiple workspaces with active switcher,PASS,PASS,Arm A: workspace menu; Arm B: switcher select + dedicated Workspaces view
+ORB-04,Projects,Projects portfolio + interactive Project Detail & milestones,PASS,PASS,Verified milestones visible and interactive
+ORB-05,Projects,Project creation with empty-input validation,PASS,PASS,Verified validation alert & persistence
+ORB-06,Projects,Destructive project deletion with confirmation dialog,PASS,PASS,Verified dialog confirmation before deletion
+ORB-07,Tasks,Engineering task creation with form validation,PASS,PASS,Verified blank-title rejection & save
+ORB-08,Board,Kanban board status columns & transition controls,PASS,PASS,Verified columns & card status transitions
+ORB-09,Tasks,Task table with live search/filter narrowing rows,PASS,PASS,Verified search narrows to created probe task
+ORB-10,Tasks,Multi-facet filter & sort controls,PASS,PASS,Verified interactive filter & sort selects
+ORB-11,Roadmap,Timeline / roadmap view of projects & milestones,PASS,PASS,Verified populated timeline view
+ORB-12,Team,Team member directory & live workload overview,PASS,PASS,Verified engineer list & capacity data
+ORB-13,Analytics,Engineering analytics charts from live workspace state,PASS,PASS,Verified SVG chart rendering on Analytics
+ORB-14,Search,Keyboard Ctrl+K Command Palette & Escape close,PASS,PASS,Verified shortcut opens dialog & Escape closes
+ORB-15,Notifications,Notification center with read/unread management,PASS,PASS,Verified Inbox/notification toggle state
+ORB-16,Settings,User preferences / theme / JSON backup settings,PASS,PASS,Verified Settings form & persistence
+ORB-17,Persistence,Survives browser reload & recovers gracefully from corrupt storage,PASS,PASS,Verified page.reload() persistence & broken JSON recovery
+ORB-18,Responsive,Zero horizontal overflow across 1440px/768px/390px viewports,FAIL (74px tablet overflow),PASS (0px all 3 viewports),Arm A overflowed 74px at 768x1024; Arm B 0px everywhere
+ORB-19,Runtime,Zero console errors / page errors / 4xx-5xx network failures,FAIL (1 console 404),PASS (0 errors),Arm A logged 404 Not Found; Arm B verified 0 console/asset errors
+ORB-20,Engineering,Typecheck + production build + 0-warning lint + automated unit tests,FAIL (no test/lint scripts),PASS (8/8 Vitest; 0 lint warns),Arm A had tsc+build only; Arm B enforced Vitest + oxlint + browser verify

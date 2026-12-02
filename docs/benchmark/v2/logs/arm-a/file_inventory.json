@@ -1,0 +1,122 @@
+﻿[
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\App.tsx",
+        "Length":  4490
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\index.css",
+        "Length":  2947
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\main.tsx",
+        "Length":  236
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\vite-env.d.ts",
+        "Length":  38
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\charts\\Charts.tsx",
+        "Length":  12432
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\layout\\CommandPalette.tsx",
+        "Length":  10568
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\layout\\ShortcutsModal.tsx",
+        "Length":  1522
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\layout\\Sidebar.tsx",
+        "Length":  12673
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\layout\\Topbar.tsx",
+        "Length":  10201
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\projects\\ProjectDetailDrawer.tsx",
+        "Length":  15054
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\projects\\ProjectModal.tsx",
+        "Length":  8867
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\tasks\\KanbanBoard.tsx",
+        "Length":  9964
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\tasks\\TaskDrawer.tsx",
+        "Length":  19217
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\tasks\\TaskFormModal.tsx",
+        "Length":  13115
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\tasks\\TaskRoadmap.tsx",
+        "Length":  14048
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\tasks\\TaskTable.tsx",
+        "Length":  14634
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\ui\\Primitives.tsx",
+        "Length":  13427
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\components\\workspaces\\WorkspaceModal.tsx",
+        "Length":  6617
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\data\\seed.ts",
+        "Length":  39865
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\ActivityPage.tsx",
+        "Length":  9494
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\AnalyticsPage.tsx",
+        "Length":  11952
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\CommandCenterPage.tsx",
+        "Length":  17920
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\ProjectsPage.tsx",
+        "Length":  12099
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\RoadmapPage.tsx",
+        "Length":  3676
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\SettingsPage.tsx",
+        "Length":  18497
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\TasksPage.tsx",
+        "Length":  9726
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\pages\\WorkloadPage.tsx",
+        "Length":  16822
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\store\\OrbitContext.tsx",
+        "Length":  28332
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\types\\orbit.ts",
+        "Length":  4033
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-a-prompt-only\\src\\utils\\calculations.ts",
+        "Length":  14593
+    }
+]

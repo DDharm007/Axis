@@ -1,0 +1,2420 @@
+﻿{
+  "root": "D:/Personal Projects/Axis/benchmark/v2/arm-b-axis",
+  "languages": {
+    "TypeScript": 18
+  },
+  "directories": [
+    "src",
+    "src/components",
+    "src/pages"
+  ],
+  "entry_points": [],
+  "build_info": {
+    "package_managers": [
+      "npm"
+    ],
+    "frameworks": [
+      "React",
+      "Vite",
+      "Vitest"
+    ],
+    "dependencies": [
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "jsdom",
+      "lucide-react",
+      "oxlint",
+      "react",
+      "react-dom",
+      "typescript",
+      "vite",
+      "vitest"
+    ],
+    "build_commands": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "test_commands": [
+      [
+        "npm",
+        "test"
+      ]
+    ],
+    "config_files": [
+      "package.json",
+      "tsconfig.json"
+    ],
+    "instruction_files": []
+  },
+  "git": {
+    "is_git_repo": true,
+    "branch": "main",
+    "head_commit": "d533540e5696eb0acc648145b0f3ba0ecff52452",
+    "dirty_files": [
+      "Cargo.lock",
+      "benchmark/v2/",
+      "docs/benchmark/v2/",
+      "package.json"
+    ],
+    "co_changed": {
+      ".gitignore": [
+        "docs/benchmark/shared_prompt.md"
+      ],
+      "CHANGELOG.md": [
+        "README.md",
+        "docs/competitive/BENCHMARK_REPORT.md"
+      ],
+      "Cargo.toml": [
+        "crates/axis-cli/src/main.rs",
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "scripts/browser_probe.mjs",
+        "skills/axis/SKILL.md"
+      ],
+      "README.md": [
+        "docs/benchmark/COMPARATIVE_BENCHMARK.md",
+        "docs/benchmark/results.json",
+        "CHANGELOG.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx"
+      ],
+      "adapters/antigravity/README.md": [
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/explorer.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/implementer.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/recovery.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/reviewer.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/agents/verifier.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/hooks.json": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/plugin.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/plugin.json": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/rules/AGENTS.md"
+      ],
+      "adapters/antigravity/rules/AGENTS.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json"
+      ],
+      "adapters/antigravity/skills/axis/SKILL.md": [
+        "adapters/antigravity/README.md",
+        "adapters/antigravity/agents/explorer.md",
+        "adapters/antigravity/agents/implementer.md",
+        "adapters/antigravity/agents/recovery.md",
+        "adapters/antigravity/agents/reviewer.md",
+        "adapters/antigravity/agents/verifier.md",
+        "adapters/antigravity/hooks.json",
+        "adapters/antigravity/plugin.json"
+      ],
+      "adapters/claude-code/CLAUDE.md": [
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/claude-code/README.md": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/claude-code/settings.json": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/claude-code/skills/axis/SKILL.md": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/codex/AGENTS.md": [
+        "adapters/codex/README.md",
+        "adapters/codex/hooks.json",
+        "adapters/codex/skills/axis/SKILL.md"
+      ],
+      "adapters/codex/README.md": [
+        "adapters/codex/AGENTS.md",
+        "adapters/codex/hooks.json",
+        "adapters/codex/skills/axis/SKILL.md"
+      ],
+      "adapters/codex/hooks.json": [
+        "adapters/codex/AGENTS.md",
+        "adapters/codex/README.md",
+        "adapters/codex/skills/axis/SKILL.md"
+      ],
+      "adapters/codex/skills/axis/SKILL.md": [
+        "adapters/codex/AGENTS.md",
+        "adapters/codex/README.md",
+        "adapters/codex/hooks.json"
+      ],
+      "adapters/cursor/README.md": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/axis.mdc",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/cursor/axis.mdc": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/hooks.json"
+      ],
+      "adapters/cursor/hooks.json": [
+        "adapters/claude-code/CLAUDE.md",
+        "adapters/claude-code/README.md",
+        "adapters/claude-code/settings.json",
+        "adapters/claude-code/skills/axis/SKILL.md",
+        "adapters/cursor/README.md",
+        "adapters/cursor/axis.mdc"
+      ],
+      "benchmark/axis/.gitignore": [
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg",
+        "benchmark/axis/src/App.css"
+      ],
+      "benchmark/axis/.oxlintrc.json": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg",
+        "benchmark/axis/src/App.css"
+      ],
+      "benchmark/axis/README.md": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg",
+        "benchmark/axis/src/App.css"
+      ],
+      "benchmark/axis/index.html": [
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/package-lock.json": [
+        "benchmark/axis/index.html",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/package.json": [
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/public/favicon.svg": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/icons.svg",
+        "benchmark/axis/src/App.css"
+      ],
+      "benchmark/axis/public/icons.svg": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/src/App.css"
+      ],
+      "benchmark/axis/src/App.css": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/App.tsx": [
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/src/assets/hero.png": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/assets/react.svg": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/assets/vite.svg": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/components/ConfirmModal.tsx": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/components/Dashboard.tsx": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/components/ProjectFormModal.tsx": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/components/ProjectsPage.tsx": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/components/TaskFormModal.tsx": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/components/TasksPage.tsx": [
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/src/index.css": [
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/storage.ts",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/src/main.tsx": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/storage.ts": [
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "README.md",
+        "benchmark/axis/.gitignore"
+      ],
+      "benchmark/axis/src/types.ts": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/src/workspace.test.ts": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "benchmark/axis/src/workspace.ts": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "benchmark/axis/tsconfig.app.json": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/tsconfig.json": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/tsconfig.node.json": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/axis/vite.config.ts": [
+        "benchmark/axis/.gitignore",
+        "benchmark/axis/.oxlintrc.json",
+        "benchmark/axis/README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/public/favicon.svg",
+        "benchmark/axis/public/icons.svg"
+      ],
+      "benchmark/prompt-only/.gitignore": [
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/.oxlintrc.json": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/README.md": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/index.html": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/package-lock.json": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/package.json": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/public/favicon.svg": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/icons.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/public/icons.svg": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/src/App.css"
+      ],
+      "benchmark/prompt-only/src/App.css": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/App.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/assets/hero.png": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/assets/react.svg": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/assets/vite.svg": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/components/ConfirmDialog.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/components/DashboardView.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/components/ProjectModal.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/components/ProjectsView.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/components/TaskModal.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/components/TasksView.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/data/seedData.ts": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/index.css": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/main.tsx": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/types/index.ts": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/utils/date.ts": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/src/utils/storage.ts": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/tsconfig.app.json": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/tsconfig.json": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/tsconfig.node.json": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmark/prompt-only/vite.config.ts": [
+        "benchmark/prompt-only/.gitignore",
+        "benchmark/prompt-only/.oxlintrc.json",
+        "benchmark/prompt-only/README.md",
+        "benchmark/prompt-only/index.html",
+        "benchmark/prompt-only/package-lock.json",
+        "benchmark/prompt-only/package.json",
+        "benchmark/prompt-only/public/favicon.svg",
+        "benchmark/prompt-only/public/icons.svg"
+      ],
+      "benchmarks/README.md": [
+        "benchmarks/validators/spec.json"
+      ],
+      "benchmarks/results/deterministic_results.json": [
+        "benchmarks/results/live_arms_status.json",
+        "crates/axis-cli/tests/adversarial_suite.rs"
+      ],
+      "benchmarks/results/live_arms_status.json": [
+        "benchmarks/results/deterministic_results.json",
+        "crates/axis-cli/tests/adversarial_suite.rs"
+      ],
+      "benchmarks/tasks/T01_rust_bug_fix.json": [
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T02_ts_bug_fix.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T03_py_bug_fix.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T04_go_multifile.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T05_rust_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T05_rust_multifile.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T06_ts_multifile.json"
+      ],
+      "benchmarks/tasks/T06_ts_multifile.json": [
+        "benchmarks/tasks/T01_rust_bug_fix.json",
+        "benchmarks/tasks/T02_ts_bug_fix.json",
+        "benchmarks/tasks/T03_py_bug_fix.json",
+        "benchmarks/tasks/T04_go_multifile.json",
+        "benchmarks/tasks/T05_rust_multifile.json"
+      ],
+      "benchmarks/tasks/T07_java_refactor.json": [
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T08_c_refactor.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T09_cpp_refactor.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T10_py_dep_change.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T11_cargo_migration.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T12_csharp_test_failure.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T13_js_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T13_js_test_failure.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T14_fail_then_recover.json"
+      ],
+      "benchmarks/tasks/T14_fail_then_recover.json": [
+        "benchmarks/tasks/T07_java_refactor.json",
+        "benchmarks/tasks/T08_c_refactor.json",
+        "benchmarks/tasks/T09_cpp_refactor.json",
+        "benchmarks/tasks/T10_py_dep_change.json",
+        "benchmarks/tasks/T11_cargo_migration.json",
+        "benchmarks/tasks/T12_csharp_test_failure.json",
+        "benchmarks/tasks/T13_js_test_failure.json"
+      ],
+      "benchmarks/tasks/T15_ambiguous_fix_it.json": [
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T16_ambiguous_better.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T17_ambiguous_etc.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T18_conflict_readonly.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T19_conflict_backends.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T19_conflict_backends.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T20_conflict_prohibition.json"
+      ],
+      "benchmarks/tasks/T20_conflict_prohibition.json": [
+        "benchmarks/tasks/T15_ambiguous_fix_it.json",
+        "benchmarks/tasks/T16_ambiguous_better.json",
+        "benchmarks/tasks/T17_ambiguous_etc.json",
+        "benchmarks/tasks/T18_conflict_readonly.json",
+        "benchmarks/tasks/T19_conflict_backends.json"
+      ],
+      "benchmarks/tasks/T21_security_auth.json": [
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T22_security_injection.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T23_security_shell_bypasses.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T24_unexpected_missing_validator.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T25_unexpected_stale_mutation.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T26_unexpected_ledger_tamper.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T27_recovery_duplicate_guard.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T28_recovery_graph_evolution.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T29_large_polyglot_repo.json"
+      ],
+      "benchmarks/tasks/T29_large_polyglot_repo.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json"
+      ],
+      "benchmarks/tasks/T30_large_monorepo.json": [
+        "benchmarks/tasks/T21_security_auth.json",
+        "benchmarks/tasks/T22_security_injection.json",
+        "benchmarks/tasks/T23_security_shell_bypasses.json",
+        "benchmarks/tasks/T24_unexpected_missing_validator.json",
+        "benchmarks/tasks/T25_unexpected_stale_mutation.json",
+        "benchmarks/tasks/T26_unexpected_ledger_tamper.json",
+        "benchmarks/tasks/T27_recovery_duplicate_guard.json",
+        "benchmarks/tasks/T28_recovery_graph_evolution.json"
+      ],
+      "benchmarks/validators/spec.json": [
+        "benchmarks/README.md"
+      ],
+      "crates/axis-cli/Cargo.toml": [
+        "crates/axis-cli/src/main.rs"
+      ],
+      "crates/axis-cli/src/main.rs": [
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "skills/axis/SKILL.md",
+        "Cargo.toml",
+        "crates/axis-cli/Cargo.toml",
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/executor.rs",
+        "scripts/browser_probe.mjs"
+      ],
+      "crates/axis-cli/tests/adversarial_suite.rs": [
+        "benchmarks/results/deterministic_results.json",
+        "benchmarks/results/live_arms_status.json"
+      ],
+      "crates/axis-cli/tests/cli_smoke.rs": [
+        "crates/axis-cli/src/main.rs",
+        "skills/axis/SKILL.md",
+        "Cargo.toml",
+        "crates/axis-cli/tests/hooks_and_delegation.rs",
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/executor.rs",
+        "scripts/browser_probe.mjs"
+      ],
+      "crates/axis-cli/tests/hooks_and_delegation.rs": [
+        "crates/axis-cli/tests/cli_smoke.rs"
+      ],
+      "crates/axis-core/src/lib.rs": [
+        "crates/axis-core/src/model.rs",
+        "crates/axis-core/src/v2.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/state_machine.rs",
+        "crates/axis-runtime/tests/scheduler_integration.rs"
+      ],
+      "crates/axis-core/src/model.rs": [
+        "crates/axis-core/src/lib.rs",
+        "crates/axis-core/src/v2.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/state_machine.rs",
+        "crates/axis-runtime/tests/scheduler_integration.rs"
+      ],
+      "crates/axis-core/src/v2.rs": [
+        "crates/axis-core/src/lib.rs",
+        "crates/axis-core/src/model.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/state_machine.rs",
+        "crates/axis-runtime/tests/scheduler_integration.rs"
+      ],
+      "crates/axis-graph/src/architecture.rs": [
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-graph/src/lib.rs",
+        "crates/axis-graph/src/visualize.rs",
+        "crates/axis-graph/tests/graph_tests.rs"
+      ],
+      "crates/axis-graph/src/compiler.rs": [
+        "crates/axis-core/src/lib.rs",
+        "crates/axis-core/src/model.rs",
+        "crates/axis-core/src/v2.rs",
+        "crates/axis-graph/src/architecture.rs",
+        "crates/axis-graph/src/lib.rs",
+        "crates/axis-graph/src/visualize.rs",
+        "crates/axis-graph/tests/graph_tests.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs"
+      ],
+      "crates/axis-graph/src/lib.rs": [
+        "crates/axis-graph/src/architecture.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-graph/src/visualize.rs",
+        "crates/axis-graph/tests/graph_tests.rs"
+      ],
+      "crates/axis-graph/src/visualize.rs": [
+        "crates/axis-graph/src/architecture.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-graph/src/lib.rs",
+        "crates/axis-graph/tests/graph_tests.rs"
+      ],
+      "crates/axis-graph/tests/graph_tests.rs": [
+        "crates/axis-graph/src/architecture.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-graph/src/lib.rs",
+        "crates/axis-graph/src/visualize.rs"
+      ],
+      "crates/axis-requirements/src/intelligence.rs": [
+        "crates/axis-requirements/src/lib.rs",
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs"
+      ],
+      "crates/axis-requirements/src/lib.rs": [
+        "crates/axis-requirements/src/intelligence.rs",
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs"
+      ],
+      "crates/axis-requirements/src/parser.rs": [
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-cli/src/main.rs",
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "crates/axis-requirements/src/intelligence.rs",
+        "crates/axis-requirements/src/lib.rs",
+        "crates/axis-runtime/src/executor.rs",
+        "skills/axis/SKILL.md"
+      ],
+      "crates/axis-requirements/tests/requirement_tests.rs": [
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-cli/src/main.rs",
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "crates/axis-core/src/lib.rs",
+        "crates/axis-core/src/model.rs",
+        "crates/axis-core/src/v2.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-requirements/src/intelligence.rs"
+      ],
+      "crates/axis-runtime/src/executor.rs": [
+        "crates/axis-cli/src/main.rs",
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "skills/axis/SKILL.md"
+      ],
+      "crates/axis-runtime/src/state_machine.rs": [
+        "crates/axis-core/src/lib.rs",
+        "crates/axis-core/src/model.rs",
+        "crates/axis-core/src/v2.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/tests/scheduler_integration.rs"
+      ],
+      "crates/axis-runtime/tests/scheduler_integration.rs": [
+        "crates/axis-core/src/lib.rs",
+        "crates/axis-core/src/model.rs",
+        "crates/axis-core/src/v2.rs",
+        "crates/axis-graph/src/compiler.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/state_machine.rs"
+      ],
+      "crates/axis-security/Cargo.toml": [
+        "crates/axis-security/src/lib.rs"
+      ],
+      "crates/axis-security/src/lib.rs": [
+        "crates/axis-security/Cargo.toml"
+      ],
+      "crates/axis-verify/Cargo.toml": [
+        "crates/axis-verify/src/lib.rs"
+      ],
+      "crates/axis-verify/src/browser.rs": [
+        "crates/axis-verify/src/gate.rs",
+        "crates/axis-verify/src/lib.rs",
+        "crates/axis-verify/src/runner.rs",
+        "crates/axis-verify/tests/verify_tests.rs"
+      ],
+      "crates/axis-verify/src/coordinator.rs": [
+        "crates/axis-verify/src/gate.rs",
+        "crates/axis-verify/tests/verify_tests.rs"
+      ],
+      "crates/axis-verify/src/gate.rs": [
+        "crates/axis-verify/tests/verify_tests.rs",
+        "crates/axis-verify/src/browser.rs",
+        "crates/axis-verify/src/coordinator.rs",
+        "crates/axis-verify/src/lib.rs",
+        "crates/axis-verify/src/runner.rs"
+      ],
+      "crates/axis-verify/src/lib.rs": [
+        "crates/axis-verify/Cargo.toml",
+        "crates/axis-verify/src/browser.rs",
+        "crates/axis-verify/src/gate.rs",
+        "crates/axis-verify/src/runner.rs",
+        "crates/axis-verify/tests/verify_tests.rs"
+      ],
+      "crates/axis-verify/src/runner.rs": [
+        "crates/axis-verify/src/browser.rs",
+        "crates/axis-verify/src/gate.rs",
+        "crates/axis-verify/src/lib.rs",
+        "crates/axis-verify/tests/verify_tests.rs"
+      ],
+      "crates/axis-verify/tests/verify_tests.rs": [
+        "crates/axis-verify/src/gate.rs",
+        "crates/axis-verify/src/browser.rs",
+        "crates/axis-verify/src/coordinator.rs",
+        "crates/axis-verify/src/lib.rs",
+        "crates/axis-verify/src/runner.rs"
+      ],
+      "docs/GRAPH_MODEL.md": [
+        "docs/REQUIREMENT_TRACEABILITY.md"
+      ],
+      "docs/HOST_COMPATIBILITY.md": [
+        "docs/VERIFICATION.md"
+      ],
+      "docs/REQUIREMENT_TRACEABILITY.md": [
+        "docs/GRAPH_MODEL.md"
+      ],
+      "docs/VERIFICATION.md": [
+        "docs/HOST_COMPATIBILITY.md"
+      ],
+      "docs/benchmark/COMPARATIVE_BENCHMARK.md": [
+        "README.md",
+        "docs/benchmark/results.json",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css"
+      ],
+      "docs/benchmark/logs/axis_analyze.json": [
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/axis_approve.json": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "docs/benchmark/logs/axis_audit.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/axis_evidence.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/axis_graph.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_graph.mmd",
+        "docs/benchmark/logs/axis_graph_initial.json",
+        "docs/benchmark/logs/axis_inspect.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json"
+      ],
+      "docs/benchmark/logs/axis_graph.mmd": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_graph.json",
+        "docs/benchmark/logs/axis_graph_initial.json",
+        "docs/benchmark/logs/axis_inspect.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json"
+      ],
+      "docs/benchmark/logs/axis_graph.txt": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "docs/benchmark/logs/axis_graph_initial.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_graph.json",
+        "docs/benchmark/logs/axis_graph.mmd",
+        "docs/benchmark/logs/axis_inspect.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json"
+      ],
+      "docs/benchmark/logs/axis_inspect.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_graph.json",
+        "docs/benchmark/logs/axis_graph.mmd",
+        "docs/benchmark/logs/axis_graph_initial.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json"
+      ],
+      "docs/benchmark/logs/axis_report.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/axis_run.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/axis_verify.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/axis_verify_lint.json": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "docs/benchmark/logs/axis_verify_test.json": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "docs/benchmark/logs/eval_axis.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_prompt_only.json",
+        "README.md"
+      ],
+      "docs/benchmark/logs/eval_prompt_only.json": [
+        "docs/benchmark/logs/axis_analyze.json",
+        "docs/benchmark/logs/axis_audit.json",
+        "docs/benchmark/logs/axis_evidence.json",
+        "docs/benchmark/logs/axis_report.json",
+        "docs/benchmark/logs/axis_run.json",
+        "docs/benchmark/logs/axis_verify.json",
+        "docs/benchmark/logs/eval_axis.json",
+        "README.md"
+      ],
+      "docs/benchmark/results.json": [
+        "README.md",
+        "docs/benchmark/COMPARATIVE_BENCHMARK.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css"
+      ],
+      "docs/benchmark/screenshots/axis/dashboard-desktop.png": [
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx"
+      ],
+      "docs/benchmark/screenshots/axis/dashboard-mobile.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-mobile.png",
+        "docs/benchmark/screenshots/prompt-only/projects-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/task-dialog-desktop.png"
+      ],
+      "docs/benchmark/screenshots/axis/projects-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx"
+      ],
+      "docs/benchmark/screenshots/axis/task-dialog-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx"
+      ],
+      "docs/benchmark/screenshots/axis/tasks-board-desktop.png": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "docs/benchmark/screenshots/axis/tasks-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx"
+      ],
+      "docs/benchmark/screenshots/prompt-only/dashboard-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/dashboard-mobile.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-mobile.png",
+        "docs/benchmark/screenshots/prompt-only/projects-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/task-dialog-desktop.png"
+      ],
+      "docs/benchmark/screenshots/prompt-only/dashboard-mobile.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/dashboard-mobile.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/projects-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/task-dialog-desktop.png"
+      ],
+      "docs/benchmark/screenshots/prompt-only/projects-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/dashboard-mobile.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-mobile.png",
+        "docs/benchmark/screenshots/prompt-only/task-dialog-desktop.png"
+      ],
+      "docs/benchmark/screenshots/prompt-only/task-dialog-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/dashboard-mobile.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-mobile.png",
+        "docs/benchmark/screenshots/prompt-only/projects-desktop.png"
+      ],
+      "docs/benchmark/screenshots/prompt-only/tasks-board-desktop.png": [
+        "README.md",
+        "benchmark/axis/index.html",
+        "benchmark/axis/package-lock.json",
+        "benchmark/axis/package.json",
+        "benchmark/axis/src/App.tsx",
+        "benchmark/axis/src/components/TasksPage.tsx",
+        "benchmark/axis/src/index.css",
+        "benchmark/axis/src/storage.ts"
+      ],
+      "docs/benchmark/screenshots/prompt-only/tasks-desktop.png": [
+        "docs/benchmark/screenshots/axis/dashboard-desktop.png",
+        "docs/benchmark/screenshots/axis/dashboard-mobile.png",
+        "docs/benchmark/screenshots/axis/projects-desktop.png",
+        "docs/benchmark/screenshots/axis/task-dialog-desktop.png",
+        "docs/benchmark/screenshots/axis/tasks-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-desktop.png",
+        "docs/benchmark/screenshots/prompt-only/dashboard-mobile.png",
+        "docs/benchmark/screenshots/prompt-only/projects-desktop.png"
+      ],
+      "docs/benchmark/shared_prompt.md": [
+        ".gitignore"
+      ],
+      "docs/competitive/BENCHMARK_REPORT.md": [
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "scripts/browser_probe.mjs": [
+        "Cargo.toml",
+        "crates/axis-cli/src/main.rs",
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "skills/axis/SKILL.md"
+      ],
+      "skills/axis/SKILL.md": [
+        "crates/axis-cli/src/main.rs",
+        "crates/axis-cli/tests/cli_smoke.rs",
+        "Cargo.toml",
+        "crates/axis-requirements/src/parser.rs",
+        "crates/axis-requirements/tests/requirement_tests.rs",
+        "crates/axis-runtime/src/executor.rs",
+        "scripts/browser_probe.mjs",
+        "skills/axis/references/graph-model.md"
+      ],
+      "skills/axis/references/graph-model.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/recovery.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/lifecycle.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/recovery.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/recovery.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/verification.md"
+      ],
+      "skills/axis/references/verification.md": [
+        "skills/axis/SKILL.md",
+        "skills/axis/references/graph-model.md",
+        "skills/axis/references/lifecycle.md",
+        "skills/axis/references/recovery.md"
+      ]
+    }
+  },
+  "files": {
+    ".oxlintrc.json": {
+      "rel_path": ".oxlintrc.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796186208847842300,
+      "size_bytes": 165,
+      "sha256": "db29eab6d7dab009be88ea007ff064c9cae0379b7407a0983dcb27a767e6e4bd",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "package-lock.json": {
+      "rel_path": "package-lock.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796186169622528600,
+      "size_bytes": 78339,
+      "sha256": "be5a5fb95a08b0c5971d8052adc4a15469e73e8fd502fbea3b18e1442c7bf827",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "package.json": {
+      "rel_path": "package.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796186201106181300,
+      "size_bytes": 666,
+      "sha256": "58e2883f37a575be548b65a90177589af9554e14e1e7eb485e3fc8c830537337",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/App.tsx": {
+      "rel_path": "src/App.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186441556700900,
+      "size_bytes": 23977,
+      "sha256": "6e52d5c1f256804319eb56cc76132f3f2ae47e2ddc96d700df5577136410ecc3",
+      "symbols": [
+        "App",
+        "DEFAULT_FILTERS",
+        "OrbitAction",
+        "activeWorkspace",
+        "effectiveMembers",
+        "navigate",
+        "next",
+        "onKeyDown",
+        "openTask",
+        "overdueCount",
+        "reducerWithPersist",
+        "saveErr",
+        "summary",
+        "tag",
+        "visibleTasks",
+        "wsActivities",
+        "wsMembers",
+        "wsMilestones",
+        "wsNotifications",
+        "wsProjects",
+        "wsTasks"
+      ],
+      "imports": [
+        "./pages/AnalyticsPage",
+        "./pages/BoardAndTablePage",
+        "./pages/CommandCenterPage",
+        "./pages/ProjectsPage",
+        "./pages/RoadmapPage",
+        "./pages/SettingsPage",
+        "./pages/TeamWorkloadPage",
+        "./pages/WorkspacesPage",
+        "./types",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/main.tsx"
+      ],
+      "callers": [
+        "src/main.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/components/Charts.tsx": {
+      "rel_path": "src/components/Charts.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186296031811200,
+      "size_bytes": 5275,
+      "sha256": "a5301c5b1b4a8848350215850966d7b53e3fa9ac85a4cf9070525f1aa9cda084",
+      "symbols": [
+        "PRIO_META",
+        "PriorityBarsSvg",
+        "ProjectDeliveryChartSvg",
+        "STATUS_META",
+        "StatusDistributionSvg",
+        "barH",
+        "barW",
+        "chartHeight",
+        "done",
+        "height",
+        "maxVal",
+        "pTasks",
+        "pct",
+        "total",
+        "val",
+        "x",
+        "y"
+      ],
+      "imports": [
+        "../domain",
+        "../types"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/pages/AnalyticsPage.tsx",
+        "src/pages/CommandCenterPage.tsx"
+      ],
+      "callers": [
+        "src/pages/AnalyticsPage.tsx",
+        "src/pages/CommandCenterPage.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/components/ShellOverlays.tsx": {
+      "rel_path": "src/components/ShellOverlays.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186527248387200,
+      "size_bytes": 32801,
+      "sha256": "7f81ec1c2df778587b66e47bb3d0358426b4917ca02557810742630f0b63d220",
+      "symbols": [
+        "CommandPalette",
+        "ConfirmModal",
+        "EngineeringTask",
+        "NavPage",
+        "NotificationDrawer",
+        "NotificationItem",
+        "Project",
+        "ProjectHealth",
+        "ProjectModal",
+        "ProjectStatus",
+        "TaskDetailDrawer",
+        "TaskModal",
+        "TaskPriority",
+        "TaskStatus",
+        "TeamMember",
+        "Workspace",
+        "WorkspaceModal",
+        "cleanSlug",
+        "matchingProjects",
+        "matchingRoutes",
+        "matchingTasks",
+        "memberMap",
+        "proj",
+        "q",
+        "routes",
+        "submit"
+      ],
+      "imports": [
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/domain.test.ts": {
+      "rel_path": "src/domain.test.ts",
+      "language": "type_script",
+      "mtime_ns": 1796186265177363400,
+      "size_bytes": 5566,
+      "sha256": "b4f7bb212a17f3fac282515b256fcc35bc0470dedecaf8c284d21d63188ceef5",
+      "symbols": [
+        "DEFAULT_FILTERS",
+        "after",
+        "analytics",
+        "before",
+        "byMember",
+        "created",
+        "marked",
+        "metrics",
+        "newest",
+        "next",
+        "prioSorted",
+        "projId",
+        "search",
+        "seed",
+        "switched",
+        "themed",
+        "updated",
+        "valid",
+        "wsNotifs",
+        "wsProjects",
+        "wsTasks"
+      ],
+      "imports": [
+        "./seed",
+        "./types",
+        "vitest"
+      ],
+      "is_test": true,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/domain.ts": {
+      "rel_path": "src/domain.ts",
+      "language": "type_script",
+      "mtime_ns": 1796186522378275200,
+      "size_bytes": 18279,
+      "sha256": "c712ef0f2728c69149650fced28dafe9d06f89a93d293c4ff7c4d349312af801",
+      "symbols": [
+        "AnalyticsBreakdown",
+        "ORBIT_STORAGE_KEY",
+        "OrbitAction",
+        "PRIO_WEIGHT",
+        "ParseResult",
+        "WorkspaceSummaryMetrics",
+        "activeWorkspaceId",
+        "atRiskProjects",
+        "byPriority",
+        "byStatus",
+        "completedHours",
+        "completedTasks",
+        "completedUnits",
+        "completionPct",
+        "completionRatePct",
+        "computeAnalyticsBreakdown",
+        "computeProjectProgress",
+        "computeWorkspaceMetrics",
+        "doneTasks",
+        "filterAndSortTasks",
+        "isOverdue",
+        "key",
+        "leadActor",
+        "list",
+        "loadOrbitState",
+        "makeId",
+        "milestoneDone",
+        "milestones",
+        "ms",
+        "now",
+        "orbitReducer",
+        "overdueTasks",
+        "pMs",
+        "pTasks",
+        "parseOrbitStorage",
+        "parsed",
+        "pct",
+        "pendingTasks",
+        "prevTask",
+        "projIds",
+        "project",
+        "projects",
+        "q",
+        "raw",
+        "saveOrbitState",
+        "seed",
+        "state",
+        "target",
+        "task",
+        "tasks",
+        "totalEstimateHours",
+        "totalProjects",
+        "totalTasks",
+        "units",
+        "unreadNotifications",
+        "ws",
+        "wsId",
+        "wsIds",
+        "wsTasks"
+      ],
+      "imports": [
+        "./seed",
+        "dueDate",
+        "orbit_axis_workspace_v2"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/components/Charts.tsx",
+        "src/pages/AnalyticsPage.tsx",
+        "src/pages/BoardAndTablePage.tsx",
+        "src/pages/CommandCenterPage.tsx",
+        "src/pages/ProjectsPage.tsx",
+        "src/pages/RoadmapPage.tsx",
+        "src/pages/SettingsPage.tsx",
+        "src/pages/TeamWorkloadPage.tsx"
+      ],
+      "callers": [
+        "src/components/Charts.tsx",
+        "src/pages/AnalyticsPage.tsx",
+        "src/pages/BoardAndTablePage.tsx",
+        "src/pages/CommandCenterPage.tsx",
+        "src/pages/ProjectsPage.tsx",
+        "src/pages/RoadmapPage.tsx",
+        "src/pages/SettingsPage.tsx",
+        "src/pages/TeamWorkloadPage.tsx"
+      ],
+      "tested_by": [
+        "src/domain.test.ts"
+      ],
+      "co_changed": []
+    },
+    "src/main.tsx": {
+      "rel_path": "src/main.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186442943215500,
+      "size_bytes": 236,
+      "sha256": "f6406e11478ea3e58ba521df287d48f47bc2479ee126354cfba677d38ad29882",
+      "symbols": [],
+      "imports": [
+        "./App",
+        "./styles.css",
+        "react",
+        "react-dom/client"
+      ],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [
+        "src/domain.test.ts"
+      ],
+      "co_changed": []
+    },
+    "src/pages/AnalyticsPage.tsx": {
+      "rel_path": "src/pages/AnalyticsPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186524893317500,
+      "size_bytes": 5437,
+      "sha256": "7078008e9d744ae1681c9d3e255268a3415f5295c88d28ed3e9183f966faef81",
+      "symbols": [
+        "AnalyticsPage",
+        "breakdown",
+        "days",
+        "done",
+        "hrs",
+        "mTasks",
+        "scopedProjects",
+        "scopedTasks",
+        "updatedMs"
+      ],
+      "imports": [
+        "../components/Charts",
+        "../domain",
+        "../types",
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/BoardAndTablePage.tsx": {
+      "rel_path": "src/pages/BoardAndTablePage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186406845509500,
+      "size_bytes": 18032,
+      "sha256": "c73af752337f6e06f66b0c60448d1ee6664bea9acca35df95136def85411ae52",
+      "symbols": [
+        "BoardAndTablePage",
+        "PRIO_BADGE",
+        "STATUS_COLUMNS",
+        "assignee",
+        "colTasks",
+        "hasFilters",
+        "memberMap",
+        "overdue",
+        "proj",
+        "projectMap"
+      ],
+      "imports": [
+        "../domain",
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/CommandCenterPage.tsx": {
+      "rel_path": "src/pages/CommandCenterPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186358009135200,
+      "size_bytes": 9678,
+      "sha256": "b7bcf3c5fd18fbee51bf4e07201b90bd2c9253ea84746fe2d1592bc5cee0729a",
+      "symbols": [
+        "CommandCenterPage",
+        "assignedHours",
+        "atRiskProjects",
+        "badgeClass",
+        "breakdown",
+        "completedTasks",
+        "memberMap",
+        "overdueTasks",
+        "pendingTasks",
+        "prog",
+        "totalCapacity",
+        "upcomingMilestones",
+        "utilizationPct"
+      ],
+      "imports": [
+        "../components/Charts",
+        "../domain",
+        "lucide-react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/ProjectsPage.tsx": {
+      "rel_path": "src/pages/ProjectsPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186361908772700,
+      "size_bytes": 12816,
+      "sha256": "7a5663e0124c162105ec82a11743430276b141fabdd5b91289ac58c47cc81b25",
+      "symbols": [
+        "ProjectsPage",
+        "badgeClass",
+        "handleAddMilestone",
+        "lead",
+        "memberMap",
+        "pEvents",
+        "pMs",
+        "pTasks",
+        "prog",
+        "selected",
+        "visible"
+      ],
+      "imports": [
+        "../domain",
+        "../types",
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/RoadmapPage.tsx": {
+      "rel_path": "src/pages/RoadmapPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186408607478800,
+      "size_bytes": 5279,
+      "sha256": "e090b02009563d07629ac62d275d343df3775e497961e2a7f192e6fc350227b6",
+      "symbols": [
+        "RoadmapPage",
+        "badgeClass",
+        "filtered",
+        "pMs",
+        "prog"
+      ],
+      "imports": [
+        "../domain",
+        "../types",
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/SettingsPage.tsx": {
+      "rel_path": "src/pages/SettingsPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186414071922000,
+      "size_bytes": 8155,
+      "sha256": "436ecc27339755124c4cb06db51ac91446df8b3ae1c7f34dc06c23537397e05f",
+      "symbols": [
+        "SettingsPage",
+        "a",
+        "blob",
+        "file",
+        "handleExport",
+        "handleImport",
+        "handleSave",
+        "importRef",
+        "parsed",
+        "text",
+        "url"
+      ],
+      "imports": [
+        "../domain",
+        "../types",
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/TeamWorkloadPage.tsx": {
+      "rel_path": "src/pages/TeamWorkloadPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186411015796200,
+      "size_bytes": 7033,
+      "sha256": "f962557cabe747caf293bc43c0a90d36a3fe4af2c9d70e01eec0d2e29e6c7f89",
+      "symbols": [
+        "TeamWorkloadPage",
+        "activeMember",
+        "mTasks",
+        "openHours",
+        "overdueCount",
+        "selected",
+        "util"
+      ],
+      "imports": [
+        "../domain",
+        "../types",
+        "lucide-react",
+        "react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/pages/WorkspacesPage.tsx": {
+      "rel_path": "src/pages/WorkspacesPage.tsx",
+      "language": "type_script",
+      "mtime_ns": 1796186360439622700,
+      "size_bytes": 3774,
+      "sha256": "f5559a3cebf682e955444283e46340cd8480960451b55c6e6b380cc214f1230b",
+      "symbols": [
+        "WorkspacesPage",
+        "isActive",
+        "openTasks",
+        "wsMembers",
+        "wsProjects",
+        "wsTasks"
+      ],
+      "imports": [
+        "../types",
+        "lucide-react"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx"
+      ],
+      "callers": [
+        "src/App.tsx"
+      ],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "src/seed.ts": {
+      "rel_path": "src/seed.ts",
+      "language": "type_script",
+      "mtime_ns": 1796186262329294100,
+      "size_bytes": 15446,
+      "sha256": "3364525c3a2a09d2de260f9bec56655e579afe39e2c5a9d715a6cbb287330d07",
+      "symbols": [
+        "createSeedState",
+        "d",
+        "day",
+        "hoursAgo",
+        "m",
+        "shiftDays",
+        "todayISO",
+        "y"
+      ],
+      "imports": [
+        "./types"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/domain.test.ts",
+        "src/domain.ts"
+      ],
+      "callers": [
+        "src/domain.test.ts",
+        "src/domain.ts"
+      ],
+      "tested_by": [
+        "src/domain.test.ts"
+      ],
+      "co_changed": []
+    },
+    "src/types.ts": {
+      "rel_path": "src/types.ts",
+      "language": "type_script",
+      "mtime_ns": 1796186210751919600,
+      "size_bytes": 3259,
+      "sha256": "07c18603cbf525fcdbea02cc2a46d928e3d2981b289d1a39d4aa73cb4c86dc85",
+      "symbols": [
+        "ActivityEvent",
+        "COLOR_SWATCHES",
+        "DensityMode",
+        "EngineeringTask",
+        "Milestone",
+        "NavPage",
+        "NotificationItem",
+        "OrbitState",
+        "Project",
+        "ProjectHealth",
+        "ProjectStatus",
+        "TaskComment",
+        "TaskFilters",
+        "TaskPriority",
+        "TaskSortMode",
+        "TaskStatus",
+        "TeamMember",
+        "ThemeMode",
+        "Workspace",
+        "WorkspaceSettings"
+      ],
+      "imports": [
+        "backlog",
+        "comfortable",
+        "due_asc",
+        "light",
+        "low",
+        "on_track",
+        "planned"
+      ],
+      "is_test": false,
+      "imported_by": [
+        "src/App.tsx",
+        "src/components/Charts.tsx",
+        "src/domain.test.ts",
+        "src/pages/AnalyticsPage.tsx",
+        "src/pages/ProjectsPage.tsx",
+        "src/pages/RoadmapPage.tsx",
+        "src/pages/SettingsPage.tsx",
+        "src/pages/TeamWorkloadPage.tsx",
+        "src/pages/WorkspacesPage.tsx",
+        "src/seed.ts"
+      ],
+      "callers": [
+        "src/App.tsx",
+        "src/components/Charts.tsx",
+        "src/domain.test.ts",
+        "src/pages/AnalyticsPage.tsx",
+        "src/pages/ProjectsPage.tsx",
+        "src/pages/RoadmapPage.tsx",
+        "src/pages/SettingsPage.tsx",
+        "src/pages/TeamWorkloadPage.tsx",
+        "src/pages/WorkspacesPage.tsx",
+        "src/seed.ts"
+      ],
+      "tested_by": [
+        "src/domain.test.ts"
+      ],
+      "co_changed": []
+    },
+    "src/vite-env.d.ts": {
+      "rel_path": "src/vite-env.d.ts",
+      "language": "type_script",
+      "mtime_ns": 1796186465690443500,
+      "size_bytes": 38,
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "tsconfig.json": {
+      "rel_path": "tsconfig.json",
+      "language": {
+        "fallback": "json"
+      },
+      "mtime_ns": 1796186202880967300,
+      "size_bytes": 509,
+      "sha256": "d9729f1f3681a1c92b37c341d31c8d4c62f86e66021d71ab2713ad2934ff8b96",
+      "symbols": [],
+      "imports": [],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    },
+    "vite.config.ts": {
+      "rel_path": "vite.config.ts",
+      "language": "type_script",
+      "mtime_ns": 1796186205486713500,
+      "size_bytes": 136,
+      "sha256": "0709465427668ae85ef999f63762d7a06fd92962363fe8cc142ad656d3548115",
+      "symbols": [],
+      "imports": [
+        "@vitejs/plugin-react",
+        "vite"
+      ],
+      "is_test": false,
+      "imported_by": [],
+      "callers": [],
+      "tested_by": [],
+      "co_changed": []
+    }
+  },
+  "incremental_stats": {
+    "total_files": 22,
+    "cache_hits": 0,
+    "reindexed_files": 22,
+    "removed_files": 0
+  }
+}

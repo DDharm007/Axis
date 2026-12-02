@@ -1,0 +1,74 @@
+﻿[
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\App.tsx",
+        "Length":  23977
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\domain.test.ts",
+        "Length":  5566
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\domain.ts",
+        "Length":  18279
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\main.tsx",
+        "Length":  236
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\seed.ts",
+        "Length":  15446
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\styles.css",
+        "Length":  11105
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\types.ts",
+        "Length":  3259
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\vite-env.d.ts",
+        "Length":  38
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\components\\Charts.tsx",
+        "Length":  5275
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\components\\ShellOverlays.tsx",
+        "Length":  32801
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\AnalyticsPage.tsx",
+        "Length":  5437
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\BoardAndTablePage.tsx",
+        "Length":  18032
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\CommandCenterPage.tsx",
+        "Length":  9678
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\ProjectsPage.tsx",
+        "Length":  12816
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\RoadmapPage.tsx",
+        "Length":  5279
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\SettingsPage.tsx",
+        "Length":  8155
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\TeamWorkloadPage.tsx",
+        "Length":  7033
+    },
+    {
+        "FullName":  "D:\\Personal Projects\\Axis\\benchmark\\v2\\arm-b-axis\\src\\pages\\WorkspacesPage.tsx",
+        "Length":  3774
+    }
+]

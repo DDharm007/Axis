@@ -1,0 +1,14 @@
+﻿
+> orbit-axis@0.2.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/Personal Projects/Axis/benchmark/v2/arm-b-axis[39m
+
+ [32m✓[39m src/domain.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 10:19:41
+[2m   Duration [22m 2.20s[2m (import 36%, tests 30%, transform 21%, worker 13%)[22m
+

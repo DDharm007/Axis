@@ -1,0 +1,1129 @@
+{
+  "architecture": {
+    "breakpoints": [
+      {
+        "height_px": 1000,
+        "label": "desktop",
+        "layout_behavior": "Persistent sidebar + multi-column grids and side-by-side analytics",
+        "width_px": 1440
+      },
+      {
+        "height_px": 1024,
+        "label": "tablet",
+        "layout_behavior": "Compact collapsible sidebar + 2-column cards, scrollable tables",
+        "width_px": 768
+      },
+      {
+        "height_px": 844,
+        "label": "mobile",
+        "layout_behavior": "Mobile menu drawer + single-column cards and zero horizontal page overflow",
+        "width_px": 390
+      }
+    ],
+    "component_hierarchy": [
+      {
+        "name": "Shell & Global Overlays",
+        "responsibility": "Sidebar, Topbar, WorkspaceSwitcher, CommandPalette, NotificationDrawer, ConfirmDialog",
+        "shared": true
+      },
+      {
+        "name": "Core Views",
+        "responsibility": "CommandCenter, Workspaces, Projects & ProjectDetail, KanbanBoard, TaskTable, Roadmap, TeamWorkload, Analytics, Settings",
+        "shared": false
+      },
+      {
+        "name": "Domain State & Persistence",
+        "responsibility": "Pure immutable state reducers, referential cleanup on deletes, localStorage persistence & schema recovery, seed generator",
+        "shared": true
+      }
+    ],
+    "data_model": [
+      {
+        "fields": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "accentColor",
+          "settings",
+          "createdAt"
+        ],
+        "name": "Workspace",
+        "relationships": [
+          "has_many Projects",
+          "has_many TeamMembers",
+          "has_many Notifications"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "name",
+          "summary",
+          "status",
+          "health",
+          "leadId",
+          "color",
+          "targetDate",
+          "updatedAt"
+        ],
+        "name": "Project",
+        "relationships": [
+          "belongs_to Workspace",
+          "has_many Milestones",
+          "has_many Tasks"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "projectId",
+          "title",
+          "dueDate",
+          "status",
+          "progressPct"
+        ],
+        "name": "Milestone",
+        "relationships": [
+          "belongs_to Project"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "projectId",
+          "title",
+          "description",
+          "status",
+          "priority",
+          "assigneeId",
+          "labels",
+          "dueDate",
+          "comments",
+          "updatedAt"
+        ],
+        "name": "EngineeringTask",
+        "relationships": [
+          "belongs_to Project",
+          "assigned_to TeamMember",
+          "emits ActivityEvent"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "name",
+          "role",
+          "capacityHours",
+          "avatarColor"
+        ],
+        "name": "TeamMember",
+        "relationships": [
+          "assigned_many EngineeringTasks"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "actorId",
+          "entityType",
+          "entityId",
+          "summary",
+          "read",
+          "timestamp"
+        ],
+        "name": "ActivityEventAndNotification",
+        "relationships": [
+          "references Project/Task in Workspace"
+        ]
+      },
+      {
+        "fields": [
+          "theme",
+          "density",
+          "notificationsEnabled",
+          "defaultView",
+          "profileName",
+          "profileRole"
+        ],
+        "name": "WorkspaceSettings",
+        "relationships": [
+          "scoped_to User & Workspace"
+        ]
+      }
+    ],
+    "design_tokens": {
+      "accent-primary": "#4f46e5 (Cobalt-Indigo telemetry accent)",
+      "status-critical": "#ef4444",
+      "status-healthy": "#10b981",
+      "status-risk": "#f59e0b",
+      "surface-canvas": "#0b0f17 / #f6f8fb (theme-aware)",
+      "typography": "Inter / system-ui, tabular numerals for KPIs"
+    },
+    "navigation_model": "Client-side state & hash-synchronized views so every page works cleanly without 404s across refresh",
+    "persistence_strategy": "Versioned localStorage snapshot with schema validation, corrupted-payload fallback warning banner, and JSON backup export/import",
+    "routes": [
+      {
+        "linked_requirements": [
+          "REQ-002",
+          "REQ-003",
+          "REQ-010",
+          "REQ-036"
+        ],
+        "path": "/",
+        "purpose": "Operational overview of project health, workload, deadlines, delivery trends, and live activity",
+        "title": "Command Center"
+      },
+      {
+        "linked_requirements": [
+          "REQ-004",
+          "REQ-034"
+        ],
+        "path": "/workspaces",
+        "purpose": "Multi-workspace switcher, creation, ownership overview, and workspace isolation",
+        "title": "Workspaces"
+      },
+      {
+        "linked_requirements": [
+          "REQ-005",
+          "REQ-033"
+        ],
+        "path": "/projects",
+        "purpose": "Project lifecycle management, health status, milestones, and project detail inspection",
+        "title": "Projects"
+      },
+      {
+        "linked_requirements": [
+          "REQ-005",
+          "REQ-033"
+        ],
+        "path": "/projects/:id",
+        "purpose": "Project-specific milestones, scoped tasks, progress calculation, and activity log",
+        "title": "Project Detail"
+      },
+      {
+        "linked_requirements": [
+          "REQ-006",
+          "REQ-007",
+          "REQ-032"
+        ],
+        "path": "/board",
+        "purpose": "Status-grouped interactive Kanban workflow with quick transitions, drag-and-drop/controls, and filters",
+        "title": "Kanban Board"
+      },
+      {
+        "linked_requirements": [
+          "REQ-006",
+          "REQ-008",
+          "REQ-023",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031"
+        ],
+        "path": "/tasks",
+        "purpose": "Dense sortable/filterable engineering issue table with inline priority/status/assignee updates",
+        "title": "Task Table"
+      },
+      {
+        "linked_requirements": [
+          "REQ-008",
+          "REQ-033"
+        ],
+        "path": "/roadmap",
+        "purpose": "Visual timeline of projects and milestones grouped by status/quarters with progress indicators",
+        "title": "Roadmap"
+      },
+      {
+        "linked_requirements": [
+          "REQ-001",
+          "REQ-009",
+          "REQ-034"
+        ],
+        "path": "/team",
+        "purpose": "Engineering member directory, live capacity utilization, assignment load, and member detail view",
+        "title": "Team Workload"
+      },
+      {
+        "linked_requirements": [
+          "REQ-015",
+          "REQ-020",
+          "REQ-036"
+        ],
+        "path": "/analytics",
+        "purpose": "Real-data engineering analytics: completion vs pending, priority breakdown, workload, delivery trends, date filters",
+        "title": "Analytics"
+      },
+      {
+        "linked_requirements": [
+          "REQ-004",
+          "REQ-014",
+          "REQ-034",
+          "REQ-037"
+        ],
+        "path": "/settings",
+        "purpose": "User profile, theme selection, notification preferences, workspace configuration, and JSON backup/reset",
+        "title": "Settings"
+      }
+    ],
+    "shared_layouts": [
+      "Responsive Shell (248px fixed sidebar on desktop >= 1024px, slide-over drawer on mobile <= 768px)",
+      "Detail Slide-Over Drawer for Tasks & Notifications"
+    ],
+    "shell_pattern": "Collapsible multi-workspace sidebar + sticky utility topbar (workspace switcher, global search/command trigger, notification bell, quick create)",
+    "state_model": "Centralized typed React store (useReducer/Context) backed by pure domain functions for deterministic unit testing",
+    "testing_strategy": [
+      "Vitest unit tests for state reducers, calculations, filters, sorting, and storage validation",
+      "Strict TypeScript check (tsc -b) and zero-warning linter (oxlint)",
+      "Independent Playwright/Edge browser verification across all routes, viewports, interactions, and console assets"
+    ],
+    "validation_rules": [
+      "Non-empty required fields (project name, task title, workspace name) reject submission with accessible inline error",
+      "Referential integrity: deleting a project removes/reassigns dependent tasks and milestones only after explicit user confirmation",
+      "Corrupted persisted JSON recovers cleanly to default workspace with visible warning alert"
+    ]
+  },
+  "design_contract": {
+    "accessibility_expectations": [
+      "Explicit aria-label / htmlFor bindings on all form fields, filters, and icon actions",
+      "Semantic landmarks (nav, header, main, section) and keyboard focus management"
+    ],
+    "application_personality": "High-craft developer-tool / Linear-inspired precision operations cockpit: crisp surfaces, clear hierarchy, tabular metrics, subtle borders over noisy shadows",
+    "data_visualization_strategy": "Custom lightweight accessible SVG bar, stacked distribution, and timeline visualizations computed strictly from live workspace tasks/projects",
+    "inferred_decisions": [
+      "Revisable UI decision: hash-synchronized client routing instead of server-side redirects for Vite static preview compatibility",
+      "Revisable UI decision: built-in SVG chart primitives so visualizations stay responsive, accessible, and zero-network",
+      "Revisable UI decision: keyboard shortcuts Cmd/Ctrl+K (Command Palette) and '/' (Global Search)"
+    ],
+    "information_architecture": "10 primary views connected cleanly around 7 core data entities",
+    "interaction_patterns": [
+      "Command palette (Cmd/Ctrl+K or '/') for instant navigation and task creation",
+      "Confirmation modal (role=alertdialog) before any destructive project/task/reset action",
+      "Keyboard Escape closes any open modal, palette, or detail drawer"
+    ],
+    "navigation_structure": "Grouped left rail (Core, Views, Operations, Workspace) + global command trigger (Cmd/Ctrl+K) + notification bell",
+    "page_density": "Balanced SaaS telemetry density (compact cards, 12-16px card padding, scannable badges)",
+    "pages": [
+      {
+        "empty_and_error_states": [
+          "Empty workspace state with create guidance",
+          "Storage recovery banner on corrupted state"
+        ],
+        "id": "page-command-center",
+        "important_interactions": [
+          "Inspect overdue or blocked work directly into filtered views",
+          "Quick-create project or task",
+          "Navigate to project detail or team workload"
+        ],
+        "interaction_criteria": [
+          "KPI counts match sum of underlying workspace tasks cleanly"
+        ],
+        "linked_requirements": [
+          "REQ-002",
+          "REQ-003",
+          "REQ-010",
+          "REQ-036"
+        ],
+        "name": "Command Center",
+        "primary_content": [
+          "Live KPI summary cards (projects health, tasks status, overdue/at-risk counts, workload utilization)",
+          "Real-data delivery & status SVG visualization",
+          "Project health & upcoming milestones summary",
+          "Recent team activity timeline & urgent items"
+        ],
+        "purpose": "Executive and engineering overview grounded in live workspace state and calculated KPIs",
+        "required_controls": [
+          "Create Task button",
+          "Create Project button",
+          "Navigation links to deeper views"
+        ],
+        "route": "/",
+        "visual_criteria": [
+          "Clear typographic KPI hierarchy without horizontal overflow",
+          "At least one rendered data-driven chart SVG"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Form validation for empty workspace name"
+        ],
+        "id": "page-workspaces",
+        "important_interactions": [
+          "Switch active workspace and immediately scope Dashboard/Projects/Tasks",
+          "Create or edit workspace metadata"
+        ],
+        "interaction_criteria": [
+          "Switching workspace updates active project/task counts immediately and persists across refresh"
+        ],
+        "linked_requirements": [
+          "REQ-004",
+          "REQ-034"
+        ],
+        "name": "Workspaces",
+        "primary_content": [
+          "Workspace cards with member count, project count, open tasks, and health summary",
+          "Active workspace indicator and switcher"
+        ],
+        "purpose": "Manage multiple engineering workspaces and switch active operational scope",
+        "required_controls": [
+          "Switch Workspace button",
+          "New Workspace dialog"
+        ],
+        "route": "/workspaces",
+        "visual_criteria": [
+          "Distinct active workspace badge & clean grid cards"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Empty project state when workspace has no projects"
+        ],
+        "id": "page-projects",
+        "important_interactions": [
+          "Create/edit/delete project with validation & confirmation",
+          "Open Project Detail view to inspect and toggle milestones & scoped tasks"
+        ],
+        "interaction_criteria": [
+          "Deleting project prompts confirmation and cleans up/updates dependent references"
+        ],
+        "linked_requirements": [
+          "REQ-005",
+          "REQ-033"
+        ],
+        "name": "Projects Overview",
+        "primary_content": [
+          "Project cards/rows with status, health indicator, lead owner, milestone progress, and due date"
+        ],
+        "purpose": "Create, edit, delete (with confirmation), and inspect project health and milestones",
+        "required_controls": [
+          "New Project button",
+          "Project Detail trigger",
+          "Edit / Delete buttons"
+        ],
+        "route": "/projects",
+        "visual_criteria": [
+          "Distinct health badges (On Track / At Risk / Off Track) & progress bars"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Fallback message if project not found"
+        ],
+        "id": "page-project-detail",
+        "important_interactions": [
+          "Add or complete a milestone",
+          "Create or update a task directly within the project"
+        ],
+        "interaction_criteria": [
+          "Milestone completion updates project progress cleanly"
+        ],
+        "linked_requirements": [
+          "REQ-005",
+          "REQ-033"
+        ],
+        "name": "Project Detail",
+        "primary_content": [
+          "Project header with health selector & calculated completion bar",
+          "Milestone checklist with add/toggle actions",
+          "Scoped engineering tasks and project event history"
+        ],
+        "purpose": "Dedicated detail view with milestones CRUD, scoped task list, and project activity",
+        "required_controls": [
+          "Add Milestone",
+          "Back to Projects",
+          "Scoped New Task"
+        ],
+        "route": "/projects/:id",
+        "visual_criteria": [
+          "Clear separation between milestones, tasks, and activity feed"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Per-column empty drop/placeholder state"
+        ],
+        "id": "page-kanban",
+        "important_interactions": [
+          "Move task status between columns via drag-and-drop and accessible status selector",
+          "Filter by search, project, priority, or assignee"
+        ],
+        "interaction_criteria": [
+          "Changing task status updates column counts & Command Center KPIs immediately"
+        ],
+        "linked_requirements": [
+          "REQ-006",
+          "REQ-007",
+          "REQ-032"
+        ],
+        "name": "Kanban Board",
+        "primary_content": [
+          "Status columns (Backlog/Todo, In Progress, In Review, Done)",
+          "Task cards with priority, assignee avatar, labels, due date, and status control"
+        ],
+        "purpose": "Multi-column status workflow for engineering tasks with filtering and live status changes",
+        "required_controls": [
+          "Status selector / move action on cards",
+          "Search & Filter controls",
+          "New Task button"
+        ],
+        "route": "/board",
+        "visual_criteria": [
+          "Balanced multi-column Kanban layout without clipped cards"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Clear empty-filter state with one-click filter reset"
+        ],
+        "id": "page-table",
+        "important_interactions": [
+          "Inline edit status, priority, or assignee directly in table rows",
+          "Open detail drawer or delete with confirmation"
+        ],
+        "interaction_criteria": [
+          "Sorting and multi-filter combinations reflect deterministically in rendered rows"
+        ],
+        "linked_requirements": [
+          "REQ-006",
+          "REQ-008",
+          "REQ-023",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031"
+        ],
+        "name": "Task Table",
+        "primary_content": [
+          "Accessible semantic data table (Title, Project, Status, Priority, Assignee, Due Date, Actions)",
+          "Search input, status/priority/project/assignee filters, sort selector"
+        ],
+        "purpose": "Structured tabular task management with search, multi-facet filters, sorting, and bulk/row actions",
+        "required_controls": [
+          "Search box",
+          "Status/Priority/Project/Sort controls",
+          "Inline row status/priority selectors"
+        ],
+        "route": "/tasks",
+        "visual_criteria": [
+          "Readable table alignment with responsive horizontal wrapper on narrow viewports"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Empty roadmap state when no dated milestones exist"
+        ],
+        "id": "page-roadmap",
+        "important_interactions": [
+          "Filter roadmap by project health or status",
+          "Inspect linked project detail or milestone"
+        ],
+        "interaction_criteria": [
+          "Milestone dates and project health synchronize with Projects view"
+        ],
+        "linked_requirements": [
+          "REQ-008",
+          "REQ-033"
+        ],
+        "name": "Roadmap",
+        "primary_content": [
+          "Timeline grid showing projects and milestone date markers",
+          "Health and completion percentage overlays"
+        ],
+        "purpose": "Timeline visualization of active projects, milestones, target windows, and risk markers",
+        "required_controls": [
+          "Timeline filter controls",
+          "Project inspect trigger"
+        ],
+        "route": "/roadmap",
+        "visual_criteria": [
+          "Visual timeline bars proportional to schedule windows"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Unassigned workload bucket & zero-task capacity display"
+        ],
+        "id": "page-team",
+        "important_interactions": [
+          "Select team member to inspect assigned work",
+          "Reassign a task or inspect capacity alerts"
+        ],
+        "interaction_criteria": [
+          "Assigning a task immediately increments target engineer's workload meter"
+        ],
+        "linked_requirements": [
+          "REQ-001",
+          "REQ-009",
+          "REQ-034"
+        ],
+        "name": "Team Workload",
+        "primary_content": [
+          "Engineer workload cards with real assigned task count, overdue count, and capacity meter",
+          "Member detail panel listing assigned tasks"
+        ],
+        "purpose": "Monitor per-engineer workload, open vs completed task allocation, and rebalance assignments",
+        "required_controls": [
+          "Member selection cards/rows",
+          "Role filter or quick reassign control"
+        ],
+        "route": "/team",
+        "visual_criteria": [
+          "Capacity utilization meters reflect real task counts"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Zero-data graceful empty chart placeholder"
+        ],
+        "id": "page-analytics",
+        "important_interactions": [
+          "Filter analytics by date range or project",
+          "Verify chart totals match Command Center metrics"
+        ],
+        "interaction_criteria": [
+          "Completing a task changes Analytics completion counts & chart bars"
+        ],
+        "linked_requirements": [
+          "REQ-015",
+          "REQ-020",
+          "REQ-036"
+        ],
+        "name": "Engineering Analytics",
+        "primary_content": [
+          "Status & priority breakdown SVG charts",
+          "Team workload & project delivery comparison charts",
+          "Time window / project filter controls"
+        ],
+        "purpose": "Real calculated engineering metrics and interactive visualizations driven from workspace data",
+        "required_controls": [
+          "Range/Project filter selector"
+        ],
+        "route": "/analytics",
+        "visual_criteria": [
+          "Multiple legible data-driven SVG charts with labeled axes/legends"
+        ]
+      },
+      {
+        "empty_and_error_states": [
+          "Validation message for blank workspace/profile names"
+        ],
+        "id": "page-settings",
+        "important_interactions": [
+          "Switch theme or density and preserve across page refresh",
+          "Edit workspace settings or user profile"
+        ],
+        "interaction_criteria": [
+          "Theme and settings persist in localStorage across browser reload"
+        ],
+        "linked_requirements": [
+          "REQ-004",
+          "REQ-014",
+          "REQ-034",
+          "REQ-037"
+        ],
+        "name": "Settings",
+        "primary_content": [
+          "Profile & role configuration form",
+          "Theme selection (Light / Dark / Slate) & compact/comfortable density toggle",
+          "Notification preference toggles & workspace configuration",
+          "Data backup export/import & sample data reset (with confirmation)"
+        ],
+        "purpose": "Persist user preferences, theme selection, workspace settings, and safe data export/reset controls",
+        "required_controls": [
+          "Theme selector",
+          "Notification toggles",
+          "Save/Apply controls"
+        ],
+        "route": "/settings",
+        "visual_criteria": [
+          "Clean sectioned configuration cards with clear active theme indicator"
+        ]
+      }
+    ],
+    "responsive_requirements": [
+      "Zero horizontal document overflow at 1440x1000, 768x1024, and 390x844",
+      "Touch-friendly mobile menu drawer toggle at <= 768px"
+    ],
+    "shared_components": [
+      "AppShell (Responsive Sidebar + Contextual Topbar)",
+      "Modal & Confirmation Dialogs (Esc-closable, role=dialog/alertdialog)",
+      "FormValidation & Inline Error/EmptyState Components",
+      "WorkspaceSwitcher (instant header workspace selector)",
+      "TaskDetailDrawer (slide-over editor with comments & activity)",
+      "DataCharts (SVG bar, stacked distribution, and trend visualizations)",
+      "CommandPalette (Ctrl/Cmd+K & '/' modal for global search, route jump, quick-create)",
+      "NotificationCenterDrawer (unread badge, mark read/all-read, live workspace events)"
+    ],
+    "visual_hierarchy": "KPI signal row -> primary operational canvas (charts/board/table) -> contextual detail & activity timeline"
+  },
+  "graph_version": 1,
+  "intelligence": {
+    "application_category": "Multi-Workspace SaaS Web Application",
+    "business_domain": "Engineering Operations, Project Delivery & Team Analytics",
+    "classifications": {
+      "REQ-001": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-001",
+        "revisable": false,
+        "role": "objective"
+      },
+      "REQ-002": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-002",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-003": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-003",
+        "revisable": false,
+        "role": "navigation"
+      },
+      "REQ-004": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-004",
+        "revisable": false,
+        "role": "data_entity"
+      },
+      "REQ-005": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-005",
+        "revisable": false,
+        "role": "data_entity"
+      },
+      "REQ-006": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-006",
+        "revisable": false,
+        "role": "data_entity"
+      },
+      "REQ-007": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-007",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-008": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-008",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-009": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-009",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-010": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-010",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-011": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-011",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-012": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-012",
+        "revisable": false,
+        "role": "navigation"
+      },
+      "REQ-013": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-013",
+        "revisable": false,
+        "role": "responsive_a11y"
+      },
+      "REQ-014": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-014",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-015": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-015",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-016": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-016",
+        "revisable": false,
+        "role": "component_spec"
+      },
+      "REQ-017": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-017",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-018": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-018",
+        "revisable": false,
+        "role": "component_spec"
+      },
+      "REQ-019": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-019",
+        "revisable": false,
+        "role": "component_spec"
+      },
+      "REQ-020": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-020",
+        "revisable": false,
+        "role": "component_spec"
+      },
+      "REQ-021": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-021",
+        "revisable": false,
+        "role": "navigation"
+      },
+      "REQ-022": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-022",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-023": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-023",
+        "revisable": false,
+        "role": "responsive_a11y"
+      },
+      "REQ-024": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-024",
+        "revisable": false,
+        "role": "responsive_a11y"
+      },
+      "REQ-025": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-025",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-026": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-026",
+        "revisable": false,
+        "role": "workflow"
+      },
+      "REQ-027": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-027",
+        "revisable": false,
+        "role": "workflow"
+      },
+      "REQ-028": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-028",
+        "revisable": false,
+        "role": "workflow"
+      },
+      "REQ-029": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-029",
+        "revisable": false,
+        "role": "navigation"
+      },
+      "REQ-030": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-030",
+        "revisable": false,
+        "role": "workflow"
+      },
+      "REQ-031": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-031",
+        "revisable": false,
+        "role": "workflow"
+      },
+      "REQ-032": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-032",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-033": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-033",
+        "revisable": false,
+        "role": "data_entity"
+      },
+      "REQ-034": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-034",
+        "revisable": false,
+        "role": "data_entity"
+      },
+      "REQ-035": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-035",
+        "revisable": false,
+        "role": "data_entity"
+      },
+      "REQ-036": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-036",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-037": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-037",
+        "revisable": false,
+        "role": "state_persistence"
+      },
+      "REQ-038": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-038",
+        "revisable": false,
+        "role": "validation_error"
+      },
+      "REQ-039": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-039",
+        "revisable": false,
+        "role": "state_persistence"
+      },
+      "REQ-040": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-040",
+        "revisable": false,
+        "role": "responsive_a11y"
+      },
+      "REQ-041": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-041",
+        "revisable": false,
+        "role": "component_spec"
+      },
+      "REQ-042": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-042",
+        "revisable": false,
+        "role": "page_spec"
+      },
+      "REQ-043": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-043",
+        "revisable": false,
+        "role": "capability"
+      },
+      "REQ-044": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-044",
+        "revisable": false,
+        "role": "component_spec"
+      },
+      "REQ-045": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-045",
+        "revisable": false,
+        "role": "responsive_a11y"
+      },
+      "REQ-046": {
+        "origin": "explicit",
+        "rationale": "Explicitly requested in user prompt span",
+        "req_id": "REQ-046",
+        "revisable": false,
+        "role": "acceptance_criterion"
+      },
+      "REQ-047": {
+        "origin": "strongly_implied",
+        "rationale": "Derived engineering/verification invariant required for dependable execution",
+        "req_id": "REQ-047",
+        "revisable": false,
+        "role": "acceptance_criterion"
+      }
+    },
+    "entities": [
+      {
+        "fields": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "accentColor",
+          "settings",
+          "createdAt"
+        ],
+        "name": "Workspace",
+        "relationships": [
+          "has_many Projects",
+          "has_many TeamMembers",
+          "has_many Notifications"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "name",
+          "summary",
+          "status",
+          "health",
+          "leadId",
+          "color",
+          "targetDate",
+          "updatedAt"
+        ],
+        "name": "Project",
+        "relationships": [
+          "belongs_to Workspace",
+          "has_many Milestones",
+          "has_many Tasks"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "projectId",
+          "title",
+          "dueDate",
+          "status",
+          "progressPct"
+        ],
+        "name": "Milestone",
+        "relationships": [
+          "belongs_to Project"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "projectId",
+          "title",
+          "description",
+          "status",
+          "priority",
+          "assigneeId",
+          "labels",
+          "dueDate",
+          "comments",
+          "updatedAt"
+        ],
+        "name": "EngineeringTask",
+        "relationships": [
+          "belongs_to Project",
+          "assigned_to TeamMember",
+          "emits ActivityEvent"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "name",
+          "role",
+          "capacityHours",
+          "avatarColor"
+        ],
+        "name": "TeamMember",
+        "relationships": [
+          "assigned_many EngineeringTasks"
+        ]
+      },
+      {
+        "fields": [
+          "id",
+          "workspaceId",
+          "actorId",
+          "entityType",
+          "entityId",
+          "summary",
+          "read",
+          "timestamp"
+        ],
+        "name": "ActivityEventAndNotification",
+        "relationships": [
+          "references Project/Task in Workspace"
+        ]
+      },
+      {
+        "fields": [
+          "theme",
+          "density",
+          "notificationsEnabled",
+          "defaultView",
+          "profileName",
+          "profileRole"
+        ],
+        "name": "WorkspaceSettings",
+        "relationships": [
+          "scoped_to User & Workspace"
+        ]
+      }
+    ],
+    "primary_objective": "Build ORBIT, a polished and advanced SaaS engineering operations platform for software development teams, from scratch using React, TypeScript, and Vite.",
+    "target_audience": "Software engineering & product delivery teams",
+    "workflows": [
+      "Switch workspaces cleanly with scoped projects, tasks, team capacity, and notifications",
+      "Create, edit, delete (with confirmation), and inspect project health & milestones",
+      "Manage tasks across Kanban Board, Table, and Roadmap/Timeline views with live status/priority updates",
+      "Global search & keyboard command palette navigation (Cmd/Ctrl+K) with quick-create actions",
+      "Inspect team capacity & rebalance task assignees across engineers",
+      "Filter real application analytics charts across project delivery, status, priority, and workload",
+      "Read, filter, and mark workspace notifications read/unread alongside live activity feeds",
+      "Persist theme, workspace settings, notification preferences, and profile configuration across reload"
+    ]
+  },
+  "run_id": "RUN-409615d72a22"
+}

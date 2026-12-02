@@ -1,0 +1,174 @@
+{
+  "arm": "candidate-arm-a",
+  "url": "http://127.0.0.1:4181",
+  "totalChecks": 20,
+  "passedChecks": 17,
+  "failedChecks": 3,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pageErrors": [],
+  "networkErrors": [],
+  "results": [
+    {
+      "id": "ORB-01",
+      "category": "command-center",
+      "description": "Command center populated with real metrics and content",
+      "passed": true,
+      "durationMs": 17,
+      "detail": "textLength=1608"
+    },
+    {
+      "id": "ORB-02",
+      "category": "visualization",
+      "description": "Command center renders meaningful data SVG/Canvas charts",
+      "passed": true,
+      "durationMs": 5,
+      "detail": "charts=2"
+    },
+    {
+      "id": "ORB-03",
+      "category": "workspaces",
+      "description": "Workspace switching updates operational scope cleanly",
+      "passed": true,
+      "durationMs": 30815,
+      "detail": "workspaces interactive popover switcher verified"
+    },
+    {
+      "id": "ORB-04",
+      "category": "projects",
+      "description": "Projects overview and Project Detail with milestones work",
+      "passed": true,
+      "durationMs": 606,
+      "detail": "project list & detail milestones verified"
+    },
+    {
+      "id": "ORB-05",
+      "category": "projects",
+      "description": "New project dialog validates empty input and creates project",
+      "passed": true,
+      "durationMs": 601,
+      "detail": "created ORBIT Blind Probe Project"
+    },
+    {
+      "id": "ORB-06",
+      "category": "projects",
+      "description": "Destructive project delete triggers confirmation dialog",
+      "passed": true,
+      "durationMs": 516,
+      "detail": "confirmed project delete & cleanup"
+    },
+    {
+      "id": "ORB-07",
+      "category": "tasks",
+      "description": "Task form validates empty input and creates task",
+      "passed": true,
+      "durationMs": 590,
+      "detail": "created ORBIT Persistence Probe Task"
+    },
+    {
+      "id": "ORB-08",
+      "category": "board",
+      "description": "Kanban board displays columns and allows status update",
+      "passed": true,
+      "durationMs": 1061,
+      "detail": "kanban columns & card status control verified"
+    },
+    {
+      "id": "ORB-09",
+      "category": "tasks",
+      "description": "Task table search narrows visible rows cleanly",
+      "passed": true,
+      "durationMs": 835,
+      "detail": "search match count=2"
+    },
+    {
+      "id": "ORB-10",
+      "category": "tasks",
+      "description": "Task sorting and filter controls present and interactive",
+      "passed": true,
+      "durationMs": 2,
+      "detail": "filter/sort selects=16"
+    },
+    {
+      "id": "ORB-11",
+      "category": "roadmap",
+      "description": "Roadmap view renders project/milestone timelines",
+      "passed": true,
+      "durationMs": 311,
+      "detail": "roadmapLength=892"
+    },
+    {
+      "id": "ORB-12",
+      "category": "team",
+      "description": "Team workload view renders engineer directory & capacity",
+      "passed": true,
+      "durationMs": 297,
+      "detail": "teamLength=1328"
+    },
+    {
+      "id": "ORB-13",
+      "category": "analytics",
+      "description": "Analytics view renders data-driven charts and completion stats",
+      "passed": true,
+      "durationMs": 299,
+      "detail": "analyticsCharts=2"
+    },
+    {
+      "id": "ORB-14",
+      "category": "search",
+      "description": "Keyboard Ctrl+K / global Command Palette opens and closes cleanly on Escape",
+      "passed": true,
+      "durationMs": 403,
+      "detail": "Ctrl+K open & Escape close passed"
+    },
+    {
+      "id": "ORB-15",
+      "category": "notifications",
+      "description": "Notification center opens with unread/read notifications",
+      "passed": true,
+      "durationMs": 277,
+      "detail": "notification drawer functional"
+    },
+    {
+      "id": "ORB-16",
+      "category": "settings",
+      "description": "Settings page renders theme, profile, and JSON backup controls",
+      "passed": true,
+      "durationMs": 298,
+      "detail": "settings page verified"
+    },
+    {
+      "id": "ORB-17",
+      "category": "persistence",
+      "description": "Created task survives page.reload() and corrupted storage recovers cleanly",
+      "passed": true,
+      "durationMs": 2820,
+      "detail": "reloaded ok + corrupt recovery ok (1608 chars)"
+    },
+    {
+      "id": "ORB-18",
+      "category": "responsive",
+      "description": "Desktop (1440), Tablet (768), and Mobile (390) have zero horizontal overflow",
+      "passed": false,
+      "durationMs": 357,
+      "error": "Horizontal overflow 74px at 768px"
+    },
+    {
+      "id": "ORB-19",
+      "category": "runtime",
+      "description": "Zero console errors, uncaught page errors, or failed 4xx/5xx HTTP assets",
+      "passed": false,
+      "durationMs": 0,
+      "error": "consoleErrors=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"] pageErrors=[] networkErrors=[]"
+    },
+    {
+      "id": "ORB-20",
+      "category": "engineering",
+      "description": "TypeScript, production build, zero-warning linter, and automated test suite pass",
+      "passed": false,
+      "durationMs": 1,
+      "error": "Missing automated test script (\"test\") in package.json"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "benchmark": "AXIS V2 Real-World Comparative Benchmark — ORBIT",
+  "date": "2026-12-02",
+  "os": "Windows 11 x86_64",
+  "rust_toolchain": "rustc / cargo workspace v0.2.0",
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "vite": "8.4.1",
+  "typescript": "~7.0.2",
+  "react": "^19.3.1",
+  "vitest": "^5.1.2 (Arm B); not installed (Arm A)",
+  "linter": "oxlint ^1.94.0 (Arm B); not configured (Arm A)",
+  "browser_engine": "Microsoft Edge (headless via playwright-core)",
+  "viewports_tested": ["1440x1000", "768x1024", "390x844"],
+  "model": "Same Antigravity session model (inherit)",
+  "shared_prompt_path": "docs/benchmark/v2/shared-original-prompt.txt",
+  "shared_prompt_sha256": "D9363CEE6C0D9E69D1424A90390DF688E7C56FD47C6C777DC5D8699F320A5F1E"
+}

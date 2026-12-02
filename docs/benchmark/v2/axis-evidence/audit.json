@@ -1,0 +1,25 @@
+﻿{
+  "passed": true,
+  "run_id": "RUN-409615d72a22",
+  "graph_version": 25,
+  "chain_verification": {
+    "valid": true,
+    "record_count": 13,
+    "ledger_head": "0dc8e925d9950e08d2fdc89037f73b9699c6fdca516a51be1737b4cd409ecb26",
+    "anchor_matched": true,
+    "reason": "hash chain and external anchor verified"
+  },
+  "coverage": {
+    "total_requirements": 47,
+    "mapped_requirements": 47,
+    "implemented_requirements": 47,
+    "verified_requirements": 47,
+    "unmapped_requirements": [],
+    "blocked_requirements": [],
+    "unverified_requirements": [],
+    "ambiguities": [],
+    "conflicts": []
+  },
+  "blockers": [],
+  "unverified_disclosures": []
+}

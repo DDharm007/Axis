@@ -1,0 +1,167 @@
+{
+  "url": "http://127.0.0.1:4180",
+  "tree_snapshot_sha256": null,
+  "pages_checked": [
+    {
+      "page_id": "page-command-center",
+      "route": "/",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 1162,
+      "interactive_controls": 23,
+      "horizontal_overflow_px": 0,
+      "chart_count": 2,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-workspaces",
+      "route": "/workspaces",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 582,
+      "interactive_controls": 20,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-projects",
+      "route": "/projects",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 581,
+      "interactive_controls": 27,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-project-detail",
+      "route": "/projects/:id",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 700,
+      "interactive_controls": 29,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-kanban",
+      "route": "/board",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 1636,
+      "interactive_controls": 53,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-table",
+      "route": "/tasks",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 2280,
+      "interactive_controls": 79,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-roadmap",
+      "route": "/roadmap",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 465,
+      "interactive_controls": 24,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-team",
+      "route": "/team",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 779,
+      "interactive_controls": 24,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-analytics",
+      "route": "/analytics",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 659,
+      "interactive_controls": 18,
+      "horizontal_overflow_px": 0,
+      "chart_count": 3,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "page_id": "page-settings",
+      "route": "/settings",
+      "route_exists": true,
+      "has_meaningful_content": true,
+      "text_length": 461,
+      "interactive_controls": 30,
+      "horizontal_overflow_px": 0,
+      "chart_count": 0,
+      "passed": true,
+      "notes": []
+    }
+  ],
+  "viewport_checks": [
+    {
+      "viewport_label": "desktop",
+      "width_px": 1440,
+      "height_px": 1000,
+      "screenshot_path": "D:\\Personal Projects\\Axis\\docs\\benchmark\\v2\\logs\\arm-b\\verify-shots\\verify-desktop.png",
+      "horizontal_overflow_px": 0,
+      "console_error_count": 0,
+      "failed_asset_count": 0,
+      "broken_image_count": 0,
+      "passed": true
+    },
+    {
+      "viewport_label": "tablet",
+      "width_px": 768,
+      "height_px": 1024,
+      "screenshot_path": "D:\\Personal Projects\\Axis\\docs\\benchmark\\v2\\logs\\arm-b\\verify-shots\\verify-tablet.png",
+      "horizontal_overflow_px": 0,
+      "console_error_count": 0,
+      "failed_asset_count": 0,
+      "broken_image_count": 0,
+      "passed": true
+    },
+    {
+      "viewport_label": "mobile",
+      "width_px": 390,
+      "height_px": 844,
+      "screenshot_path": "D:\\Personal Projects\\Axis\\docs\\benchmark\\v2\\logs\\arm-b\\verify-shots\\verify-mobile.png",
+      "horizontal_overflow_px": 0,
+      "console_error_count": 0,
+      "failed_asset_count": 0,
+      "broken_image_count": 0,
+      "passed": true
+    }
+  ],
+  "console_errors": [],
+  "network_failures": [],
+  "defects": [],
+  "critical_defects": 0,
+  "major_defects": 0,
+  "passed": true
+}
