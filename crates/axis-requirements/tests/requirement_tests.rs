@@ -196,6 +196,38 @@ fn bold_numbered_headings_do_not_split_on_ordinal_dot() {
     );
 }
 
+#[test]
+fn decomposes_dense_single_paragraph_and_builds_v2_intelligence() {
+    use axis_core::RequirementOrigin;
+    use axis_requirements::analyze_prompt_intelligence;
+
+    let orbit_prompt = "Build ORBIT, a polished and advanced SaaS engineering operations platform for software development teams, from scratch using React, TypeScript, and Vite. It should feel like a complete commercial product rather than a basic dashboard or CRUD demo, with an intelligent command center, multiple workspaces, project management, engineering task tracking, Kanban boards, table and roadmap views, team workload management, activity feeds, notifications, global search, keyboard-accessible command navigation, settings, and meaningful engineering analytics.";
+
+    let analysis = analyze_prompt(RunId::new("RUN-ORBIT"), orbit_prompt, "test").unwrap();
+    assert!(analysis.silent_drop_check_passed);
+    assert!(
+        analysis.requirements.len() >= 14,
+        "dense single paragraph must decompose into 14+ traceable clauses, got {}",
+        analysis.requirements.len()
+    );
+
+    let intel = analyze_prompt_intelligence(&analysis);
+    assert!(intel.application_category.contains("SaaS"));
+    assert!(intel.entities.iter().any(|e| e.name == "Workspace"));
+    assert!(intel.entities.iter().any(|e| e.name == "Project"));
+    assert!(intel.entities.iter().any(|e| e.name == "EngineeringTask"));
+    assert!(intel.entities.iter().any(|e| e.name == "TeamMember"));
+    assert!(!intel.workflows.is_empty());
+    assert!(intel
+        .classifications
+        .values()
+        .any(|c| c.origin == RequirementOrigin::Explicit));
+    assert!(intel
+        .classifications
+        .values()
+        .any(|c| c.origin == RequirementOrigin::StronglyImplied));
+}
+
 proptest! {
     #[test]
     fn non_empty_lines_never_silently_dropped(lines in prop::collection::vec("[a-zA-Z0-9 _./-]{5,40}", 1..8)) {

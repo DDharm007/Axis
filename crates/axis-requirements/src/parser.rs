@@ -228,7 +228,11 @@ fn segment_prompt(raw: &str) -> Vec<PromptSegment> {
         }
 
         let clean_line = strip_list_prefix(trimmed);
-        let subclauses = split_sentences_carefully(clean_line);
+        let sentences = split_sentences_carefully(clean_line);
+        let mut subclauses = Vec::new();
+        for sent in sentences {
+            subclauses.extend(expand_dense_enumerations(sent));
+        }
         let mut search_offset = 0usize;
         for clause in subclauses {
             let trimmed_clause = clause.trim();
@@ -355,6 +359,100 @@ fn split_sentences_carefully(input: &str) -> Vec<&str> {
         }
     }
     out
+}
+
+/// Decompose dense single-paragraph capability enumerations (common in high-level SaaS briefs)
+/// into traceable clauses without fragmenting short sentences or code/stack lists.
+fn expand_dense_enumerations(sentence: &str) -> Vec<&str> {
+    let trimmed = sentence.trim();
+    if trimmed.len() < 110 {
+        return vec![trimmed];
+    }
+
+    // Find an enumeration lead-in such as ", with ", ", including ", "including ", or ": "
+    let lower = trimmed.to_ascii_lowercase();
+    let split_anchor = [", with ", ", including ", ", featuring ", ": "]
+        .iter()
+        .filter_map(|marker| {
+            lower.find(marker).map(|idx| {
+                let prefix_end = idx;
+                let list_start = idx + marker.len();
+                (prefix_end, list_start)
+            })
+        })
+        .next();
+
+    let (prefix_end, list_start) = match split_anchor {
+        Some(pair) => pair,
+        None => {
+            // Standalone dense comma-separated imperative sentence without explicit lead-in
+            let comma_count = trimmed.matches(',').count();
+            if comma_count >= 3 && !lower.contains("using react") {
+                return split_comma_phrases(trimmed);
+            }
+            return vec![trimmed];
+        }
+    };
+
+    let head = trimmed[..prefix_end].trim();
+    let list_body = trimmed[list_start..].trim();
+    let items = split_comma_phrases(list_body);
+    if items.len() < 3 {
+        return vec![trimmed];
+    }
+
+    let mut out = Vec::with_capacity(items.len() + 1);
+    if !head.is_empty() {
+        out.push(head);
+    }
+    out.extend(items);
+    out
+}
+
+fn split_comma_phrases(input: &str) -> Vec<&str> {
+    let bytes = input.as_bytes();
+    let mut out = Vec::new();
+    let mut start = 0usize;
+    let mut in_backtick = false;
+    let mut in_quote = false;
+    let mut i = 0usize;
+
+    while i < bytes.len() {
+        match bytes[i] {
+            b'`' if !in_quote => in_backtick = !in_backtick,
+            b'"' if !in_backtick => in_quote = !in_quote,
+            b',' if !in_backtick && !in_quote => {
+                let seg = clean_conjunction_prefix(input[start..i].trim());
+                if !seg.is_empty() {
+                    out.push(seg);
+                }
+                start = i + 1;
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+
+    if start < input.len() {
+        let tail = clean_conjunction_prefix(input[start..].trim());
+        if !tail.is_empty() {
+            out.push(tail);
+        }
+    }
+    out
+}
+
+fn clean_conjunction_prefix(s: &str) -> &str {
+    let trimmed = s.trim();
+    for prefix in ["and ", "or "] {
+        if let Some(rest) = trimmed.strip_prefix(prefix) {
+            let candidate = rest.trim();
+            if candidate.split_whitespace().count() >= 1 {
+                return candidate;
+            }
+        }
+    }
+    trimmed
 }
 
 fn looks_imperative_or_normative(text: &str) -> bool {
