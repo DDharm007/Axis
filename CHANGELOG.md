@@ -4,6 +4,23 @@ All notable changes to AXIS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-02
+
+### Added
+- **AXIS UI Design Intelligence (`skills/axis`)**: A progressive-disclosure reference layer that upgrades the existing skill so supported coding agents design and implement distinctive frontend interfaces inside the user's own project — without adding a new app, builder, or agent. `SKILL.md` gains a concise UI Design Intelligence section with an on-demand routing table plus a mandatory anti-generic rule.
+- **Eight dedicated design-language references**: `skeuomorphism`, `glassmorphism`, `liquid-glass`, `brutalism`, `minimalism`, `neo-industrial`, `swiss-editorial`, and `retro-futurism`, each covering philosophy, visual characteristics, typography, color, layout, surfaces, component design, interaction/states, motion, responsive behavior, accessibility, implementation guidance, common mistakes, and a checklist.
+- **Foundational and process references**: `design-intelligence`, `design-language-selection`, `typography`, `color-systems`, `spacing-and-layout`, `component-design`, `product-ui-patterns`, `anti-generic-ui`, `micro-interactions`, `responsive-design`, `accessibility`, `existing-project-awareness`, `implementation-workflow` (15-step sequence), and `visual-quality-checklist` (aligned to `axis verify-visual`'s 12 dimensions).
+- **Reference library index**: `skills/axis/references/README.md` groups execution-system references (V2.1) and UI Design Intelligence references (V0.3.0) with explicit loading rules.
+- **Skill structure validator (`scripts/validate_skill.mjs`)**: Validates `SKILL.md` frontmatter/sections, resolves every cited reference, flags orphan references, and enforces each design-language section contract. Documented in `scripts/README.md`.
+- **Documentation**: Added `docs/UI_DESIGN_INTELLIGENCE.md` and adapter guidance (`claude-code`, `codex`, `antigravity`, `cursor`) describing on-demand design-reference loading.
+
+### Changed
+- **Skill metadata**: `SKILL.md` promoted to V0.3.0 with a description covering UI Design Intelligence; workspace version bumped to `0.3.0`.
+- **Host adapters**: Adapter `SKILL.md`/`axis.mdc` files now point frontend tasks at the design references and the visual-quality checklist.
+
+### Validation
+- Structural validation passes via `node scripts/validate_skill.mjs`. Rendered per-language build tests (eight design-language applications plus an unspecified-style selection test) are planned follow-up work and are **not** claimed as completed; no fabricated screenshots or results are included.
+
 ## [0.2.1] - 2026-12-02
 
 ### Added
