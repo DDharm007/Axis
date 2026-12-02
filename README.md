@@ -1,6 +1,6 @@
 # AXIS — Graph-Guided, Requirement-Traceable Coding-Agent Execution System
 
-**AXIS** (`v0.1.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions**, enforcing requirement traceability, grounded edits, failure recovery without blind retries, and fresh evidence verification before completion.
+**AXIS** (`v0.2.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Prompt Intelligence, Application Architecture, Design Contracts, and Independent Browser Verification**, enforcing requirement traceability, grounded edits, failure recovery without blind retries, and fresh evidence completion audits.
 
 ## Key Capabilities
 
@@ -148,6 +148,96 @@ Full raw logs, requirement tables, environment metadata, limitations, and reprod
 - [Comparative Benchmark Report](docs/benchmark/COMPARATIVE_BENCHMARK.md)
 - [Machine-Readable Results](docs/benchmark/results.json)
 - [Raw Execution & Acceptance Logs](docs/benchmark/logs/)
+
+# AXIS V2 — Real-World Development Benchmark
+
+To rigorously test **AXIS V2 (`0.2.0`)** against ordinary prompt-only development on a commercial-scale engineering product, both arms received **the exact same single-paragraph prompt** ([shared-original-prompt.txt](docs/benchmark/v2/shared-original-prompt.txt), SHA-256 `D9363CEE6C0D9E69D1424A90390DF688E7C56FD47C6C777DC5D8699F320A5F1E`) with zero bullet checklists, zero component specs, and zero follow-up hints:
+
+> *"Build ORBIT, a polished and advanced SaaS engineering operations platform for software development teams, from scratch using React, TypeScript, and Vite. It should feel like a complete commercial product rather than a basic dashboard or CRUD demo, with an intelligent command center, multiple workspaces, project management, engineering task tracking, Kanban boards, table and roadmap views, team workload management, activity feeds, notifications, global search, keyboard-accessible command navigation, settings, and meaningful engineering analytics. Create a cohesive and distinctive visual identity, thoughtful information architecture, professional typography, excellent spacing, sophisticated data visualization, intuitive navigation, and carefully designed desktop, tablet, and mobile experiences. All important controls and workflows must genuinely function, including creating, editing, deleting, searching, filtering, sorting, changing statuses and priorities, managing projects and milestones, and interacting with workspace and team information. Use realistic interconnected seed data, accurate dashboard calculations, persistent application state across refreshes, proper form validation, useful empty and error states, accessible interactions, and consistent reusable components. Build every important page as a complete experience rather than a placeholder, ensure the application runs reliably, and deliver a visually impressive, responsive, production-quality result that can be independently tested in a real browser."*
+
+- **Arm A — Prompt-Only (`benchmark/v2/arm-a-prompt-only`)**: Executed in an isolated subagent (`361685c3-ab40-4634-9d27-9546168db09a`) restricted solely to its directory, without AXIS skills, graphs, or browser verification gates.
+- **Arm B — AXIS V2 (`benchmark/v2/arm-b-axis`)**: Executed via `axis 0.2.0` (`init`, `analyze`, `run`, `architecture`, `inspect`, `task`, `recover`, `verify`, `verify-browser`, `evidence --verify-chain`, `audit`, `report`). Internally, AXIS decomposed the single paragraph into **`47` traceable `REQ-*` clauses**, identified **`7` domain entities**, synthesized **`10` routes & `10` `PageContract`s**, logged and recovered from `TS2882` via `axis recover`, enforced `8/8` passing Vitest unit tests + `0`-warning `oxlint`, verified all `10/10` pages across `1440px`/`768px`/`390px` viewports in headless Edge via `axis verify-browser`, and passed `axis audit` (`passed: true`, `47/47` verified).
+- **Experimental Controls & Limitations**: Identical React/TypeScript/Vite/Node/Edge stack; Arm A was built and frozen before Arm B started; neither workspace read the other's source files; both frozen builds were evaluated by the exact same anonymized script ([evaluate_orbit.mjs](docs/benchmark/v2/acceptance-tests/evaluate_orbit.mjs)). Raw token usage is reported `NOT AVAILABLE` (Antigravity logs do not expose token counts); see [limitations.md](docs/benchmark/v2/limitations.md).
+
+## Visual comparison
+
+### Command Center (`1440×1000`)
+
+| Arm A — Prompt-Only | Arm B — AXIS V2 |
+|---|---|
+| ![Arm A command center](docs/benchmark/v2/screenshots/arm-a/01-command-center.png) | ![Arm B command center](docs/benchmark/v2/screenshots/arm-b/01-command-center.png) |
+
+### Workspaces & Project Detail (`1440×1000`)
+
+| Arm A — Project Detail | Arm B — Workspaces |
+|---|---|
+| ![Arm A project detail](docs/benchmark/v2/screenshots/arm-a/03-project-detail.png) | ![Arm B workspaces](docs/benchmark/v2/screenshots/arm-b/02-workspaces.png) |
+
+### Kanban Board (`1440×1000`)
+
+| Arm A — Prompt-Only | Arm B — AXIS V2 |
+|---|---|
+| ![Arm A kanban board](docs/benchmark/v2/screenshots/arm-a/04-kanban-board.png) | ![Arm B kanban board](docs/benchmark/v2/screenshots/arm-b/04-kanban-board.png) |
+
+### Task Table (`1440×1000`)
+
+| Arm A — Prompt-Only | Arm B — AXIS V2 |
+|---|---|
+| ![Arm A task table](docs/benchmark/v2/screenshots/arm-a/05-task-table.png) | ![Arm B task table](docs/benchmark/v2/screenshots/arm-b/05-task-table.png) |
+
+### Roadmap & Team Workload (`1440×1000`)
+
+| Arm A — Prompt-Only Roadmap | Arm B — AXIS V2 Roadmap |
+|---|---|
+| ![Arm A roadmap](docs/benchmark/v2/screenshots/arm-a/06-roadmap.png) | ![Arm B roadmap](docs/benchmark/v2/screenshots/arm-b/06-roadmap.png) |
+
+| Arm A — Prompt-Only Team Workload | Arm B — AXIS V2 Team Workload |
+|---|---|
+| ![Arm A team workload](docs/benchmark/v2/screenshots/arm-a/07-team-workload.png) | ![Arm B team workload](docs/benchmark/v2/screenshots/arm-b/07-team-workload.png) |
+
+### Engineering Analytics & Command Palette (`1440×1000`)
+
+| Arm A — Prompt-Only Analytics | Arm B — AXIS V2 Analytics |
+|---|---|
+| ![Arm A analytics](docs/benchmark/v2/screenshots/arm-a/08-analytics.png) | ![Arm B analytics](docs/benchmark/v2/screenshots/arm-b/08-analytics.png) |
+
+| Arm A — Command Palette | Arm B — Command Palette |
+|---|---|
+| ![Arm A command palette](docs/benchmark/v2/screenshots/arm-a/09-command-palette.png) | ![Arm B command palette](docs/benchmark/v2/screenshots/arm-b/09-command-palette.png) |
+
+### Settings & Mobile Command Center (`390×844`)
+
+| Arm A — Settings | Arm B — Settings |
+|---|---|
+| ![Arm A settings](docs/benchmark/v2/screenshots/arm-a/10-settings.png) | ![Arm B settings](docs/benchmark/v2/screenshots/arm-b/10-settings.png) |
+
+| Arm A — Mobile Command Center | Arm B — Mobile Command Center |
+|---|---|
+| ![Arm A mobile command center](docs/benchmark/v2/screenshots/arm-a/11-mobile-command-center.png) | ![Arm B mobile command center](docs/benchmark/v2/screenshots/arm-b/11-mobile-command-center.png) |
+
+## Performance comparison
+
+| Metric | Arm A (`Prompt-Only`) | Arm B (`AXIS V2`) |
+|---|---:|---:|
+| Verified requirements (`evaluate_orbit.mjs`) | **17 / 20** | **20 / 20** |
+| Requirement coverage | **85.0%** | **100.0%** |
+| Pages completed | **9 / 9 (`Tasks` unified)** | **10 / 10 (`PageContract`s)** |
+| Functional workflows passed (`ORB-01..ORB-17`) | **17 / 17** | **17 / 17** |
+| Browser checks passed (`18..20` engineering/runtime) | **0 / 3** | **3 / 3** |
+| TypeScript result (`tsc --noEmit`) | **PASS** | **PASS** |
+| Build result (`vite build`) | **PASS (`397ms`)** | **PASS (`272ms`)** |
+| Critical defects | **1** (`ORB-19`: `404` console error) | **0** |
+| Major defects | **2** (`ORB-18` `74px` tablet overflow, `ORB-20` no test/lint) | **0** |
+| Responsive tests passed (`1440 / 768 / 390`) | **2 / 3 (FAIL at `768px`)** | **3 / 3 (`0px` overflow)** |
+| Execution time | **652.0s (`10m 52s`)** | **838.4s (`13m 58s`)** |
+| Agent interactions | Single subagent session | Coordinator CLI waves (`RUN-409615d72a22`) |
+| Recovery events | `N/A` | **1 (`axis recover`)** |
+| Runtime overhead | `N/A` | **+186.4s (+28.6% wall-clock)** |
+| Unverified requirements | **3** (`ORB-18..20`) + `N/A` unit tests | **0 (`47/47` AXIS audit verified)** |
+
+## Honest conclusion
+
+Arm A demonstrated that ordinary prompting with a strong model already produces rich UI aesthetics and complete happy-path workflows (`17/20`, built 28.6% faster). However, stopping at `tsc --noEmit && vite build` left **three real defects undetected**: a **`74px` horizontal layout overflow at `768px` tablet width**, a **browser console `404` error**, and **zero automated unit tests or linter configuration**. By converting the same paragraph into `47` traced clauses, explicit `PageContract`s, mandatory `Vitest` + `0`-warning `oxlint` validation, and headless browser checks (`axis verify-browser`), **AXIS V2 achieved `20/20` (`100%`) with zero defects and a cryptographically verified `axis audit`**, trading `+186s` of runtime overhead for verified engineering reliability. See full artifacts in [docs/benchmark/v2/](docs/benchmark/v2/).
 
 ## License
 

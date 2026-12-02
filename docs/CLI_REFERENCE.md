@@ -1,10 +1,10 @@
-# AXIS CLI Reference (`v0.1.0`)
+# AXIS CLI Reference (`v0.2.0`)
 
 Global flag: `--json` prints structured machine-readable JSON output for supported commands.
 
 ## Initialization & Diagnostics
 
-- `axis --version`: Print AXIS binary version (`0.1.0`).
+- `axis --version`: Print AXIS binary version (`0.2.0`).
 - `axis doctor [--repo <path>]`: Inspect external tool availability (`git`, `cargo`, `node`, `npm`, `python3`, `pytest`, `go`, `dotnet`), workspace `.axis/` state, SQLite store, anchor directory, and host CLI probes (`claude`, `codex`, `opencode`, `agy`, `cursor`).
 - `axis init [--repo <path>] [--budget eco|balanced|deep|team]`: Create `<repo>/.axis/config.json` and initialize SQLite WAL storage at `<repo>/.axis/axis.db`.
 
@@ -16,13 +16,16 @@ Global flag: `--json` prints structured machine-readable JSON output for support
 
 ## Graph Compilation & Execution
 
-- `axis run [--repo <path>] (--prompt <text> | --prompt-file <file>) [--mode <mode>] [--allowed-scope <scope>...] [--forbidden-scope <scope>...]`: Start a persisted run, compile all five graph dimensions, and advance to `PLAN`.
+- `axis run [--repo <path>] (--prompt <text> | --prompt-file <file>) [--mode <mode>] [--allowed-scope <scope>...] [--forbidden-scope <scope>...]`: Start a persisted run, compile all five graph dimensions plus V2 `ApplicationArchitecture` and `DesignContract`, and advance to `PLAN`.
+- `axis architecture [--repo <path>] [--run-id <id>] [--out <file>]`: Inspect or export synthesized V2 Prompt Intelligence, `ApplicationArchitecture`, and `DesignContract` (`PageContract`s, routes, breakpoints).
+- `axis approve [--repo <path>] [--run-id <id>] [--node-id <nid>] [--note <text>]`: Explicitly resolve blocked `NODE-HUMAN-APPROVAL` ambiguity/conflict gates and unlock downstream nodes.
 - `axis graph validate [--repo <path>] [--run-id <id>]`: Validate DAG acyclicity, requirement coverage, zero silent drops, and `Completed != Verified` invariants.
 - `axis graph show [--repo <path>] [--run-id <id>] [--format ascii|mermaid|json]`: Render the unified execution graph.
 - `axis graph evolve [--repo <path>] [--run-id <id>] --target-node <nid> --title <title> --reason <why> [--scope <path>...]`: Insert a `DYNAMIC` prerequisite node, recompute acyclicity, bump graph version, and mark stale prior evidence.
 - `axis task next [--repo <path>] [--run-id <id>]`: Fetch the next dependency-ready `TaskContract`.
-- `axis task start [--repo <path>] [--run-id <id>] --node-id <nid>`: Transition a ready/retrying node to `RUNNING` and record a checkpoint.
-- `axis task complete [--repo <path>] [--run-id <id>] --node-id <nid> [--summary <text>] [--changed <path>...]`: Transition a `RUNNING` node to `COMPLETED` (never auto-`VERIFIED`), invalidating stale evidence when files changed.
+- `axis task start [--repo <path>] [--run-id <id>] (--node-id <nid> | --all-ready)`: Transition ready node(s) to `RUNNING` and record checkpoints.
+- `axis task complete [--repo <path>] [--run-id <id>] (--node-id <nid> | --all-running) [--summary <text>] [--changed <path>...]`: Transition running node(s) to `COMPLETED` (never auto-`VERIFIED`), invalidating stale evidence when files changed.
+- `axis verify-browser [--repo <path>] [--run-id <id>] --url <url> [--script <path>] [--screenshots-dir <dir>] [--out <file>] [--timeout-secs <n>]`: Execute headless browser & visual contract verification across `PageContract`s and viewports (`VERIF-BROWSER` / `VERIF-VISUAL`).
 - `axis recover [--repo <path>] [--run-id <id>] --node-id <nid> --action <cmd> --error <msg> [--path <p>...] [--diagnosis <text>] [--strategy <text>] [--context <text>]`: Diagnose runtime failures, block identical retries lacking a meaningful `RetryDelta`, and adapt the graph.
 
 ## Security, Verification, Multi-Agent & Benchmarks

@@ -4,6 +4,18 @@ All notable changes to AXIS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-02
+
+### Added
+- **Prompt Intelligence Engine (`axis-requirements`)**: Added `analyze_prompt_intelligence` (`PromptIntelligenceProfile`, entities, entity relationships, workflows, and epistemic requirement classifications distinguishing `Explicit`, `StronglyImplied`, `InferredDecision`, `OptionalEnhancement`, and `UnresolvedAmbiguity`), plus dense single-paragraph capability decomposition and bold Markdown heading guards (`bold_numbered_headings_do_not_split_on_ordinal_dot`, `decomposes_dense_single_paragraph_and_builds_v2_intelligence`).
+- **Application Architecture & Design Intelligence (`axis-graph`)**: Added domain-adaptive `synthesize_architecture_and_design` (`ApplicationArchitecture`, `DesignContract`, `PageContract`s, routes, breakpoints, design tokens, shared component hierarchy, and revisable `inferred_decisions`), connected directly into `UnifiedGraph` (`axis architecture`).
+- **Independent Browser & Visual Verification (`axis-verify`, `axis-cli`, `scripts/browser_probe.mjs`)**: Added `axis verify-browser`, `VerificationMethod::{BrowserFunctional, VisualAudit, DepthCheck}`, `BrowserVerificationReport` persistence, headless Edge/Chromium page-depth and viewport overflow checks (`1440x1000`, `768x1024`, `390x844`), console/network defect detection, and fail-closed staleness gating inside `run_completion_audit`.
+- **Approval & Batch Execution CLI (`axis-cli`, `axis-runtime`)**: Added `axis approve` for `NODE-HUMAN-APPROVAL` gates and `axis task start --all-ready` / `axis task complete --all-running`.
+- **Real-World V2 ORBIT Comparative Benchmark (`docs/benchmark/v2/`)**: Conducted paired single-paragraph experiment (`Arm A` Prompt-Only `17/20` vs `Arm B` AXIS V2 `20/20`) with 12 screenshots per arm, raw logs, and complete AXIS V2 evidence ledger (`47/47` verified).
+
+### Fixed
+- **Windows Command Execution & Snapshot Filtering (`axis-verify`)**: Auto-resolved `.cmd` wrappers (e.g., `npm`, `npx`) on Windows when spawning validators, and excluded `dist/`, `.vite/`, and `*.tsbuildinfo` artifacts in `snapshot.rs` to prevent JS/Vite build outputs from falsely invalidating verify snapshots.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

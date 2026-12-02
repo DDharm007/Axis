@@ -1,14 +1,14 @@
 # AXIS Architecture
 
-Version: `0.1.0`  
-Language: Rust (`2021` / `2024` compatible workspace)  
+Version: `0.2.0`  
+Language: Rust (`2021` / `2024` compatible workspace) + Node/Playwright optional browser probe  
 Persistence: SQLite + append-only canonical JSONL evidence & external user-local anchors
 
 ---
 
 ## 1. Mission and Core Differentiator
 
-AXIS is a graph-guided, requirement-traceable, adaptive coding-agent execution system. Rather than treating coding tasks as flat JSON contracts with static pass/fail checklists, AXIS compiles natural-language user prompts and repository structure into **five interconnected graph dimensions** that drive adaptive planning, dependency-aware scheduling, dynamic graph evolution upon runtime failures, and freshness-enforced verification.
+AXIS is a graph-guided, requirement-traceable, adaptive coding-agent execution system. Rather than treating coding tasks as flat JSON contracts with static pass/fail checklists, AXIS V2 compiles natural-language user prompts and repository structure into **five interconnected graph dimensions** plus structured **Prompt Intelligence, Application Architecture, Design Contracts (`PageContract`s), and Browser/Visual Verification** that drive adaptive planning, dependency scheduling, dynamic graph evolution upon runtime failures, and freshness-enforced verification (`VERIF-001`, `VERIF-BROWSER`, `VERIF-VISUAL`).
 
 ### Core Execution Lifecycle
 
