@@ -73,6 +73,10 @@ if (!existsSync(skillMdPath)) {
     "references/visual-quality-checklist.md",
     "references/implementation-workflow.md",
     "references/design-language-selection.md",
+    "references/design-brief-template.md",
+    "references/quality-budgets.md",
+    "references/page-composition-recipes.md",
+    "references/content-and-microcopy.md",
   ]) {
     if (!skill.includes(required)) fail(`SKILL.md must reference "${required}"`);
   }
