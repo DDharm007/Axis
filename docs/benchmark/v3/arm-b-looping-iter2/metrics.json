@@ -1,0 +1,182 @@
+{
+  "arm": "arm-b-looping-iter2",
+  "baseUrl": "http://127.0.0.1:7802",
+  "generatedAt": "2026-12-02T07:09:57.063Z",
+  "routes": {
+    "command": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 3,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.02,
+        "contrastChecked": 67
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 3,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.02,
+        "contrastChecked": 67
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 3,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.02,
+        "contrastChecked": 66
+      }
+    },
+    "projects": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 32
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 32
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 31
+      }
+    },
+    "tasks": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 36,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 88
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 36,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 88
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 36,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 87
+      }
+    },
+    "team": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 47
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 47
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\""
+        ],
+        "h1BodyRatio": 1.86,
+        "svgCount": 0,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.17,
+        "contrastChecked": 46
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "create": true,
+    "search": true,
+    "statusChange": true,
+    "delete": true,
+    "persist": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "totalLowContrastNodes": 0,
+    "lowestContrast": 5.02,
+    "bestH1BodyRatio": 1.86,
+    "fontFamilies": [
+      "\"Segoe UI\""
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 3,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 5
+  }
+}

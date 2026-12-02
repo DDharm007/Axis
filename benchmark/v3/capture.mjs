@@ -153,13 +153,17 @@ try {
   await page.waitForTimeout(200);
   const rows = await page.locator("#view tbody tr, #view [data-id]").count();
   f.search = rows >= 1 && rows <= 3;
-  // open + change status
+  // open + change status (view-agnostic: re-open the edited task and read its status)
+  const editedId = await page.locator('[data-id]').first().getAttribute('data-id');
   await page.locator('[data-id]').first().click();
   await page.waitForTimeout(150);
   await page.selectOption('#taskForm [name="status"]', "done");
   await page.click('#taskForm button[type="submit"]');
   await page.waitForTimeout(200);
-  f.statusChange = (await page.locator(".tag.done").count()) > 0;
+  await page.locator('[data-id="' + editedId + '"]').first().click();
+  await page.waitForTimeout(150);
+  f.statusChange = (await page.locator('#taskForm [name="status"]').inputValue()) === "done";
+  await page.keyboard.press("Escape");
   // delete
   await page.fill("#taskSearch", "ZZTEST");
   await page.waitForTimeout(150);

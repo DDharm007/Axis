@@ -1,7 +1,7 @@
 {
   "arm": "arm-a-normal",
   "baseUrl": "http://127.0.0.1:7801",
-  "generatedAt": "2026-12-02T07:05:30.757Z",
+  "generatedAt": "2026-12-02T07:08:08.855Z",
   "routes": {
     "command": {
       "desktop": {
