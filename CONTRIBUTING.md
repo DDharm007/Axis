@@ -24,6 +24,16 @@ Run the Criterion microbenchmark suite:
 cargo bench -p axis-verify --bench axis_bench
 ```
 
+## Skill Reference Validation
+
+When changing `skills/axis/SKILL.md`, `skills/axis/references/`, or the host adapters, validate the skill structure:
+
+```bash
+node scripts/validate_skill.mjs
+```
+
+This checks `SKILL.md` frontmatter/sections, resolves every cited reference, flags orphan references, and enforces each design-language section contract. Keep `SKILL.md` concise and push detail into references (progressive disclosure).
+
 ## Workspace Structure
 
 - `crates/axis-core`: Core domain types, canonical IDs, lifecycle state machine, configuration, and SHA-256 helpers
