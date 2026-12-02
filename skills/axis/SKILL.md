@@ -36,6 +36,24 @@ PROMPT -> ANALYZE -> REQUIREMENTS -> LAYERED GRAPH (INTEL + COMPONENTS + 12-POIN
 6. **Fresh Audit & Evidence Chain Integrity**:
    - After final corrective edits, complete dynamic tasks (`axis task complete --all-running`), re-run `axis verify` and `axis verify-visual`, and verify `axis audit` (`passed: true`) + `axis evidence --verify-chain` (`valid: true, anchor_matched: true`).
 
+## UI Design Intelligence (V0.3.0)
+
+When a task involves designing or implementing a frontend, follow [references/implementation-workflow.md](references/implementation-workflow.md) (a 15-step sequence from understanding the product to inspecting the rendered result). Load only the references that fit the task — do not load the whole library for every project.
+
+**Mandatory:** read [references/anti-generic-ui.md](references/anti-generic-ui.md) before building any frontend, and run [references/visual-quality-checklist.md](references/visual-quality-checklist.md) before claiming completion.
+
+| Moment | Load |
+| --- | --- |
+| Understand product, audience, workflows | [design-intelligence.md](references/design-intelligence.md) |
+| Inspect an existing codebase first | [existing-project-awareness.md](references/existing-project-awareness.md) |
+| Choose or preserve a design language | [design-language-selection.md](references/design-language-selection.md) |
+| Chosen language: tactile / frosted / liquid / raw / calm / technical / editorial / retro | [skeuomorphism](references/skeuomorphism.md) · [glassmorphism](references/glassmorphism.md) · [liquid-glass](references/liquid-glass.md) · [brutalism](references/brutalism.md) · [minimalism](references/minimalism.md) · [neo-industrial](references/neo-industrial.md) · [swiss-editorial](references/swiss-editorial.md) · [retro-futurism](references/retro-futurism.md) |
+| Type, color, spacing systems | [typography](references/typography.md) · [color-systems](references/color-systems.md) · [spacing-and-layout](references/spacing-and-layout.md) |
+| Components and category composition | [component-design](references/component-design.md) · [product-ui-patterns](references/product-ui-patterns.md) |
+| Motion, responsiveness, accessibility | [micro-interactions](references/micro-interactions.md) · [responsive-design](references/responsive-design.md) · [accessibility](references/accessibility.md) |
+
+These references guide the host coding agent's design decisions inside the user's real project; they never override explicit user style requests or the project's existing design system. When the AXIS runtime is active, the 12 dimensions inspected by `axis verify-visual` are the same dimensions detailed in the visual-quality checklist — treat non-passing critique findings as real defects to fix, not cosmetic suggestions.
+
 ## Detailed References
 
 - Lifecycle & planning modes (`DIRECT` / `COMPACT` / `DEEP` / `REPLAN`): [references/lifecycle.md](references/lifecycle.md)
