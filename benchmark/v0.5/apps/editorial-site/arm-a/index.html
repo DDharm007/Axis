@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LONG WAY — An independent travel review</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23ffffff'/><rect x='2' y='3' width='12' height='2' fill='%23b3251c'/><rect x='2' y='7' width='9' height='1' fill='%23111111'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="appbar">
+  <a class="brand" href="#/home">THE LONG WAY</a>
+  <div class="search"><label class="sr" for="globalSearch">Search stories</label><input id="globalSearch" type="search" placeholder="Search stories, places…"></div>
+  <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+  <nav id="navDrawer" class="nav" aria-label="Primary">
+    <a href="#/home" data-nav>Home</a>
+    <a href="#/article" data-nav>Article</a>
+    <a href="#/archive" data-nav>Archive</a>
+  </nav>
+</header>
+<main id="appMain" class="main"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden>
+  <form id="appForm">
+    <h2 id="dialogTitle">Submit a pitch</h2>
+    <label for="pitchTitle">Working title</label>
+    <input id="pitchTitle" name="title" required minlength="3" placeholder="e.g. The last ferry to Ilha Grande">
+    <label for="pitchRegion">Region</label>
+    <select id="pitchRegion"><option>Atlantic</option><option>Pacific</option><option>Mediterranean</option><option>Nordic</option><option>Inland</option></select>
+    <label for="pitchNote">One-line pitch</label>
+    <input id="pitchNote" placeholder="A 60-word summary for the editors">
+    <div class="dialog-actions">
+      <button type="button" id="cancelDialog" class="btn ghost">Cancel</button>
+      <button type="submit" class="btn primary">Send pitch</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

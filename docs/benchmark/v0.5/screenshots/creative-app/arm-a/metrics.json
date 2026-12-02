@@ -1,0 +1,255 @@
+{
+  "app": "creative-app",
+  "arm": "arm-a",
+  "baseUrl": "http://127.0.0.1:64929",
+  "generatedAt": "2026-12-02T07:50:57.844Z",
+  "routes": [
+    "studio",
+    "library",
+    "kits"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "studio": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 85,
+        "smallTargets": 37,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 54,
+        "h1Text": "Studio",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 473,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 83,
+        "smallTargets": 83,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 52,
+        "h1Text": "Studio",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 473,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 0,
+        "interactiveCount": 83,
+        "smallTargets": 83,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 52,
+        "h1Text": "Studio",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 473,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 0,
+        "interactiveCount": 83,
+        "smallTargets": 83,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 52,
+        "h1Text": "Studio",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 473,
+        "searchTruncated": false
+      }
+    },
+    "library": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 14,
+        "smallTargets": 14,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 39,
+        "h1Text": "Library",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 259,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 12,
+        "smallTargets": 12,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 37,
+        "h1Text": "Library",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 259,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 0,
+        "interactiveCount": 12,
+        "smallTargets": 12,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 37,
+        "h1Text": "Library",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 259,
+        "searchTruncated": false
+      }
+    },
+    "kits": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 9,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 30,
+        "h1Text": "Kits",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 306,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 7,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 28,
+        "h1Text": "Kits",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 306,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Cascadia Mono"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 7,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.17,
+        "contrastChecked": 28,
+        "h1Text": "Kits",
+        "docTitle": "TEMPO — Pattern studio",
+        "mainText": 306,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 3,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Aurora"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 6.17,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.14,
+    "fontFamilies": [
+      "Segoe UI",
+      "Cascadia Mono"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 83,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

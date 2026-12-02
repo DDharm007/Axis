@@ -1,0 +1,252 @@
+{
+  "app": "marketplace",
+  "arm": "arm-a",
+  "baseUrl": "http://127.0.0.1:58513",
+  "generatedAt": "2026-12-02T07:49:55.440Z",
+  "routes": [
+    "discover",
+    "product",
+    "studio"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "discover": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.93,
+        "svgCount": 0,
+        "interactiveCount": 18,
+        "smallTargets": 12,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 52,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 659,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.93,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 50,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 659,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.27,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 50,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 659,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.27,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 50,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 659,
+        "searchTruncated": false
+      }
+    },
+    "product": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.67,
+        "svgCount": 0,
+        "interactiveCount": 8,
+        "smallTargets": 8,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 30,
+        "h1Text": "Ridgeline Carafe",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 423,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.67,
+        "svgCount": 0,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 28,
+        "h1Text": "Ridgeline Carafe",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 423,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.13,
+        "svgCount": 0,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 28,
+        "h1Text": "Ridgeline Carafe",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 423,
+        "searchTruncated": false
+      }
+    },
+    "studio": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 0,
+        "interactiveCount": 18,
+        "smallTargets": 18,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 78,
+        "h1Text": "",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 490,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 16,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 76,
+        "h1Text": "",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 490,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 16,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.04,
+        "contrastChecked": 76,
+        "h1Text": "",
+        "docTitle": "KILN — Small-batch objects",
+        "mainText": 490,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 6,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Ridgeline"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 5.04,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.93,
+    "fontFamilies": [
+      "Segoe UI",
+      "Georgia"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 16,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

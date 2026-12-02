@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILN — Small-batch objects</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f4ecdf'/><circle cx='8' cy='8' r='5' fill='%239c5b3f'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <a class="brand" href="#/discover">KILN</a>
+  <div class="search"><label class="sr" for="globalSearch">Search objects</label><input id="globalSearch" type="search" placeholder="Search objects, makers…"></div>
+  <span class="cart" id="cartCount" aria-live="polite">Cart · 0</span>
+  <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+  <nav id="navDrawer" class="nav" aria-label="Primary">
+    <a href="#/discover" data-nav>Discover</a>
+    <a href="#/product" data-nav>Product</a>
+    <a href="#/studio" data-nav>Studio</a>
+  </nav>
+</header>
+<main id="appMain" class="main"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden>
+  <form id="appForm">
+    <h2 id="dialogTitle">Add a listing</h2>
+    <label for="listingName">Object name</label>
+    <input id="listingName" name="title" required minlength="3" placeholder="e.g. Ash-glazed carafe">
+    <div class="row">
+      <div><label for="listingPrice">Price (USD)</label><input id="listingPrice" type="number" min="1" value="120"></div>
+      <div><label for="listingMaterial">Material</label><select id="listingMaterial"><option>Stoneware</option><option>Porcelain</option><option>Glass</option><option>Oak</option></select></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" id="cancelDialog" class="btn ghost">Cancel</button>
+      <button type="submit" class="btn primary">Publish listing</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

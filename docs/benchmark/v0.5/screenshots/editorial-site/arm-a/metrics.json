@@ -1,0 +1,251 @@
+{
+  "app": "editorial-site",
+  "arm": "arm-a",
+  "baseUrl": "http://127.0.0.1:63017",
+  "generatedAt": "2026-12-02T07:52:12.492Z",
+  "routes": [
+    "home",
+    "article",
+    "archive"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "home": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 1,
+        "interactiveCount": 15,
+        "smallTargets": 8,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 57,
+        "h1Text": "",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1049,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 1,
+        "interactiveCount": 13,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 55,
+        "h1Text": "",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1049,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 1,
+        "interactiveCount": 13,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 55,
+        "h1Text": "",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1049,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 1,
+        "interactiveCount": 13,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 55,
+        "h1Text": "",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1049,
+        "searchTruncated": false
+      }
+    },
+    "article": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 3.11,
+        "svgCount": 1,
+        "interactiveCount": 8,
+        "smallTargets": 8,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 24,
+        "h1Text": "The Slow Coast",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1207,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 3.11,
+        "svgCount": 1,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 22,
+        "h1Text": "The Slow Coast",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1207,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.11,
+        "svgCount": 1,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 22,
+        "h1Text": "The Slow Coast",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 1207,
+        "searchTruncated": false
+      }
+    },
+    "archive": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 3,
+        "svgCount": 0,
+        "interactiveCount": 18,
+        "smallTargets": 18,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 64,
+        "h1Text": "All stories",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 503,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 3,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 16,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 62,
+        "h1Text": "All stories",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 503,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.11,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 16,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.57,
+        "contrastChecked": 62,
+        "h1Text": "All stories",
+        "docTitle": "THE LONG WAY — An independent travel review",
+        "mainText": 503,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 7,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Slow"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 6.57,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 3.11,
+    "fontFamilies": [
+      "Segoe UI",
+      "Georgia"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 1,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 16,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}
