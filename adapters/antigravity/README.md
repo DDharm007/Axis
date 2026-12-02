@@ -11,6 +11,10 @@ This directory follows Antigravity's native plugin structure (`plugin.json`, roo
 2. Stage into a workspace `.agents/plugins/axis/` or global `~/.agents/plugins/axis/` plugin directory.
 3. Verify host discovery via `axis doctor`.
 
+## UI Design Intelligence (V0.3.0)
+
+For frontend work, `skills/axis/SKILL.md` now includes a progressive-disclosure **UI Design Intelligence** layer: design language selection, category-specific composition, typography/color/spacing systems, component states, anti-generic rules, and a visual-quality checklist aligned to `axis verify-visual`'s 12 dimensions. References are loaded on demand from `skills/axis/references/`.
+
 ## Hook Lifecycle Coverage
 
 - `SessionStart`: Injects active run phase, planning mode, and ready-node summary (`axis hook --host antigravity session-start`).
