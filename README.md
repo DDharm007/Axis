@@ -16,6 +16,18 @@
 - **Cross-Host Adapters & Honest Capability Disclosure**:
   - Native stdin/stdout JSON hook support via `axis hook --host <antigravity|claude|codex|cursor>`, plus multi-agent bounded contracts (`axis delegate`) and Git worktree isolation (`axis worktree`).
 
+## UI Design Intelligence (V0.3.0)
+
+AXIS now carries a **progressive-disclosure UI Design Intelligence layer** inside the existing skill. When a supported coding agent builds a frontend, the skill guides it to understand the product, inspect the existing project, select or preserve a design language, build coherent type/color/space/component systems, and inspect the rendered result — so interfaces look deliberately designed rather than generically AI-generated.
+
+- **Design languages**: Skeuomorphism, Glassmorphism, Liquid Glass, Brutalism, Minimalism, Neo-Industrial, Swiss/Editorial, Retro-Futurism — each with its own reference (philosophy, typography, color, layout, surfaces, components, motion, responsive, accessibility, mistakes, checklist).
+- **Selection that respects the product**: explicit user styles are preserved, existing design systems are extended, and unspecified cases are inferred from product + audience — never one template for everything.
+- **Anti-generic rules are mandatory**: a catalog of 18 AI-UI clichés plus a four-question triage replaces template-like output with product-specific decisions.
+- **Inspected, not assumed**: a 15-step workflow ends in reviewing real screenshots, and the quality checklist mirrors the 12 dimensions already inspected by `axis verify-visual`.
+- **Portable guidance, no new product**: it upgrades the existing skill and adapters — it is not a standalone UI builder, design editor, or autonomous agent.
+
+See [docs/UI_DESIGN_INTELLIGENCE.md](docs/UI_DESIGN_INTELLIGENCE.md) and the [reference index](skills/axis/references/README.md).
+
 ## Lifecycle
 
 ```text
