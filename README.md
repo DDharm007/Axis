@@ -1,6 +1,6 @@
 # AXIS — Graph-Guided, Requirement-Traceable Coding-Agent Execution System
 
-**AXIS** (`v0.2.1`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)**.
+**AXIS** (`v0.3.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)** — and ships a **UI Design Intelligence** skill layer for distinctive, product-specific interfaces.
 
 ## Key Capabilities
 
@@ -13,6 +13,7 @@
   - Distinguishes safe quoted strings (`echo "a;b"`) from unquoted command separators/redirects/wrappers (`env`, `sudo`, `rm`, `cp ../outside`), enforces read-before-write on existing files, redacts secrets, scans untrusted text for prompt injections, and anchors hash-linked evidence outside the workspace (`~/.axis/anchors/`).
 - **Dynamic Graph Evolution & Recovery Intelligence**:
   - Blocks identical failed retries (`DuplicateRetryBlocked`) until a meaningful `RetryDelta` (diagnosis, context, strategy, parameters, dependencies, or conditions) is supplied.
+- **UI Design Intelligence Skill Layer (V0.3.0)**: Eight design-language references, product-first design selection, mandatory anti-generic rules, foundational type/color/space/component systems, and a rendered-result inspection checklist aligned to the 12 visual dimensions — guidance for the host agent inside the user's own project, not a standalone builder.
 - **Cross-Host Adapters & Honest Capability Disclosure**:
   - Native stdin/stdout JSON hook support via `axis hook --host <antigravity|claude|codex|cursor>`, plus multi-agent bounded contracts (`axis delegate`) and Git worktree isolation (`axis worktree`).
 
