@@ -21,7 +21,7 @@ use axis_security::{evaluate_action, PolicyInput};
 use axis_verify::{
     acquire_file_lock, create_worktree, delegate_contract, execute_validator, release_run_locks,
     remove_worktree, run_completion_audit, verify_browser_application, verify_evidence_chain,
-    BrowserVerifyRequest, ValidatorRunRequest,
+    verify_visual_iteration, BrowserVerifyRequest, ValidatorRunRequest, VisualCritiqueRequest,
 };
 use benchmark::{inspect_live_arms, run_deterministic_suite};
 use clap::{Parser, Subcommand};
@@ -285,6 +285,25 @@ enum Commands {
         screenshots_dir: Option<PathBuf>,
         #[arg(long)]
         out: Option<PathBuf>,
+        #[arg(long, default_value_t = 120)]
+        timeout_secs: u64,
+    },
+    /// Run V2.1 multi-route visual capture, 12-dimension critique, and bounded corrective task generation
+    VerifyVisual {
+        #[arg(long, default_value = ".")]
+        repo: PathBuf,
+        #[arg(long)]
+        run_id: Option<String>,
+        #[arg(long)]
+        url: String,
+        #[arg(long)]
+        script: Option<PathBuf>,
+        #[arg(long)]
+        iterations_dir: Option<PathBuf>,
+        #[arg(long, default_value_t = 3)]
+        max_iterations: u32,
+        #[arg(long)]
+        no_spawn_tasks: bool,
         #[arg(long, default_value_t = 120)]
         timeout_secs: u64,
     },
@@ -984,7 +1003,10 @@ async fn main() -> Result<()> {
                             b.acceptance_conditions.len()
                         );
                         for p in &b.relevant_pages {
-                            println!("  Page {} ({}): primary='{}'", p.page_id, p.route, p.primary_action);
+                            println!(
+                                "  Page {} ({}): primary='{}'",
+                                p.page_id, p.route, p.primary_action
+                            );
                         }
                         for c in &b.relevant_components {
                             println!("  Component {} ({:?}): {}", c.id, c.layer, c.responsibility);
@@ -1649,19 +1671,7 @@ async fn main() -> Result<()> {
                     .await?
                     .context("no runs recorded in this workspace")?,
             };
-            let default_script = if let Ok(exe) = std::env::current_exe() {
-                let candidate = exe
-                    .parent()
-                    .and_then(|p| p.parent())
-                    .and_then(|p| p.parent())
-                    .map(|root| root.join("scripts").join("browser_probe.mjs"));
-                candidate
-                    .filter(|c| c.exists())
-                    .unwrap_or_else(|| PathBuf::from("scripts/browser_probe.mjs"))
-            } else {
-                PathBuf::from("scripts/browser_probe.mjs")
-            };
-            let runner_script = script.unwrap_or(default_script);
+            let runner_script = resolve_browser_script(script);
             let run_dir = config.run_dir(run.id.as_str());
             let cwd = std::env::current_dir()?;
             let abs_out = |p: PathBuf| if p.is_absolute() { p } else { cwd.join(p) };
@@ -1702,6 +1712,68 @@ async fn main() -> Result<()> {
                 || outcome.functional_evidence.verdict != EvidenceVerdict::Pass
                 || outcome.visual_evidence.verdict != EvidenceVerdict::Pass
             {
+                std::process::exit(1);
+            }
+        }
+        Commands::VerifyVisual {
+            repo,
+            run_id,
+            url,
+            script,
+            iterations_dir,
+            max_iterations,
+            no_spawn_tasks,
+            timeout_secs,
+        } => {
+            let abs = resolve_repo(repo);
+            let config = AxisConfig::load_or_default(&abs)?;
+            let store = AxisStore::open(&config).await?;
+            let run = match run_id {
+                Some(id) => store.get_run(&RunId::new(id)).await?,
+                None => store
+                    .get_latest_run()
+                    .await?
+                    .context("no runs recorded in this workspace")?,
+            };
+            let runner_script = resolve_browser_script(script);
+            let cwd = std::env::current_dir()?;
+            let iters_dir = iterations_dir.map(|p| if p.is_absolute() { p } else { cwd.join(p) });
+            let outcome = verify_visual_iteration(
+                &config,
+                &store,
+                &VisualCritiqueRequest {
+                    run_id: run.id.clone(),
+                    url,
+                    runner_script,
+                    node_program: "node".into(),
+                    iterations_dir: iters_dir,
+                    max_iterations,
+                    spawn_corrective_tasks: !no_spawn_tasks,
+                    timeout_secs,
+                },
+            )
+            .await?;
+            if cli.json {
+                println!("{}", serde_json::to_string_pretty(&outcome)?);
+            } else {
+                println!(
+                    "Visual Critique (iter {}/{}) -> passed={} critical={} major={} findings={} spawned_tasks={:?}",
+                    outcome.report.current_iteration,
+                    outcome.report.max_iterations,
+                    outcome.report.passed,
+                    outcome.report.unresolved_critical,
+                    outcome.report.unresolved_major,
+                    outcome.report.findings.len(),
+                    outcome.spawned_tasks
+                );
+                for f in outcome.report.findings.iter().filter(|f| !f.resolved) {
+                    println!(
+                        "  [{}] {:?} ({} @ {}): {} -> {}",
+                        f.id, f.dimension, f.route, f.viewport, f.observation, f.fix_guidance
+                    );
+                }
+            }
+            if !outcome.report.passed {
                 std::process::exit(1);
             }
         }
@@ -1767,4 +1839,21 @@ async fn main() -> Result<()> {
         }
     }
     Ok(())
+}
+
+fn resolve_browser_script(script: Option<PathBuf>) -> PathBuf {
+    if let Some(s) = script {
+        return s;
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        let candidate = exe
+            .parent()
+            .and_then(|p| p.parent())
+            .and_then(|p| p.parent())
+            .map(|root| root.join("scripts").join("browser_probe.mjs"));
+        if let Some(found) = candidate.filter(|c| c.exists()) {
+            return found;
+        }
+    }
+    PathBuf::from("scripts/browser_probe.mjs")
 }

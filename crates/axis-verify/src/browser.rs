@@ -36,6 +36,7 @@ struct BrowserContractInput<'a> {
     url: &'a str,
     screenshots_dir: String,
     report_out: String,
+    visual_metrics_out: String,
     pages: Vec<axis_core::PageContract>,
     routes: Vec<axis_core::RouteSpec>,
     breakpoints: Vec<axis_core::BreakpointSpec>,
@@ -68,6 +69,11 @@ pub async fn verify_browser_application(
         url: &req.url,
         screenshots_dir: req.screenshots_dir.to_string_lossy().into_owned(),
         report_out: req.report_out.to_string_lossy().into_owned(),
+        visual_metrics_out: req
+            .report_out
+            .with_extension("visual.json")
+            .to_string_lossy()
+            .into_owned(),
         pages: graph
             .design_contract
             .as_ref()

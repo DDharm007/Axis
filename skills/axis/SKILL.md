@@ -1,38 +1,40 @@
 ---
 name: axis
-description: Graph-guided, requirement-traceable, adaptive coding-agent execution system (V2). Use when planning, designing, implementing, verifying (including browser/visual verification), recovering, or auditing software projects under traceable requirements, architectural design contracts, strict scope bounds, and fresh evidence gates.
+description: Graph-guided, requirement-traceable, visually verified coding-agent execution system (V2.1). Use when planning, designing, implementing, verifying (including 12-dimension visual critique and bounded refinement loops), recovering, or auditing software projects under traceable requirements, design quality contracts, strict scope bounds, and fresh evidence gates.
 ---
 
-# AXIS V2 — Intelligence, Design Contracts, Execution Depth & Verification
+# AXIS V2.1 — Frontend Intelligence, Layered Execution & Visual Refinement
 
-AXIS separates **host LLM reasoning and editing** from **deterministic runtime authority** (`axis` CLI + SQLite graph/architecture/evidence ledger). Never confuse a page existing with a page functioning cleanly, or file edits (`COMPLETED`) with fresh verified completion (`VERIFIED`).
+AXIS separates **host LLM reasoning and editing** from **deterministic runtime authority** (`axis` CLI + SQLite graph/architecture/evidence ledger). Never confuse file edits (`COMPLETED`) with fresh verified completion (`VERIFIED`), and never confuse initial compilation with visual quality.
 
-## Core V2 Execution Lifecycle
+## Core V2.1 Execution Lifecycle
 
 ```text
-PROMPT -> ANALYZE (+ INTELLIGENCE) -> REQUIREMENTS -> GRAPH (+ ARCHITECTURE & DESIGN CONTRACT) -> PLAN -> EXECUTE -> OBSERVE -> EVALUATE -> ADAPT -> VERIFY (+ BROWSER & VISUAL) -> AUDIT -> REPORT
+PROMPT -> ANALYZE -> REQUIREMENTS -> LAYERED GRAPH (INTEL + COMPONENTS + 12-POINT PAGE CONTRACTS)
+       -> FOCUSED BRIEF PER WAVE -> IMPLEMENT -> RENDER -> CAPTURE -> 12-DIMENSION CRITIQUE
+       -> SPAWN CORRECTIVE TASKS -> REFINE -> RE-CAPTURE -> AUDIT (passed=true)
 ```
 
-1. **Preserve Prompt & Extract V2 Intelligence**:
+1. **Preserve Prompt & Build Layered Frontend Graph**:
    - Run `axis init`, `axis analyze --prompt-file <file>`, and `axis run --prompt-file <file> --mode implement`.
-   - AXIS preserves the verbatim prompt (SHA-256), extracts explicit/strongly-implied/inferred/ambiguous requirements with exact source spans, identifies entities & workflows, and compiles the 5-dimension `UnifiedGraph`.
-2. **Inspect Synthesized Architecture & Design Contract**:
-   - Run `axis --json architecture --repo .` before writing UI or backend code.
-   - Review `intelligence` (entities, relationships, workflows), `architecture` (shell, routes, state/persistence, validation, breakpoints), and `design_contract` (`PageContract`s, required controls, empty/error states, visual/interaction criteria, and revisable inferred decisions).
-3. **Resolve Ambiguity / Approval Gates Explicitly**:
-   - If `NODE-HUMAN-APPROVAL` is `BLOCKED`, never silently guess user mandates — approve cleanly via `axis approve --node-id NODE-HUMAN-APPROVAL --note "<decision>"`.
-4. **Ground & Drive Graph Waves**:
-   - Run `axis inspect . --incremental` before mutating files.
-   - Drive ready waves with `axis task start --all-ready` and `axis task complete --all-running`.
-5. **Enforce Engineering Depth (No Placeholder Pages)**:
-   - Every page in `design_contract.pages` must implement real application state, validation, empty/error handling, referential integrity, keyboard accessibility (`Escape` / command navigation), and responsive behavior (`1440x1000`, `768x1024`, `390x844`).
-   - Write real automated unit tests (`vitest`, `cargo test`, `pytest`, etc.) covering domain state, calculations, filters, sorting, and invalid/corrupted persistence.
-6. **Independent CLI + Browser + Visual Verification**:
-   - Run unit tests, zero-warning lint, strict TypeScript/compiler checks, and production builds via `axis verify`.
-   - For web applications, serve the built app cleanly and run `axis verify-browser --repo . --url <url>` to validate live routes, non-empty page depth, interactive controls, responsive overflow, console errors, network/asset errors, and screenshots (`VERIF-BROWSER` & `VERIF-VISUAL`).
-7. **Diagnose Before Retrying & Pass Final Audit**:
-   - Use `axis recover --node-id <ID> ...` whenever a build/test/browser check fails.
-   - Mutating source files after verification automatically invalidates stale evidence — re-run `axis verify` and `axis verify-browser` after the final fix, then pass `axis audit` (`passed: true`) + `axis evidence --verify-chain` (`valid: true, anchor_matched: true`).
+   - Inspect synthesized `frontend_intelligence`, dependency-ordered `component_hierarchy`, and 12-point `page_quality_contracts` via `axis --json architecture --repo .`.
+2. **Resolve Ambiguity / Approval Gates Explicitly**:
+   - If `NODE-HUMAN-APPROVAL` is `BLOCKED`, approve explicitly via `axis approve --node-id NODE-HUMAN-APPROVAL --note "<decision>"`.
+3. **Execute Layered Waves with Focused Task Briefs**:
+   - Inspect workspace incrementally (`axis inspect . --incremental`).
+   - Before working on each ready wave (`NODE-DESIGN-TOKENS` -> `NODE-COMP-*` & `NODE-DATA-STORE` -> `NODE-COMP-CHARTS` -> `NODE-TASK-*` -> `NODE-PAGE-*`), inspect **focused task briefs**:
+     - `axis --json task brief --repo . --all-ready` (or `--node-id <ID>`).
+   - Start and complete each ready wave via `axis task start --all-ready` and `axis task complete --all-running`.
+   - Enforce component discipline: separate L0..L4 visual surfaces, maintain >= 1.45x heading/body scale ratio, use single dominant Primary CTA per section, render diverse interactive SVG chart idioms (`Sparkline`, `TrendAreaChart`, `DonutChart`, comparison bars), and keep Kanban/summary cards free of raw embedded `<select>` controls.
+4. **Build, Unit Test, Typecheck, and Lint via `axis verify`**:
+   - Run real unit tests, zero-warning lint, strict TypeScript/compiler checks, and production builds via `axis verify`.
+5. **Visual Observation, 12-Dimension Critique & Bounded Iterative Refinement**:
+   - Serve the built application locally and run `axis verify-visual --repo . --url <url> --max-iterations 3`.
+   - `verify-visual` captures multi-route screenshots (Desktop `1440x1000`, Tablet `768x1024`, Mobile `390x844`) and inspects real DOM/CSS telemetry across all **12 visual dimensions**: Visual hierarchy, Information architecture, Typography, Spacing, Composition, Content density, Component consistency, Interaction clarity, Data visualization, Responsive quality, Accessibility, and Completeness.
+   - If any Critical or Major findings are detected, AXIS automatically preserves iteration screenshots (`iter-1/`, `iter-2/`, ...), spawns traceable `NODE-DYNAMIC-*` corrective tasks, and fails `VERIF-VISUAL` until fixed and re-verified (`RENDER -> CAPTURE -> INSPECT -> CRITIQUE -> MODIFY -> VERIFY`).
+   - Visually inspect captured screenshots via `read_file` alongside the structured `VisualCritiqueReport`.
+6. **Fresh Audit & Evidence Chain Integrity**:
+   - After final corrective edits, complete dynamic tasks (`axis task complete --all-running`), re-run `axis verify` and `axis verify-visual`, and verify `axis audit` (`passed: true`) + `axis evidence --verify-chain` (`valid: true, anchor_matched: true`).
 
 ## Detailed References
 

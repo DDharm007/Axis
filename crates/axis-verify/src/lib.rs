@@ -7,6 +7,7 @@ pub mod gate;
 pub mod ledger;
 pub mod runner;
 pub mod snapshot;
+pub mod visual_critique;
 
 pub use browser::{verify_browser_application, BrowserVerifyOutcome, BrowserVerifyRequest};
 pub use coordinator::{
@@ -17,3 +18,7 @@ pub use gate::{run_completion_audit, AuditOutcome};
 pub use ledger::{append_anchored_evidence, verify_evidence_chain, ChainVerification};
 pub use runner::{execute_validator, ValidatorRunRequest};
 pub use snapshot::{capture_workspace_snapshot, WorkspaceSnapshot};
+pub use visual_critique::{
+    evaluate_12_dimension_critique, verify_visual_iteration, VisualCritiqueOutcome,
+    VisualCritiqueRequest,
+};

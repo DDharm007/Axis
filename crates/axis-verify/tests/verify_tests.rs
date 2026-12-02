@@ -458,3 +458,97 @@ fs.writeFileSync(out, JSON.stringify({
             .any(|b| b.contains("browser/visual verification report is stale")));
     }
 }
+
+#[test]
+fn visual_critique_flags_card_selects_weak_hierarchy_and_monotonous_bar_charts() {
+    use axis_core::{
+        BrowserVerificationReport, MeasuredPageVisualMetrics, PageDepthCheckReport, VisualDimension,
+    };
+    use axis_verify::evaluate_12_dimension_critique;
+
+    let browser = BrowserVerificationReport {
+        url: "http://127.0.0.1:4173".into(),
+        tree_snapshot_sha256: Some("abc".into()),
+        pages_checked: vec![PageDepthCheckReport {
+            page_id: "page-command-center".into(),
+            route: "/".into(),
+            route_exists: true,
+            has_meaningful_content: true,
+            text_length: 800,
+            interactive_controls: 8,
+            horizontal_overflow_px: 0,
+            chart_count: 2,
+            passed: true,
+            notes: vec![],
+        }],
+        viewport_checks: vec![],
+        console_errors: vec![],
+        network_failures: vec![],
+        defects: vec![],
+        critical_defects: 0,
+        major_defects: 0,
+        passed: true,
+    };
+
+    let weak_metrics = vec![
+        MeasuredPageVisualMetrics {
+            route: "/".into(),
+            viewport_label: "desktop".into(),
+            width_px: 1440,
+            height_px: 1000,
+            screenshot_path: "01.png".into(),
+            heading_px_x10: 180,
+            body_px_x10: 140,
+            heading_body_ratio_x100: 128,
+            min_text_contrast_x100: 460,
+            low_contrast_element_count: 0,
+            clipped_text_element_count: 0,
+            horizontal_overflow_px: 0,
+            card_embedded_select_count: 0,
+            primary_cta_count: 0,
+            svg_chart_count: 2,
+            svg_rect_count: 10,
+            svg_path_polyline_circle_count: 0,
+            interactive_control_count: 8,
+            text_length: 800,
+            broken_image_count: 0,
+            console_error_count: 0,
+            network_failure_count: 0,
+        },
+        MeasuredPageVisualMetrics {
+            route: "/board".into(),
+            viewport_label: "desktop".into(),
+            width_px: 1440,
+            height_px: 1000,
+            screenshot_path: "02.png".into(),
+            heading_px_x10: 220,
+            body_px_x10: 140,
+            heading_body_ratio_x100: 157,
+            min_text_contrast_x100: 480,
+            low_contrast_element_count: 0,
+            clipped_text_element_count: 0,
+            horizontal_overflow_px: 0,
+            card_embedded_select_count: 12,
+            primary_cta_count: 1,
+            svg_chart_count: 0,
+            svg_rect_count: 0,
+            svg_path_polyline_circle_count: 0,
+            interactive_control_count: 16,
+            text_length: 900,
+            broken_image_count: 0,
+            console_error_count: 0,
+            network_failure_count: 0,
+        },
+    ];
+
+    let findings = evaluate_12_dimension_critique(&weak_metrics, &browser, &[]);
+    assert!(findings
+        .iter()
+        .any(|f| f.dimension == VisualDimension::VisualHierarchy));
+    assert!(findings
+        .iter()
+        .any(|f| f.dimension == VisualDimension::DataVisualization));
+    assert!(findings
+        .iter()
+        .any(|f| f.dimension == VisualDimension::ContentDensity));
+}

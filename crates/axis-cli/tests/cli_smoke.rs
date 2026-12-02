@@ -10,7 +10,10 @@ fn cli_end_to_end_stage2_lifecycle() {
     let ver = Command::new(bin).arg("--version").output().unwrap();
     assert!(ver.status.success());
     let ver_str = String::from_utf8_lossy(&ver.stdout);
-    assert!(ver_str.contains("0.2.0"), "unexpected version: {ver_str}");
+    assert!(
+        ver_str.contains(env!("CARGO_PKG_VERSION")),
+        "unexpected version: {ver_str}"
+    );
 
     let init = Command::new(bin)
         .args(["--json", "init", "--repo"])
@@ -66,7 +69,7 @@ fn cli_end_to_end_stage2_lifecycle() {
         .unwrap();
     assert!(report.status.success());
     let rep_json: serde_json::Value = serde_json::from_slice(&report.stdout).unwrap();
-    assert_eq!(rep_json["version"], "0.2.0");
+    assert_eq!(rep_json["version"], env!("CARGO_PKG_VERSION"));
     assert_eq!(rep_json["prompt"]["sha256"], run_json["prompt_sha256"]);
 
     let prompt_file = repo.join("request.md");

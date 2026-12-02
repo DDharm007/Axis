@@ -78,6 +78,28 @@ pub async fn run_completion_audit(
         }
     }
 
+    if let Some(ref vc) = graph.visual_critique {
+        if let Some(latest_iter) = vc.iterations.last() {
+            if latest_iter.tree_snapshot_sha256.as_deref()
+                != Some(current_snapshot.tree_sha256.as_str())
+            {
+                blockers.push(
+                    "visual critique report is stale (workspace modified after last visual iteration)"
+                        .into(),
+                );
+            }
+        }
+        if vc.unresolved_critical > 0 || vc.unresolved_major > 0 {
+            blockers.push(format!(
+                "visual critique has {} critical and {} major unresolved findings",
+                vc.unresolved_critical, vc.unresolved_major
+            ));
+        }
+        if !vc.passed {
+            blockers.push("12-dimension visual critique gate did not pass".into());
+        }
+    }
+
     // Reconcile verification node freshness against latest passing evidence + current workspace snapshot.
     for (vid, vnode) in graph.verification_nodes.iter_mut() {
         let latest_for_v = evidence.iter().rev().find(|e| &e.verif_id == vid);
