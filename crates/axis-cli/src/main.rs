@@ -1604,8 +1604,14 @@ async fn main() -> Result<()> {
             };
             let runner_script = script.unwrap_or(default_script);
             let run_dir = config.run_dir(run.id.as_str());
-            let shots = screenshots_dir.unwrap_or_else(|| run_dir.join("browser_screenshots"));
-            let report_out = out.unwrap_or_else(|| run_dir.join("browser_report.json"));
+            let cwd = std::env::current_dir()?;
+            let abs_out = |p: PathBuf| if p.is_absolute() { p } else { cwd.join(p) };
+            let shots = screenshots_dir
+                .map(abs_out)
+                .unwrap_or_else(|| run_dir.join("browser_screenshots"));
+            let report_out = out
+                .map(abs_out)
+                .unwrap_or_else(|| run_dir.join("browser_report.json"));
             let outcome = verify_browser_application(
                 &config,
                 &store,

@@ -117,22 +117,32 @@ try {
     let navigated = spec.route === '/' || spec.route === '/command-center';
 
     if (!navigated) {
-      const label = spec.name.replace(/Overview/i, '').trim();
-      const navMatch = page.locator('nav button, nav a, aside button, aside a').filter({
-        hasText: new RegExp(label.split(/\s+/)[0], 'i'),
-      });
-      if ((await navMatch.count()) > 0) {
-        await navMatch.first().click();
-        await page.waitForTimeout(200);
-        navigated = true;
-      } else {
-        // Fallback: try detail trigger on current view if route is :id
-        if (spec.route.includes(':id')) {
-          const detailBtn = page.getByRole('button', { name: /Details|View|Open|Inspect/i });
-          if ((await detailBtn.count()) > 0) {
-            await detailBtn.first().click();
+      if (spec.route.includes(':id')) {
+        const detailBtn = page.getByRole('button', { name: /Details|Detail|Open Project/i });
+        if ((await detailBtn.count()) > 0) {
+          await detailBtn.first().click();
+          await page.waitForTimeout(200);
+          navigated = true;
+        }
+      }
+      if (!navigated) {
+        const tokens = [
+          ...spec.name
+            .replace(/Overview/i, '')
+            .trim()
+            .split(/\s+/)
+            .filter((w) => w.length >= 3),
+          spec.route.replace(/^\/+/, '').split('/')[0],
+        ].filter(Boolean);
+        for (const tok of tokens) {
+          const navMatch = page.locator('nav button, nav a, aside button, aside a').filter({
+            hasText: new RegExp(tok, 'i'),
+          });
+          if ((await navMatch.count()) > 0) {
+            await navMatch.first().click();
             await page.waitForTimeout(200);
             navigated = true;
+            break;
           }
         }
       }
@@ -143,7 +153,12 @@ try {
       const text = (main?.innerText || '').trim();
       const controls = document.querySelectorAll('button, input, select, textarea, a[href]').length;
       const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
-      const charts = document.querySelectorAll('svg, canvas').length;
+      const charts = Array.from(document.querySelectorAll('svg, canvas')).filter((el) => {
+        if (el.tagName.toLowerCase() === 'canvas') return true;
+        if (el.getAttribute('role') === 'img') return true;
+        const rect = el.getBoundingClientRect();
+        return rect.width >= 100 && rect.height >= 60;
+      }).length;
       return {
         textLength: text.length,
         controls,
