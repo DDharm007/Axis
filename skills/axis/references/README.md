@@ -16,6 +16,8 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 - [design-intelligence.md](design-intelligence.md) — Understand the product, audience, workflows, and constraints before designing.
 - [design-language-selection.md](design-language-selection.md) — Select, preserve, or combine a design language without forcing a template.
 - [existing-project-awareness.md](existing-project-awareness.md) — Inspect the existing framework, tokens, and conventions before changing UI.
+- [design-brief-template.md](design-brief-template.md) — Fill a concrete brief (product, direction, system, structure, risks) before coding.
+- [quality-budgets.md](quality-budgets.md) — Measurable type/color/spacing/component/content/motion floors that are defects to fix.
 
 ### Design languages (load only the chosen direction)
 
@@ -37,6 +39,8 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 ### Components and product composition
 
 - [component-design.md](component-design.md) — Component states, variants, and shared-language discipline.
+- [page-composition-recipes.md](page-composition-recipes.md) — Concrete region maps for each route archetype (dashboard, list-detail, table, board, editor, editorial, auth, settings).
+- [content-and-microcopy.md](content-and-microcopy.md) — Real data, labels, and empty/loading/error microcopy.
 - [product-ui-patterns.md](product-ui-patterns.md) — Category-specific composition (SaaS, dev tools, marketplaces, portfolios, ...).
 - [anti-generic-ui.md](anti-generic-ui.md) — Mandatory rules to avoid generic AI-generated interface clichés.
 
@@ -53,13 +57,14 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 
 ## Loading Rules
 
-1. Always read `anti-generic-ui.md` before building any frontend.
+1. Always fill `design-brief-template.md` and read `anti-generic-ui.md` + `quality-budgets.md` before building any frontend.
 2. Read `design-intelligence.md` and `existing-project-awareness.md` before choosing a direction.
 3. Load exactly one design-language reference unless the product is deliberately hybrid.
 4. Load `typography.md`, `color-systems.md`, and `spacing-and-layout.md` for any non-trivial interface.
-5. Load category guidance from `product-ui-patterns.md` for the matching product type.
-6. Load `micro-interactions.md`, `responsive-design.md`, and `accessibility.md` for any interactive product.
-7. Run `visual-quality-checklist.md` after rendering and before claiming completion.
+5. Compose each route with `page-composition-recipes.md` and write real content per `content-and-microcopy.md`.
+6. Load category guidance from `product-ui-patterns.md` for the matching product type.
+7. Load `micro-interactions.md`, `responsive-design.md`, and `accessibility.md` for any interactive product.
+8. Run `visual-quality-checklist.md` after rendering and before claiming completion.
 
 ## Validating This Library
 
