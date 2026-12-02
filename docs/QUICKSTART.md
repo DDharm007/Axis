@@ -76,3 +76,13 @@ axis evidence --repo . --verify-chain
 axis audit --repo .
 axis report --repo .
 ```
+
+## 8. Frontend Work: Apply UI Design Intelligence
+
+When the task involves building or improving a frontend, follow the skill's UI Design Intelligence workflow (`skills/axis/references/implementation-workflow.md`):
+
+1. Understand the product and inspect the existing project before choosing a direction.
+2. Load only the needed references — `design-language-selection.md`, the chosen language, and always `anti-generic-ui.md` (see `skills/axis/references/README.md`).
+3. After rendering, run `axis verify-visual` and review the `visual-quality-checklist.md` (the same 12 dimensions) before claiming completion.
+
+See [UI_DESIGN_INTELLIGENCE.md](UI_DESIGN_INTELLIGENCE.md) for the full guide.
