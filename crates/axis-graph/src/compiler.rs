@@ -276,7 +276,12 @@ pub fn compile_unified_graph(input: CompileInput<'_>) -> Result<UnifiedGraph> {
     let (architecture, design_contract) =
         synthesize_architecture_and_design(input.analysis, &intelligence, input.repo_profile);
     let (frontend_intelligence, component_hierarchy, mut page_quality_contracts) =
-        synthesize_frontend_v2_1(input.analysis, &intelligence, &design_contract, input.repo_profile);
+        synthesize_frontend_v2_1(
+            input.analysis,
+            &intelligence,
+            &design_contract,
+            input.repo_profile,
+        );
 
     // Register V2 browser/visual verification nodes when the DesignContract specifies multi-page UI contracts.
     let mut browser_verif_ids: Vec<VerifId> = Vec::new();
@@ -878,12 +883,7 @@ fn insert_frontend_foundation_nodes(
             },
         );
         for dep in deps {
-            add_exec_dep(
-                edges,
-                nid,
-                &dep,
-                "Layered frontend architecture dependency",
-            );
+            add_exec_dep(edges, nid, &dep, "Layered frontend architecture dependency");
         }
     }
 

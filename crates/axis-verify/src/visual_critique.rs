@@ -507,7 +507,7 @@ pub async fn verify_visual_iteration(
             if let Some(new_nid) = ver
                 .affected_nodes
                 .iter()
-                .find(|n| n.as_str().starts_with("NODE-DYNAMIC-"))
+                .find(|n| n.as_str().starts_with("NODE-DYN-"))
                 .cloned()
             {
                 finding.corrective_node_id = Some(new_nid.clone());
