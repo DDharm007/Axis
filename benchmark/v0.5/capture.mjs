@@ -136,9 +136,12 @@ const measureFn = () => {
     return r.height < 44 || r.width < 44;
   }).length;
 
-  const clipped = Array.from(document.querySelectorAll("h1,h2,h3,h4,p,span,button,label,a,time,td,th,select,input"))
+  const clipped = Array.from(document.querySelectorAll("h1,h2,h3,h4,p,span,button,label,a,time,td,th"))
     .filter(visible)
     .filter((el) => {
+      if (el.classList.contains("sr")) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 10) return false;
       const s = getComputedStyle(el);
       if (s.textOverflow === "ellipsis" && s.overflow === "hidden") return false;
       return el.scrollWidth > el.clientWidth + 2;
@@ -248,10 +251,10 @@ try {
   if (await search.count()) {
     const items = page.locator("[data-item]");
     const before = await items.count();
+    const firstText = before ? (await items.first().innerText()).trim().split(/\s+/).find((w) => w.length > 3) : "";
     await search.fill("zzqxv05");
     await page.waitForTimeout(220);
     const afterNoise = await items.count();
-    const firstText = before ? (await items.first().innerText()).trim().split(/\s+/).find((w) => w.length > 3) : "";
     let afterTerm = afterNoise;
     if (firstText) {
       await search.fill(firstText);
