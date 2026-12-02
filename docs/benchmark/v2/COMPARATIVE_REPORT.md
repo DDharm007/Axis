@@ -1,5 +1,7 @@
 # AXIS V2 — Real-World Development Benchmark (ORBIT)
 
+> **Note:** Screenshot assets for this experiment were retired when the V3 three-arm benchmark replaced the published image evidence (see [docs/benchmark/v3/README.md](../v3/README.md)). Text results, JSON logs, and raw evidence below are unchanged.
+
 Date: `2026-12-02`  
 Target Application: **ORBIT** (React 19 + TypeScript + Vite SaaS Engineering Operations Platform)  
 AXIS Runtime: `axis v0.2.0` (`D:\Personal Projects\Axis\target\release\axis.exe`)  

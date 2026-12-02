@@ -1,5 +1,7 @@
 # AXIS V2.1 Comparative Benchmark Report — Prompt-Only vs AXIS V2.1 (ORBIT)
 
+> **Note:** Screenshot assets for this experiment were retired when the V3 three-arm benchmark replaced the published image evidence (see [docs/benchmark/v3/README.md](../v3/README.md)). Text results, JSON logs, and raw evidence below are unchanged.
+
 **Date:** December 2, 2026  
 **Prompt:** Verbatim single-paragraph ORBIT request ([docs/benchmark/v2/shared-original-prompt.txt](../v2/shared-original-prompt.txt), SHA-256 `D9363CEE6C0D9E69D1424A90390DF688E7C56FD47C6C777DC5D8699F320A5F1E`)  
 **Workspaces:**
