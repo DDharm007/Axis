@@ -15,13 +15,16 @@
 | 7 | **Component consistency** | Shared language across buttons/inputs/cards; full states; consistent radii/borders/iconography. |
 | 8 | **Interaction clarity** | Affordances obvious; hover/focus/active/selected/disabled distinct; every control works. |
 | 9 | **Data visualization** | Real data; the right chart for the question; varied idioms; legends/tooltips; accessible summaries. |
-| 10 | **Responsive quality** | 1440 / 768 / 390 no overflow or clipping; hierarchy adapts; tables restructured; dialogs sized. |
+| 10 | **Responsive quality** | 1440 / 768 / 390 (+320) no overflow or clipping; mobile-first order; nav model (drawer/bottom bar); tables restructured; dialogs as sheets; search never truncated; hierarchy adapts. |
 | 11 | **Accessibility** | Contrast (text ≥ 4.5:1), visible focus, keyboard paths, labels, color not sole meaning, reduced motion. |
 | 12 | **Completeness** | Every page is a full experience; real data and states; empty/loading/error handled; no dead links. |
 
 ## Objective Checks (measured)
 
-- **Overflow**: `scrollWidth <= clientWidth` at each viewport.
+- **Overflow**: `scrollWidth <= clientWidth` at each viewport, including 320 px.
+- **Mobile composition**: nav is a drawer/bottom bar, search is not truncated, tables use a
+  designed mobile variant, dialogs become reachable sheets.
+- **Touch targets**: ≥ 44×44 px on mobile; no hover-only affordances required.
 - **Clipping**: no heading/control where `scrollWidth > clientWidth`.
 - **Contrast**: lowest text contrast ≥ 4.5:1 (≥ 3:1 large); count low-contrast nodes.
 - **Heading/body ratio**: computed font sizes produce ≈ ≥ 1.45×.
@@ -45,6 +48,14 @@ Even with green metrics, view real screenshots and ask:
 3. Any color, gradient, glass, glow, or animation without a purpose?
 4. Does the content feel real and product-specific?
 5. Does it hold up at mobile width and with keyboard only?
+6. On mobile, is the composition re-decided (order, nav, tables, sheets) rather than scaled?
+
+## Evidence
+
+Follow [visual-verification.md](visual-verification.md). Screenshots must be opened and
+inspected, not just captured; record the route, viewport, and observation behind each
+claim. Use [design-quality-checklist.md](design-quality-checklist.md) as the working
+checklist during implementation.
 
 ## Fail Conditions
 

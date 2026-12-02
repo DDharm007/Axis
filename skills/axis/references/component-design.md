@@ -1,103 +1,138 @@
-# Component Design — A Coherent, Complete Component System
+# Component Design — Complete States, Consistent Language, Mobile Variants
 
-> Components share one design language while distinguishing themselves by purpose and hierarchy.
+> Components share one design language while distinguishing themselves by purpose and
+> hierarchy. Consistency means coherent rules, not identical appearance.
 
 ## Purpose
 
-Define how to design components with complete states, sensible variants, and consistent behavior — so the interface feels engineered, not assembled from mismatched parts.
+Define how to design components with complete states, sensible variants, honest behavior,
+and deliberate mobile replacements — so the interface feels engineered, not assembled from
+mismatched parts.
 
-## The State Contract
+## The state contract
 
-Every interactive component must define its meaningful states. Not every state applies to every component, but decide deliberately:
+Every interactive component defines the states that apply to it. Hover, selected, and focus
+must be visually **distinct layers** — a row can be selected *and* hovered *and* focused.
 
 | State | Meaning | Requirement |
 | --- | --- | --- |
-| **Default** | Resting | Baseline styling |
-| **Hover** | Pointer over | Visible but subtle change |
-| **Focus** | Keyboard/AT focus | Clear, high-contrast focus ring |
-| **Active/Pressed** | Being activated | Distinct press feedback |
-| **Selected** | Chosen (tabs, rows, toggles) | Distinct from hover |
-| **Disabled** | Not available | Muted but legible, non-interactive |
-| **Loading** | Pending | Progress or skeleton; prevent double-submit |
-| **Error** | Invalid/failed | Clear message + recovery path |
-| **Empty** | No data | Helpful explanation + next action |
+| Default | Resting | Baseline styling |
+| Hover | Pointer over | Visible but subtle change (never the only affordance) |
+| Focus-visible | Keyboard/AT focus | High-contrast ring, ≥ 3:1 against adjacent colors |
+| Active/Pressed | Being activated | Distinct press feedback |
+| Selected | Chosen (tabs, rows, chips, toggles) | Distinct from hover; persists |
+| Disabled | Not available | Muted but legible, non-interactive, explained when non-obvious |
+| Loading | Pending | Progress/skeleton; prevent double-submit; `aria-busy` |
+| Error | Invalid/failed | Message adjacent to the field/action + recovery path |
+| Empty | No data | Explanation + next action |
 
-Hover, selected, and focus must be visually **distinct layers** — a row can be selected *and* hovered *and* focused at once.
+## Per-component obligations
 
-## Core Components
+Check every component the product actually uses; not every row needs every state, but the
+decision must be deliberate.
 
-- **Buttons**: one primary action per surface; clear secondary/tertiary; consistent sizing; pressed + disabled + loading states.
-- **Inputs & textareas**: visible labels (not placeholder-only), clear focus, inline error text, disabled state.
-- **Selects/comboboxes**: keyboard accessible, searchable when lists are long, clear selected state.
-- **Search**: debounced, clear affordance, empty/“no results” states.
-- **Navigation** (top bar / sidebar / tabs): current-location indication, collapsible with remembered state.
-- **Dialogs & drawers**: focus trap, Escape to close, scrim, clearly separated footer actions.
-- **Cards**: only when items are comparable; consistent padding, clear hierarchy within.
-- **Tables**: semantic headers, sorting/filtering affordances, sticky header for long lists, row states.
-- **Data visualizations**: real data, accessible summaries, legend contrast; vary idioms (line/area/bar/donut/sparkline) by the question asked.
-- **Tooltips**: supplemental only, never sole carrier of critical info; keyboard reachable.
-- **Dropdowns/menus**: roving focus, Escape to close, type-ahead optional.
-- **Notifications/toasts**: non-blocking, dismissible, `aria-live`; avoid stealing focus.
-- **Badges/status**: shape + text + color; consistent semantics.
-- **Progress**: determinate when possible; indeterminate otherwise.
-- **Empty/loading/error states**: designed, not afterthoughts.
-- **Pagination / infinite scroll**: predictable position; accessible controls.
-- **Filters**: visible active filters, clear/reset, counts where useful.
-- **Command palette**: fuzzy search, keyboard-first, grouped results.
-- **Forms**: grouped fields, clear validation (on blur/submit), helpful error copy, single primary submit.
+| Component | Must have | Mobile variant |
+| --- | --- | --- |
+| Button (primary/secondary/quiet/destructive) | Default/hover/focus/active/disabled/loading; one primary per surface; 44 px touch height | Full-width or thumb-reachable when it is the route's primary action |
+| Text input / textarea | Visible label (not placeholder-only), focus, invalid + message, disabled, autocomplete | ≥ 44 px tall, 16 px text, correct input types/keyboards |
+| Select / combobox | Keyboard support, search when long, clear selected/disabled | Native select is acceptable on touch; otherwise a sheet |
+| Search | Debounced, clear/reset, results count, no-results state | Full-width field or icon→full-width sheet; never truncated |
+| Navigation | Current location, hover/focus, keyboard, collapsed state remembered | Drawer/bottom bar with marked current item; `aria-expanded` |
+| Tabs / segmented control | Selected distinct, roving focus, panels labelled | Horizontally scrollable or replaced by a select |
+| Dialog / modal | Focus trap, Escape, scrim, labelled title, footer actions, return focus | Full-width sheet/full-screen; close + primary always reachable |
+| Drawer / sheet | Focus trap, scrim, Escape/backdrop close, body scroll lock | Bottom sheet with handle + safe-area padding |
+| Table | Semantic headers, sticky header, sort affordances, row states, numeric alignment | Scroll with sticky key column, stacked rows, or card list |
+| Kanban card | Title + key meta, selected/focus, drag affordance (if draggable) | Status-grouped list; edit in a sheet, not inline raw controls |
+| Card | Only when items are comparable; internal hierarchy; real states | Full-width cards; avoid dense grids |
+| Chart | Real data, legend/labels, accessible summary, tooltip/focus | Simplified labels, preserved question, text summary |
+| Dropdown / menu | Roving focus, Escape, click-outside, type-ahead optional | Full-width action sheet for long menus |
+| Toast / notification | Non-blocking, dismissible, `aria-live`, no focus steal | Above safe area; do not cover primary action |
+| Badge / status | Shape + text + color (never color alone), consistent semantics | Keep text; do not shrink below legibility |
+| Form | Grouped fields, labels, inline validation on blur/submit, one primary submit | Single column; sticky submit only if it does not cover fields |
+| Empty state | Explains why + next action, consistent illustration/type | Same, stacked and centered |
+| Loading state | Skeleton matching final layout for content; spinner only for short actions | Skeletons sized to mobile layout |
+| Error state | What failed, what to do, retry | Same, full-width |
+| Pagination | Predictable position, accessible controls, current page | Larger targets; "Load more" often better |
 
-## Visual Cohesion with Purpose
+## The loading contract
 
-- Shared language: same radii, spacing, type roles, color tokens across components.
-- Purposeful differences: a destructive button, a primary CTA, and a quiet link must look different *in hierarchy*, not just color.
-- Do not make every component visually identical; do not invent one-off styles.
+- Content regions show **skeletons that match the final layout**; do not flash a spinner
+  over an empty page.
+- Action buttons enter a pending state (`aria-busy="true"`, disabled) and prevent
+  double-submit; success/failure is announced.
+- Slow data (> ~300 ms) should not shift layout when it arrives; reserve space.
+- Never leave an indefinite spinner without context or a way out.
 
-## Functional Honesty
+## The error contract
 
-- Never ship decorative controls that do not perform their advertised function (fake toggles, non-working charts, dead menu items).
-- If something is a preview/mock, label it and disable it honestly.
+- Field errors: adjacent text, `aria-invalid`, `aria-describedby`, focus the first error.
+- Page/action errors: what failed, why (if known), and a retry or recovery path.
+- Never surface raw stack traces to end users; never fail silently.
+- Destructive actions: confirm with the object named, or provide undo.
 
-## Responsive Components
+## Mobile component rules
 
-- Collapse patterns where appropriate (sidebar → drawer, table → stacked rows).
-- Keep touch targets ≥ 44px on touch; maintain spacing between targets.
-- Dialogs become full-width sheets on small screens; ensure focus and close remain reachable.
+- Replace, do not crush: table→cards, rail→drawer, modal→sheet, filter rail→filter sheet.
+- All targets ≥ 44×44 px with spacing; destructive actions separated from primary ones.
+- Sticky bars/sheets respect safe-area insets and never cover the primary action or form.
+- Hover-only information must have a touch equivalent (tap, always-visible, or disclosure).
 
-## Accessibility Baseline
+## Consistency audit (run before done)
 
-- Semantic elements (`button`, `a`, `input`, `label`, `nav`, `dialog`) before ARIA.
-- Keyboard operable with visible focus; correct roles and states (`aria-expanded`, `aria-selected`, `aria-invalid`).
-- Manage focus on open/close of dialogs/menus.
-- Announce async changes with `aria-live` where appropriate.
+1. Inventory every interactive element on every route; list its states. Missing focus/
+   disabled/error states are defects.
+2. Compare like components across routes: same radii, border, height, padding, icon weight,
+   type role. Differences must be justified by purpose.
+3. Tab through the whole app: every control reachable, focus visible, order logical, no traps
+   except dialogs/menus that release on close.
+4. Exercise each control: does it do what it advertises? Any dead item is a defect.
+5. Trigger validation, loading, empty, and error states intentionally; confirm they are
+   designed, not default browser output.
+6. Inspect at 390 px: every component has a mobile variant, not a squeezed desktop one.
 
-## Implementation Guidance
+## Visual cohesion with purpose
+
+- Shared language: same radii, spacing, type roles, color tokens, icon set across components.
+- Purposeful differences: destructive vs. primary vs. quiet actions differ in hierarchy, not
+  just hue.
+- Do not make every component identical; do not invent one-off styles.
+
+## Accessibility baseline
+
+- Semantic elements before ARIA (`button`, `a`, `input`, `label`, `nav`, `dialog`).
+- Correct roles/states (`aria-expanded`, `aria-selected`, `aria-invalid`, `aria-busy`).
+- Manage focus on open/close and after route changes; announce async changes.
+- Keyboard operable with visible focus; Escape closes overlays; focus returns to invoker.
+
+## Implementation guidance
 
 ```css
-:root { --radius: 10px; --focus: 0 0 0 3px rgba(29,78,216,.45); }
-.btn { border-radius: var(--radius); padding: 10px 16px; font-weight: 600;
-       transition: background-color 150ms, box-shadow 150ms; }
-.btn:focus-visible { outline: none; box-shadow: var(--focus); }
+:root { --radius: 8px; --focus: 0 0 0 3px rgba(46,90,134,.55); --control-h: 40px; }
+.btn { border-radius: var(--radius); min-height: var(--control-h); padding: 0 14px;
+       font-weight: 600; transition: background-color 140ms, box-shadow 140ms; }
+.btn:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn[aria-busy="true"] { cursor: progress; }
+@media (pointer: coarse) { .btn, .input { min-height: 44px; } }
 ```
 
-- Build a small primitive set, then compose. Centralize states in the primitive.
+- Build a small primitive set, then compose; centralize states in the primitive.
 - Keep component APIs minimal; avoid variant explosion.
 
-## Anti-Patterns
+## Anti-patterns
 
-- Missing/weak focus states; hover-only affordances.
-- Placeholder-only form labels; errors without messages.
-- Fixed-height components that clip content.
-- Every card visually identical; every chart a decorative bar.
-- Non-functional controls.
-- Inconsistent states across similar components.
+- Missing/weak focus states; hover-only affordances; color-only status.
+- Placeholder-only labels; errors without messages.
+- Fixed heights that clip content; desktop-only components on touch.
+- Every card identical; every chart a decorative bar.
+- Non-functional controls; inconsistent states across similar components.
 
 ## Checklist
 
-- [ ] Relevant states are designed (hover/focus/active/selected/disabled/loading/error/empty).
+- [ ] Relevant states are designed per component (hover/focus/active/selected/disabled/loading/error/empty).
 - [ ] Hover, selected, and focus are visually distinct.
 - [ ] Components share one language but differ by purpose/hierarchy.
-- [ ] All controls actually function.
-- [ ] Keyboard and screen-reader usable.
-- [ ] Responsive patterns defined.
+- [ ] Loading, empty, and error states are designed, not accidental.
+- [ ] Every control actually functions; no dead affordances.
+- [ ] Every component has a deliberate mobile variant at 390/320.
+- [ ] Keyboard and screen-reader usable; focus managed.

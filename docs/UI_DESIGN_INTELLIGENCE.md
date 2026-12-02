@@ -1,8 +1,10 @@
-# AXIS UI Design Intelligence (V0.3.0)
+# AXIS UI Design Intelligence (V0.5.0)
 
 AXIS UI Design Intelligence is a progressive-disclosure reference layer inside the existing AXIS skill. It makes supported coding agents better at designing and implementing frontend interfaces inside the user's own project — so results look deliberately designed rather than generically AI-generated.
 
 It is **not** a new app, a standalone UI builder, a design editor, a new framework, or an autonomous agent. It upgrades design guidance while preserving the AXIS runtime, requirement traceability, and host integrations.
+
+V0.5.0 is the **final dedicated UI-mode release**. It closes the V0.4.0 gaps: per-viewport mobile/tablet composition, category-specific typography and composition, per-component state and mobile-variant contracts, one interaction/accessibility acceptance procedure, a portable browser-inspection protocol, a concise completion checklist, and a six-category three-arm benchmark.
 
 ## What It Does
 
@@ -54,12 +56,23 @@ See [anti-generic-ui.md](../skills/axis/references/anti-generic-ui.md) — a man
 
 ## Responsive & Accessible By Default
 
-- Responsive guidance ([responsive-design.md](../skills/axis/references/responsive-design.md)) adapts hierarchy per viewport (1440 / 768 / 390), restructures tables and dialogs, and eliminates overflow — it never merely shrinks a desktop layout.
-- Accessibility guidance ([accessibility.md](../skills/axis/references/accessibility.md)) enforces semantics, keyboard operability, visible focus, contrast, labels, color-not-sole-meaning, and reduced-motion support.
+- Responsive guidance ([responsive-design.md](../skills/axis/references/responsive-design.md)) is a per-viewport **composition contract**: mobile-first information order, desktop→tablet→mobile transformations, drawer/bottom navigation, full-width search, designed table alternatives, sheet dialogs, touch targets, safe areas, and zero overflow at 1440 / 768 / 390 / **320**.
+- Interaction and accessibility share one acceptance procedure ([interaction-and-accessibility.md](../skills/axis/references/interaction-and-accessibility.md)) across pointer, keyboard, and touch paths: focus management, validation, live regions, contrast, targets, zoom, and reduced motion.
+- The accessibility reference ([accessibility.md](../skills/axis/references/accessibility.md)) retains the deeper semantics/ARIA guidance.
 
 ## Improving Component Quality
 
-See [component-design.md](../skills/axis/references/component-design.md). Components share one design language while differing by purpose and hierarchy, and each defines its relevant states (hover, focus, active, selected, disabled, loading, error, empty). Decorative or non-functional controls are prohibited.
+See [component-design.md](../skills/axis/references/component-design.md). Components share one design language while differing by purpose and hierarchy. The reference adds a **per-component obligation table** (states + mobile variant for tables, dialogs, drawers, search, navigation, kanban, charts, forms, and data states), explicit loading and error contracts, and a consistency audit procedure. Decorative or non-functional controls are prohibited.
+
+## Typography and Composition Depth
+
+- [typography.md](../skills/axis/references/typography.md) adds category display strategies (editorial, analytics, developer, operations, commerce, creative), data/numeric typography, a mobile type scale, and an audit procedure.
+- [page-composition-recipes.md](../skills/axis/references/page-composition-recipes.md) adds a category→composition routing table and requires mobile composition to be decided with desktop.
+
+## Final Verification
+
+- [visual-verification.md](../skills/axis/references/visual-verification.md) defines the portable 11-step browser protocol, the captured-≠-inspected rule, a defect-log format, evidence layout, and honesty rules.
+- [design-quality-checklist.md](../skills/axis/references/design-quality-checklist.md) is the concise working checklist (design, typography, layout, components, responsiveness, functionality, accessibility, final quality) used to gate completion.
 
 ## Integration With the AXIS Runtime
 
@@ -68,7 +81,8 @@ When the runtime is active, the workflow maps onto the existing execution graph:
 ## Validation Status (Honest)
 
 - **Structural validation:** `node scripts/validate_skill.mjs` passes — `SKILL.md` frontmatter and required UI sections are present, all cited references resolve, no orphan references, and every design-language reference satisfies its per-language section contract.
-- **Rendered per-language build tests:** AXIS V0.3.0 does **not** claim completed end-to-end screenshot tests for each of the eight design languages. Dedicated real-application builds (skeuomorphic audio tool, glassmorphic analytics dashboard, liquid-glass creative app, brutalist developer platform, minimalist editorial site, neo-industrial operations console, plus an unspecified-style selection test) are planned follow-up work. No fabricated screenshots or results are included. The inspection mechanism they will use — `axis verify-visual` and the [visual-quality-checklist.md](../skills/axis/references/visual-quality-checklist.md) — already exists and is exercised by the V2.1 benchmark (`docs/benchmark/v2.1/`).
+- **Benchmark coverage:** the V3 benchmark (V0.4.0) tested one application category. The V0.5.0 benchmark adds six independent categories (developer platform, operations dashboard, marketplace, creative application, editorial site, analytics product) across three arms, with real screenshots and measured telemetry. See [benchmark/v0.5](../benchmark/v0.5/README.md).
+- **Per-language build tests:** V0.5.0 does not claim a dedicated screenshot build for each of the eight design languages individually; the six-category benchmark exercises representative languages (neo-industrial, Swiss/editorial, minimalism, retro-futurist, warm editorial commerce, technical developer UI). No fabricated screenshots or results are included.
 
 ## Reference Index
 

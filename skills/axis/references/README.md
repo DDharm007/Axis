@@ -9,7 +9,7 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 - [verification.md](verification.md) — Evidence chain, freshness gates, and `COMPLETED != VERIFIED`.
 - [recovery.md](recovery.md) — Failure fingerprinting, retry differentiation, graph evolution.
 
-## UI Design Intelligence References (V0.3.0)
+## UI Design Intelligence References (V0.5.0)
 
 ### Decide and route
 
@@ -47,12 +47,15 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 ### Interaction, responsiveness, accessibility
 
 - [micro-interactions.md](micro-interactions.md) — Purposeful motion, feedback, and reduced-motion support.
-- [responsive-design.md](responsive-design.md) — Adaptive, mobile-first layouts that are not merely shrunk desktops.
+- [responsive-design.md](responsive-design.md) — Per-viewport composition: navigation models, mobile-first order, tables, sheets, touch, overflow at 390/320.
 - [accessibility.md](accessibility.md) — Semantics, keyboard, contrast, focus, and assistive behavior.
+- [interaction-and-accessibility.md](interaction-and-accessibility.md) — One acceptance procedure across pointer, keyboard, and touch paths.
 
 ### Execute and inspect
 
 - [implementation-workflow.md](implementation-workflow.md) — The 15-step frontend build sequence.
+- [visual-verification.md](visual-verification.md) — Portable browser inspection protocol, evidence format, and honesty rules.
+- [design-quality-checklist.md](design-quality-checklist.md) — Concise working checklist to gate completion.
 - [visual-quality-checklist.md](visual-quality-checklist.md) — Inspection checklist aligned to the `axis verify-visual` 12 dimensions.
 
 ## Loading Rules
@@ -61,10 +64,10 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 2. Read `design-intelligence.md` and `existing-project-awareness.md` before choosing a direction.
 3. Load exactly one design-language reference unless the product is deliberately hybrid.
 4. Load `typography.md`, `color-systems.md`, and `spacing-and-layout.md` for any non-trivial interface.
-5. Compose each route with `page-composition-recipes.md` and write real content per `content-and-microcopy.md`.
+5. Compose each route with `page-composition-recipes.md` (desktop and mobile together) and write real content per `content-and-microcopy.md`.
 6. Load category guidance from `product-ui-patterns.md` for the matching product type.
-7. Load `micro-interactions.md`, `responsive-design.md`, and `accessibility.md` for any interactive product.
-8. Run `visual-quality-checklist.md` after rendering and before claiming completion.
+7. Load `micro-interactions.md`, `responsive-design.md`, `accessibility.md`, and `interaction-and-accessibility.md` for any interactive product.
+8. Run `visual-verification.md` with the real app, then gate completion with `design-quality-checklist.md` and `visual-quality-checklist.md`.
 
 ## Validating This Library
 

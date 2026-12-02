@@ -12,6 +12,24 @@ Use with [product-ui-patterns.md](product-ui-patterns.md) for category intent an
 - **Responsive**: sidebar → drawer on mobile; keep current location visible.
 - **Avoid**: a shell so heavy it shrinks the content on every route.
 
+## Category → composition routing
+
+Choose the region map from the product's workflow, not from a default dashboard. Concrete
+starting points (refine per route):
+
+| Category | Primary composition | Supporting regions | Generic trap |
+| --- | --- | --- | --- |
+| Developer platform | Dense resource shell: overview → keys/usage/docs as a sub-workflow; keyboard/command palette | Monospace identifiers, copyable code, status/usage tables, quick-start rail | Marketing spacing, one hero chart, no code |
+| Operations dashboard | Status strip → primary signal (queue/incident/velocity) → detail table/board | Contextual filters, owned risks, activity ledger | Four equal stat cards + decorative chart |
+| Marketplace | Discovery: search + faceted filters + results grid; product detail as its own route | Seller/trust signals, comparison, saved items, cart | One card grid with no filtering or detail |
+| Creative application | Canvas/workspace dominant; tools adjacent; inspector secondary | Layers/objects, property panel, history/undo | Blocking modals over the work area |
+| Editorial website | Masthead → measured article column → figures → related; archive as list | Pull quotes, captions, reading progress | Full-width body text, identical cards |
+| Analytics product | Time/scope controls → key question chart → breakdowns/tables | Funnels/retention, segments, exports, annotations | Decorative charts with no question |
+
+Mobile changes the composition, not just the width: the primary composition becomes the
+first screen; supporting regions move below, into a sheet/drawer, or into a detail route.
+See [responsive-design.md](responsive-design.md).
+
 ## Dashboard / Command Center
 
 - **Regions**: header with time range/scope · a primary hero region answering the core question · a secondary band of supporting signals · a detail region (table/list) · optional activity.
@@ -85,4 +103,7 @@ Use with [product-ui-patterns.md](product-ui-patterns.md) for category intent an
 
 ## Composition Rule
 
-Every route gets its own region map from the recipes above (or a justified new one). If two unlike routes share an identical layout, you have a template problem — restructure one to fit its content.
+Every route gets its own region map from the recipes above (or a justified new one). If two
+unlike routes share an identical layout, you have a template problem — restructure one to
+fit its content. Define the mobile composition for each route at the same time as desktop;
+a route is not composed until both are decided.

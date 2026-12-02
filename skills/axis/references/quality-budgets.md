@@ -34,9 +34,11 @@ Treat breaches as defects to fix, not preferences.
 | Spacing base | single scale (4px or 8px) | token/margin audit |
 | Arbitrary one-off paddings | avoid; justify any | CSS review |
 | Primary action per screen | exactly 1 dominant | visual review |
-| Horizontal overflow | 0px at 1440 / 768 / 390 | `scrollWidth <= clientWidth` |
+| Horizontal overflow | 0px at 1440 / 768 / 390 / 320 | `scrollWidth <= clientWidth` |
 | Clipped controls | 0 | element metrics |
 | Repeated identical layouts | 0 across unlike routes | route comparison |
+| Mobile composition | re-decided per route (order, nav, tables, sheets) | 390/320 screenshots |
+| Touch targets | ≥ 44×44px | element metrics |
 
 ## Component Budget
 
