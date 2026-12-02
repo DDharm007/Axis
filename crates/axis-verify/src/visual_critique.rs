@@ -71,6 +71,24 @@ pub fn evaluate_12_dimension_critique(
         });
     };
 
+    if metrics.is_empty() {
+        let msg = browser_report
+            .defects
+            .first()
+            .map(|d| d.description.clone())
+            .unwrap_or_else(|| "Browser probe returned zero measured page metrics.".into());
+        push_finding(
+            VisualDimension::Completeness,
+            DefectSeverity::Critical,
+            "/",
+            "all",
+            "browser-probe",
+            msg,
+            "Resolve browser navigation/runtime blocker so every route captures full visual telemetry.".into(),
+        );
+        return findings;
+    }
+
     // 1. Information Architecture & Route Reachability
     for p in &browser_report.pages_checked {
         if !p.route_exists {

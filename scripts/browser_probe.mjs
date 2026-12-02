@@ -57,7 +57,23 @@ async function navigateToPageSpec(page, spec, baseUrl) {
   }
 
   // Always start navigation discovery from clean landing shell if mobile drawer closed or detail closed
-  const hasDrawerToggle = page.locator('button[aria-label*="menu" i], button[aria-label*="nav" i], button[aria-label*="sidebar" i]');
+  const drawerToggle = page.locator(
+    'button[aria-label*="open navigation" i], button[aria-label*="open menu" i], button[aria-label*="menu" i]:not([aria-label*="close" i])',
+  );
+  const ensureNavOpen = async () => {
+    const firstNav = page.locator('nav button, nav a, aside button, aside a').first();
+    if ((await firstNav.count()) > 0) {
+      const box = await firstNav.boundingBox();
+      const vpW = page.viewportSize()?.width ?? 1440;
+      if (!box || box.x + box.width <= 4 || box.x >= vpW - 4) {
+        if ((await drawerToggle.count()) > 0 && (await drawerToggle.first().isVisible())) {
+          await drawerToggle.first().click().catch(() => {});
+          await page.waitForTimeout(220);
+        }
+      }
+    }
+  };
+
   if (spec.route.includes(':id')) {
     const detailBtn = page.getByRole('button', { name: /Details|Detail|Open Project|View Project/i });
     if ((await detailBtn.count()) > 0 && (await detailBtn.first().isVisible())) {
@@ -65,7 +81,7 @@ async function navigateToPageSpec(page, spec, baseUrl) {
       await page.waitForTimeout(220);
       return true;
     }
-    // Try navigating to Projects first, then clicking first project card/button
+    await ensureNavOpen();
     const projNav = page.locator('nav button, nav a, aside button, aside a').filter({
       hasText: /Projects/i,
     });
@@ -90,14 +106,7 @@ async function navigateToPageSpec(page, spec, baseUrl) {
     spec.route.replace(/^\/+/, '').split('/')[0],
   ].filter(Boolean);
 
-  // Open mobile drawer if nav items aren't directly visible (e.g. tablet/mobile viewports)
-  if ((await hasDrawerToggle.count()) > 0 && (await hasDrawerToggle.first().isVisible())) {
-    const visibleNav = await page.locator('nav button, nav a, aside button, aside a').count();
-    if (visibleNav < 3) {
-      await hasDrawerToggle.first().click().catch(() => {});
-      await page.waitForTimeout(150);
-    }
-  }
+  await ensureNavOpen();
 
   for (const tok of tokens) {
     const navMatch = page.locator('nav button, nav a, aside button, aside a').filter({
@@ -105,7 +114,9 @@ async function navigateToPageSpec(page, spec, baseUrl) {
     });
     if ((await navMatch.count()) > 0) {
       const target = navMatch.first();
-      if (await target.isVisible()) {
+      const box = await target.boundingBox();
+      const vpW = page.viewportSize()?.width ?? 1440;
+      if (box && box.x + box.width > 4 && box.x < vpW - 4 && (await target.isVisible())) {
         await target.click();
         await page.waitForTimeout(220);
         return true;
