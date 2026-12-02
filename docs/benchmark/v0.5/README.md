@@ -96,9 +96,9 @@ Supported by this run:
 - **Touch targets.** Arm C reaches **0 undersized targets in all six apps**. Arms A and B leave
   2–83 per app. This is the clearest, most repeatable V0.5.0 difference: the AXIS checklist forces
   44×44 audits at every viewport.
-- **Contrast floors.** Arm C's lowest sampled contrast is `5.56` (TIDE); it is the best arm in
-  five of six apps and equal-best in none of them by accident — every app was re-captured after
-  the contrast floor failed at least once during the build.
+- **Contrast floors.** Arm C's lowest sampled contrast is `5.56` (TIDE) and it is the best arm
+  in all six apps — every app was re-captured after the contrast floor failed at least once
+  during the build.
 - **Typographic scale.** Arm C's H1/body ratio is `2.40–2.93`, above both A and B in four of six
   apps, and never below the 1.45× component-discipline budget.
 - **Functional contract.** All 18 builds pass 7/7; the contract was not weakened for any arm.

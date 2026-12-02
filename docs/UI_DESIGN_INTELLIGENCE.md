@@ -4,6 +4,18 @@ AXIS UI Design Intelligence is a progressive-disclosure reference layer inside t
 
 It is **not** a new app, a standalone UI builder, a design editor, a new framework, or an autonomous agent. It upgrades design guidance while preserving the AXIS runtime, requirement traceability, and host integrations.
 
+## Using It Without Rust
+
+The UI guidance does not require the Rust runtime. Point any web-capable coding agent at the repository and load the skill:
+
+```text
+Load the AXIS skill from https://github.com/DDharm007/Axis
+Start with skills/axis/SKILL.md, then load the reference files it points to.
+Use the skill in this project to build <what I want>.
+```
+
+`SKILL.md` documents a **skill-only mode**: when the `axis` CLI is unavailable, the agent keeps the requirement checklist, design brief, composition contract, four-viewport capture, screenshot inspection and final quality checklist, and explicitly does not claim CLI audit evidence. Install the runtime only when deterministic graph scheduling and anchored audits are wanted.
+
 V0.5.0 is the **final dedicated UI-mode release**. It closes the V0.4.0 gaps: per-viewport mobile/tablet composition, category-specific typography and composition, per-component state and mobile-variant contracts, one interaction/accessibility acceptance procedure, a portable browser-inspection protocol, a concise completion checklist, and a six-category three-arm benchmark.
 
 ## What It Does

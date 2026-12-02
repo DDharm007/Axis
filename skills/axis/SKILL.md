@@ -7,6 +7,17 @@ description: Graph-guided, requirement-traceable, visually verified coding-agent
 
 AXIS separates **host LLM reasoning and editing** from **deterministic runtime authority** (`axis` CLI + SQLite graph/architecture/evidence ledger). Never confuse file edits (`COMPLETED`) with fresh verified completion (`VERIFIED`), and never confuse initial compilation with visual quality.
 
+## Skill-Only Use (No Rust Runtime Required)
+
+AXIS also works as guidance alone. If the `axis` CLI is not installed, or the host cannot run it, do **not** stop and do **not** fabricate graph or audit state — switch to skill-only mode and apply the same discipline manually:
+
+1. Keep the user's prompt verbatim and a numbered `REQ-*` checklist in the project (a Markdown file is enough). Mark each item done only when it has fresh evidence.
+2. Follow the same sequence without the CLI: design brief → composition contract → implement → build/tests → capture at 1440/768/390/320 → inspect every screenshot → fix → re-capture.
+3. Apply the [final design quality checklist](references/design-quality-checklist.md) and the [visual verification protocol](references/visual-verification.md) exactly as written.
+4. State clearly what was verified by inspection and what remains unverified. Do not claim `axis audit` evidence that does not exist.
+
+The graph, task-brief and anchored-audit commands assume the CLI; in skill-only mode they are out of scope and must be described as such. If the runtime is added later, it can adopt the workspace and supply deterministic enforcement on top of the same work.
+
 ## Core V2.1 Execution Lifecycle
 
 ```text

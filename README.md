@@ -1,6 +1,18 @@
 # AXIS — Graph-Guided, Requirement-Traceable Coding-Agent Execution System
 
-**AXIS** (`v0.4.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)** — and ships a **UI Design Intelligence** skill layer for distinctive, product-specific interfaces, benchmarked against prompt-only and generic-looping baselines in [the V3 three-arm study](docs/benchmark/v3/README.md).
+**AXIS (`v0.5.0`)** is a skill that teaches your coding agent to build software the careful way: understand the request, keep every requirement visible, verify instead of assuming, and design interfaces that look deliberate. It is Markdown that your agent loads — not a program you have to install.
+
+**You do not need Rust, a compiler, or any build step to use it.** Copy this repository URL and paste this instruction into whichever coding agent you use (Antigravity, Cursor, Claude Code, Codex, Windsurf, Copilot, or similar):
+
+```text
+Load the AXIS skill from https://github.com/DDharm007/Axis
+Start with skills/axis/SKILL.md, then load the reference files it points to.
+Use the skill in this project to build <what I want>.
+```
+
+The agent reads `SKILL.md` and its references directly from the repository and applies them inside your project; nothing is installed on your machine. The skill includes a **skill-only mode** that skips the optional CLI graph steps while keeping the design brief, quality checklist and screenshot inspection. If your agent cannot browse the web, clone the repository (or copy the `skills/axis/` folder) and point the agent at that path instead of the URL.
+
+For teams that want deterministic enforcement on top of the guidance, the same repository ships an optional Rust runtime and CLI (`axis`) that turns requests and repository state into **five interconnected graph dimensions** with **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)**. The skill itself is benchmarked against prompt-only and generic-looping baselines in the [V0.5 six-category study](docs/benchmark/v0.5/README.md).
 
 ## Key Capabilities
 
@@ -13,13 +25,13 @@
   - Distinguishes safe quoted strings (`echo "a;b"`) from unquoted command separators/redirects/wrappers (`env`, `sudo`, `rm`, `cp ../outside`), enforces read-before-write on existing files, redacts secrets, scans untrusted text for prompt injections, and anchors hash-linked evidence outside the workspace (`~/.axis/anchors/`).
 - **Dynamic Graph Evolution & Recovery Intelligence**:
   - Blocks identical failed retries (`DuplicateRetryBlocked`) until a meaningful `RetryDelta` (diagnosis, context, strategy, parameters, dependencies, or conditions) is supplied.
-- **UI Design Intelligence Skill Layer (V0.3.0)**: Eight design-language references, product-first design selection, mandatory anti-generic rules, foundational type/color/space/component systems, and a rendered-result inspection checklist aligned to the 12 visual dimensions — guidance for the host agent inside the user's own project, not a standalone builder.
+- **UI Design Intelligence Skill Layer (V0.5.0)**: Eight design-language references, product-first design selection, mandatory anti-generic rules, foundational type/color/space/component systems, per-category composition recipes, a final eight-gate quality checklist, and a rendered-result inspection protocol — guidance for the host agent inside the user's own project, not a standalone builder.
 - **Cross-Host Adapters & Honest Capability Disclosure**:
   - Native stdin/stdout JSON hook support via `axis hook --host <antigravity|claude|codex|cursor>`, plus multi-agent bounded contracts (`axis delegate`) and Git worktree isolation (`axis worktree`).
 
-## UI Design Intelligence (V0.3.0)
+## UI Design Intelligence (V0.5.0)
 
-AXIS now carries a **progressive-disclosure UI Design Intelligence layer** inside the existing skill. When a supported coding agent builds a frontend, the skill guides it to understand the product, inspect the existing project, select or preserve a design language, build coherent type/color/space/component systems, and inspect the rendered result — so interfaces look deliberately designed rather than generically AI-generated.
+AXIS carries a **progressive-disclosure UI Design Intelligence layer** inside the skill. When a supported coding agent builds a frontend, the skill guides it to understand the product, inspect the existing project, write a design brief, choose a composition that fits the category, build coherent type/color/space/component systems, and inspect the rendered result at four viewports — so interfaces look deliberately designed rather than generically AI-generated.
 
 - **Design languages**: Skeuomorphism, Glassmorphism, Liquid Glass, Brutalism, Minimalism, Neo-Industrial, Swiss/Editorial, Retro-Futurism — each with its own reference (philosophy, typography, color, layout, surfaces, components, motion, responsive, accessibility, mistakes, checklist).
 - **Selection that respects the product**: explicit user styles are preserved, existing design systems are extended, and unspecified cases are inferred from product + audience — never one template for everything.
@@ -70,7 +82,7 @@ axis verify --repo . -- cargo test
 axis audit --repo .
 ```
 
-See [docs/QUICKSTART.md](docs/QUICKSTART.md), [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md), [docs/GRAPH_MODEL.md](docs/GRAPH_MODEL.md), and [docs/HOST_COMPATIBILITY.md](docs/HOST_COMPATIBILITY.md) for complete usage guides. For frontend work, start with [docs/UI_DESIGN_INTELLIGENCE.md](docs/UI_DESIGN_INTELLIGENCE.md) and the [skill reference index](skills/axis/references/README.md); V0.3.0 changes are summarized in the [release notes](docs/RELEASE_NOTES_V0_3_0.md).
+See [docs/QUICKSTART.md](docs/QUICKSTART.md), [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md), [docs/GRAPH_MODEL.md](docs/GRAPH_MODEL.md), and [docs/HOST_COMPATIBILITY.md](docs/HOST_COMPATIBILITY.md) for complete usage guides. For frontend work, start with [docs/UI_DESIGN_INTELLIGENCE.md](docs/UI_DESIGN_INTELLIGENCE.md) and the [skill reference index](skills/axis/references/README.md); the latest changes are summarized in the [V0.5.0 release notes](docs/RELEASE_NOTES_V0_5_0.md).
 
 ## Verification & Benchmark Summary (`v0.1.0`)
 
@@ -104,38 +116,6 @@ flowchart TD
     SCOPE --> FANOUT["NODE-PARALLEL-FANOUT (48 REQ-* tasks)"]
     FANOUT --> MERGE["NODE-MERGE-JOIN"] --> RETRY["NODE-RETRY-POLICY"] --> AUDIT["NODE-FINAL-AUDIT (passed=true, 48/48 verified)"]
 ```
-
-### Screenshots
-
-#### Dashboard (`1440x1000`)
-
-| Prompt-Only | AXIS |
-|---|---|
-| ![Prompt-only dashboard](docs/benchmark/screenshots/prompt-only/dashboard-desktop.png) | ![AXIS dashboard](docs/benchmark/screenshots/axis/dashboard-desktop.png) |
-
-#### Projects (`1440x1000`)
-
-| Prompt-Only | AXIS |
-|---|---|
-| ![Prompt-only projects](docs/benchmark/screenshots/prompt-only/projects-desktop.png) | ![AXIS projects](docs/benchmark/screenshots/axis/projects-desktop.png) |
-
-#### Tasks List & AXIS Kanban Board (`1440x1000`)
-
-| Prompt-Only (List Only) | AXIS (List + Kanban Board Toggle) |
-|---|---|
-| ![Prompt-only tasks](docs/benchmark/screenshots/prompt-only/tasks-desktop.png) | ![AXIS tasks board](docs/benchmark/screenshots/axis/tasks-board-desktop.png) |
-
-#### Task Dialog (`1440x1000`)
-
-| Prompt-Only | AXIS |
-|---|---|
-| ![Prompt-only task dialog](docs/benchmark/screenshots/prompt-only/task-dialog-desktop.png) | ![AXIS task dialog](docs/benchmark/screenshots/axis/task-dialog-desktop.png) |
-
-#### Mobile Dashboard (`390x844`)
-
-| Prompt-Only | AXIS |
-|---|---|
-| ![Prompt-only mobile](docs/benchmark/screenshots/prompt-only/dashboard-mobile.png) | ![AXIS mobile](docs/benchmark/screenshots/axis/dashboard-mobile.png) |
 
 ### Results
 
@@ -245,14 +225,6 @@ V3 tests whether the V0.3.0 UI Design Intelligence layer changes real output. Al
 | Console errors | 0 | 0 | **0** |
 | Functional checks (create/search/status/delete/persist) | 5/5 | 5/5 | **5/5** |
 
-| Arm A — one-pass | Arm B — looping | Arm C — looping + AXIS |
-| --- | --- | --- |
-| ![Arm A](docs/benchmark/v3/arm-a-normal/command-desktop.png) | ![Arm B](docs/benchmark/v3/arm-b-looping/command-desktop.png) | ![Arm C](docs/benchmark/v3/arm-c-axis/command-desktop.png) |
-
-| Arm A — mobile | Arm B — mobile | Arm C — mobile |
-| --- | --- | --- |
-| ![Arm A mobile](docs/benchmark/v3/arm-a-normal/command-mobile.png) | ![Arm B mobile](docs/benchmark/v3/arm-b-looping/command-mobile.png) | ![Arm C mobile](docs/benchmark/v3/arm-c-axis/command-mobile.png) |
-
 **Honest reading:** this is a single-agent *process* comparison; metrics are proxies. Arm C's measurable wins are typography diversity, chart-idiom breadth, information architecture (ranked risk register, portfolio health, derived due-week panels) and type-scale hierarchy. Screenshots, per-iteration evidence, raw metrics, and limitations: [docs/benchmark/v3/README.md](docs/benchmark/v3/README.md) · [methodology](benchmark/v3/methodology.md) · [Arm B log](benchmark/v3/arm-b-looping/iterations.md) · [Arm C log](benchmark/v3/arm-c-axis/iterations.md).
 
 # AXIS V0.5.0 — Final UI Design Skill Refinement
@@ -273,29 +245,30 @@ Root causes and the audit that motivated each change are in [docs/V0_5_ROOT_CAUS
 
 ## Six applications × three arms (measured, V0.5.0)
 
-Same six prompts, equalised conditions (plain HTML/CSS/JS, shared contract, 1440/768/390/320, real browser capture). Arm A = one pass; Arm B = up to three measured cycles without AXIS; Arm C = cycles + AXIS V0.5.0 with design brief, mobile-first composition and real inspection.
+Same six prompts, equalised conditions (plain HTML/CSS/JS, shared contract, 1440/768/390/320, real browser capture). The only variable is method:
 
-| App (category) | Overflow A/B/C (px) | Contrast A/B/C | Small targets A/B/C | H1/body A/B/C | Functional |
-| --- | --- | --- | --- | --- | --- |
-| Developer platform | 0/0/0 | 6.78/6.06/**7.22** | 10/2/**0** | 2.00/2.00/**2.40** | 7/7 all |
-| Operations dashboard | 0/0/0 | 5.09/4.91/**5.78** | 21/14/**0** | 2.14/2.14/**2.62** | 7/7 all |
-| Marketplace | 0/0/0 | 5.04/5.75/**5.85** | 16/9/**0** | 2.93/2.71/**2.93** | 7/7 all |
-| Creative app | 0/0/0 | 6.17/6.10/**7.07** | 83/81/**0** | 2.14/2.00/**2.90** | 7/7 all |
-| Editorial site | 0/0/0 | 6.57/5.37/**6.76** | 16/4/**0** | 3.11/2.93/2.80 | 7/7 all |
-| Analytics product | 0/0/0 | 4.74/4.69/**5.56** | 5/4/**0** | 2.14/2.00/**2.62** | 7/7 all |
+| Arm | Method |
+| --- | --- |
+| **A — one pass** | One build, no design references, no critique loop. |
+| **B — looping** | Render → generic self-measure → fix, up to three cycles, without AXIS. |
+| **C — looping + AXIS V0.5.0** | Arm B's loop plus the design brief, category composition recipes, final quality checklist and inspected captures. |
 
-Arm C's clearest, repeatable wins are **zero undersized touch targets in all six apps** (vs 2–83 for A/B), **the best contrast floor in five of six apps**, and **a larger type-scale ratio in four of six**. Overflow is saturated at 0 for every arm because each build was measured and corrected within its loop — it no longer separates methods, it only separates measured builds from unmeasured ones.
+| App (category) | Contrast A/B/C | Small targets A/B/C | H1/body A/B/C | Fonts A/B/C | Max SVG A/B/C | Functional |
+| --- | --- | --- | --- | --- | --- | --- |
+| Developer platform | 6.78/6.06/**7.22** | 10/2/**0** | 2.00/2.00/**2.40** | 1/1/**2** | 1/1/**2** | 7/7 all |
+| Operations dashboard | 5.09/4.91/**5.78** | 21/14/**0** | 2.14/2.14/**2.62** | 1/1/**2** | 1/1/0 | 7/7 all |
+| Marketplace | 5.04/5.75/**5.85** | 16/9/**0** | 2.93/2.71/**2.93** | 2/2/2 | 0/0/0 | 7/7 all |
+| Creative app | 6.17/6.10/**7.07** | 83/81/**0** | 2.14/2.00/**2.90** | 2/1/**2** | 0/0/0 | 7/7 all |
+| Editorial site | 6.57/5.37/**6.76** | 16/4/**0** | **3.11**/2.93/2.80 | 2/1/1 | 1/**6**/0 | 7/7 all |
+| Analytics product | 4.74/4.69/**5.56** | 5/4/**0** | 2.14/2.00/**2.62** | 1/1/**2** | 1/1/0 | 7/7 all |
 
-## Evidence — Arm C, genuine captures
+**Arm A vs B vs C, honestly.** A and B are real baselines, not strawmen: both finished at 0 px overflow and 7/7 functional checks, and B genuinely improved on A in marketplace contrast (5.04 → 5.75), editorial SVG variety (1 → 6) and touch targets in all six apps. What neither A nor B achieved was a single undersized target (A leaves 2–83, B leaves 2–81) or Arm C's contrast floor, which is the best of the three arms in all six apps. C's type scale is larger than both baselines in four of six apps (equal in marketplace, intentionally smaller in editorial). The honest summary is not "AXIS makes it work" — the baselines work — but "AXIS makes small screens, target size and type hierarchy hold up repeatably."
 
-| App | Desktop | Mobile |
-| --- | --- | --- |
-| Developer platform | ![RELAY desktop](docs/benchmark/v0.5/screenshots/developer-platform/arm-c/overview-desktop.png) | ![RELAY mobile](docs/benchmark/v0.5/screenshots/developer-platform/arm-c/overview-mobile.png) |
-| Operations dashboard | ![HARBOR desktop](docs/benchmark/v0.5/screenshots/operations-dashboard/arm-c/queues-desktop.png) | ![HARBOR mobile](docs/benchmark/v0.5/screenshots/operations-dashboard/arm-c/queues-mobile.png) |
-| Marketplace | ![DEPOT desktop](docs/benchmark/v0.5/screenshots/marketplace/arm-c/browse-desktop.png) | ![DEPOT mobile](docs/benchmark/v0.5/screenshots/marketplace/arm-c/browse-mobile.png) |
-| Creative app | ![NOCTURNE desktop](docs/benchmark/v0.5/screenshots/creative-app/arm-c/board-desktop.png) | ![NOCTURNE mobile](docs/benchmark/v0.5/screenshots/creative-app/arm-c/sequence-mobile.png) |
-| Editorial site | ![BROADSIDE desktop](docs/benchmark/v0.5/screenshots/editorial-site/arm-c/front-desktop.png) | ![BROADSIDE mobile](docs/benchmark/v0.5/screenshots/editorial-site/arm-c/front-mobile.png) |
-| Analytics product | ![TIDE desktop](docs/benchmark/v0.5/screenshots/analytics-product/arm-c/overview-desktop.png) | ![TIDE mobile](docs/benchmark/v0.5/screenshots/analytics-product/arm-c/retention-mobile.png) |
+Overflow is saturated at 0 for all 18 builds because every arm was measured and corrected within its loop; it no longer separates methods, only measured builds from unmeasured ones.
+
+## Evidence
+
+The screenshots and `metrics.json` for every app, arm and viewport are committed under `docs/benchmark/v0.5/screenshots/<app>/arm-{a,b,c}/`. Representative Arm C captures (text links, not embeds): [developer desktop](docs/benchmark/v0.5/screenshots/developer-platform/arm-c/overview-desktop.png) · [developer mobile](docs/benchmark/v0.5/screenshots/developer-platform/arm-c/overview-mobile.png) · [operations desktop](docs/benchmark/v0.5/screenshots/operations-dashboard/arm-c/queues-desktop.png) · [operations mobile](docs/benchmark/v0.5/screenshots/operations-dashboard/arm-c/queues-mobile.png) · [marketplace desktop](docs/benchmark/v0.5/screenshots/marketplace/arm-c/browse-desktop.png) · [marketplace mobile](docs/benchmark/v0.5/screenshots/marketplace/arm-c/browse-mobile.png) · [creative desktop](docs/benchmark/v0.5/screenshots/creative-app/arm-c/board-desktop.png) · [creative mobile](docs/benchmark/v0.5/screenshots/creative-app/arm-c/sequence-mobile.png) · [editorial desktop](docs/benchmark/v0.5/screenshots/editorial-site/arm-c/front-desktop.png) · [editorial mobile](docs/benchmark/v0.5/screenshots/editorial-site/arm-c/front-mobile.png) · [analytics desktop](docs/benchmark/v0.5/screenshots/analytics-product/arm-c/overview-desktop.png) · [analytics mobile](docs/benchmark/v0.5/screenshots/analytics-product/arm-c/retention-mobile.png).
 
 Each app carries a `DESIGN-BRIEF.md`, a build/inspection log (`iterations.md` with measured cycles and honest weaknesses), and `metrics.json` per arm under `docs/benchmark/v0.5/screenshots/`.
 

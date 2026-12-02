@@ -50,7 +50,7 @@ Equalised conditions: plain HTML/CSS/JS, shared test contract, four viewports
 Overflow is 0 px for all arms in all apps and all viewports, and functional checks are 7/7
 everywhere — those metrics no longer separate methods and are reported as saturated, not as
 wins. Arm C's repeatable advantages are zero undersized targets (all six), the best contrast
-floor (five of six), and a larger type-scale ratio (four of six).
+floor (all six), and a larger type-scale ratio (four of six).
 
 Full method, per-app tables, definitions, supported/unsupported claims and limitations:
 [`docs/benchmark/v0.5/README.md`](benchmark/v0.5/README.md).
