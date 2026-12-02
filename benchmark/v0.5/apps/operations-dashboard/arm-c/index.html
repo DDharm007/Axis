@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARBOR / control</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231b241d'/%3E%3Crect x='3' y='8' width='10' height='2' fill='%23d97706'/%3E%3Crect x='3' y='3' width='2' height='8' fill='%23d97706'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#appMain">Skip to content</a>
+<header class="hdr">
+  <a class="brand" href="#/queues" aria-label="Harbor control home">
+    <span class="mark" aria-hidden="true"><i></i><i></i></span>
+    <span class="word">HARBOR</span><span class="sub">/ control</span>
+  </a>
+  <div class="searchbox">
+    <label class="sr" for="globalSearch">Search tickets, zones, owners</label>
+    <input id="globalSearch" type="search" placeholder="Search tickets, zones, owners" autocomplete="off">
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a href="#/queues" data-nav>Queues</a>
+    <a href="#/incidents" data-nav>Incidents</a>
+    <a href="#/shifts" data-nav>Shifts</a>
+  </nav>
+  <button id="navToggle" class="burger" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div id="navDrawer" class="drawer" aria-label="Menu">
+  <a href="#/queues" data-nav>Queues</a>
+  <a href="#/incidents" data-nav>Incidents</a>
+  <a href="#/shifts" data-nav>Shifts</a>
+  <div class="drawer-foot">Gate 3 restricted · shift B · 17:12 UTC</div>
+</div>
+
+<main id="appMain" tabindex="-1"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+
+<div id="appDialog" class="dialog" hidden>
+  <form id="appForm" class="sheet" aria-labelledby="dlgTitle">
+    <p class="d-eyebrow">Dispatch / new ticket</p>
+    <h2 id="dlgTitle">Raise a ticket</h2>
+    <p class="d-note">Tickets post to the live queue and page the zone owner.</p>
+    <label for="ticketTitle">Subject</label>
+    <input id="ticketTitle" name="title" required minlength="3" autocomplete="off" placeholder="e.g. Reefer plug out — Bay 4">
+    <div class="d-row">
+      <div><label for="ticketZone">Zone</label>
+        <select id="ticketZone"><option>Quay A</option><option>Quay B</option><option>Gate 3</option><option>Rail yard</option></select></div>
+      <div><label for="ticketPriority">Priority</label>
+        <select id="ticketPriority"><option>P1</option><option>P2</option><option selected>P3</option></select></div>
+    </div>
+    <div class="d-actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn solid">Post ticket</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

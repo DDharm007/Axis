@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BROADSIDE — the waterfront journal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f4efe4'/%3E%3Crect x='2' y='4' width='12' height='2' fill='%23191813'/%3E%3Crect x='2' y='9' width='8' height='1' fill='%23a4161a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#appMain">Skip to content</a>
+<header class="hdr">
+  <a class="brand" href="#/front" aria-label="Broadside front page"><span class="word">BROADSIDE</span><span class="strap">the waterfront journal</span></a>
+  <div class="search"><label class="sr" for="globalSearch">Search stories, letters, places</label>
+    <input id="globalSearch" type="search" placeholder="Search stories, letters, places" autocomplete="off"></div>
+  <nav class="nav" aria-label="Primary">
+    <a href="#/front" data-nav>Front</a>
+    <a href="#/essay" data-nav>Essay</a>
+    <a href="#/letters" data-nav>Letters</a>
+  </nav>
+  <button id="navToggle" class="burger" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+<div id="navDrawer" class="drawer" aria-label="Menu">
+  <a href="#/front" data-nav>Front</a>
+  <a href="#/essay" data-nav>Essay</a>
+  <a href="#/letters" data-nav>Letters</a>
+  <div class="drawer-foot">Issue 214 · winter · printed on Fridays</div>
+</div>
+
+<main id="appMain" tabindex="-1"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+
+<div id="appDialog" class="dialog" hidden>
+  <form id="appForm" class="sheet" aria-labelledby="dlgTitle">
+    <p class="d-eyebrow">Letters / public post</p>
+    <h2 id="dlgTitle">Write to the editor</h2>
+    <p class="d-note">Letters run edited for length. Include your place — the dateline matters.</p>
+    <label for="letterTitle">Subject</label>
+    <input id="letterTitle" name="title" required minlength="3" autocomplete="off" placeholder="e.g. On the cranes at dawn">
+    <div class="d-row">
+      <div><label for="letterName">Name</label><input id="letterName" autocomplete="off" placeholder="A. Reader"></div>
+      <div><label for="letterPlace">Place</label><input id="letterPlace" autocomplete="off" placeholder="Portland"></div>
+    </div>
+    <label for="letterBody">Letter</label>
+    <textarea id="letterBody" rows="3" placeholder="Your letter…"></textarea>
+    <div class="d-actions"><button type="button" id="cancelDialog" class="btn">Cancel</button><button type="submit" class="btn solid">Post letter</button></div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

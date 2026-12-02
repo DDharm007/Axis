@@ -1,0 +1,255 @@
+{
+  "app": "creative-app",
+  "arm": "arm-c",
+  "baseUrl": "http://127.0.0.1:62043",
+  "generatedAt": "2026-12-02T08:45:09.713Z",
+  "routes": [
+    "board",
+    "sequence",
+    "studio"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "board": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.9,
+        "svgCount": 0,
+        "interactiveCount": 12,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.07,
+        "contrastChecked": 93,
+        "h1Text": "Frames for “Night Ferry”",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 802,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.9,
+        "svgCount": 0,
+        "interactiveCount": 10,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.07,
+        "contrastChecked": 90,
+        "h1Text": "Frames for “Night Ferry”",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 802,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.34,
+        "svgCount": 0,
+        "interactiveCount": 10,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.07,
+        "contrastChecked": 89,
+        "h1Text": "Frames for “Night Ferry”",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 802,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.34,
+        "svgCount": 0,
+        "interactiveCount": 10,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.07,
+        "contrastChecked": 89,
+        "h1Text": "Frames for “Night Ferry”",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 802,
+        "searchTruncated": false
+      }
+    },
+    "sequence": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.9,
+        "svgCount": 0,
+        "interactiveCount": 23,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.23,
+        "contrastChecked": 73,
+        "h1Text": "The cut, in order",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 587,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.9,
+        "svgCount": 0,
+        "interactiveCount": 21,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.23,
+        "contrastChecked": 70,
+        "h1Text": "The cut, in order",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 587,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.34,
+        "svgCount": 0,
+        "interactiveCount": 21,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.23,
+        "contrastChecked": 72,
+        "h1Text": "The cut, in order",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 563,
+        "searchTruncated": false
+      }
+    },
+    "studio": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.9,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.23,
+        "contrastChecked": 58,
+        "h1Text": "Studio bench",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 597,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.9,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.23,
+        "contrastChecked": 55,
+        "h1Text": "Studio bench",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 597,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.34,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.23,
+        "contrastChecked": 54,
+        "h1Text": "Studio bench",
+        "docTitle": "NOCTURNE — sequence studio",
+        "mainText": 597,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 6,
+    "search": {
+      "before": 8,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Ferry"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 7.07,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.9,
+    "fontFamilies": [
+      "Segoe UI",
+      "Georgia"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 0,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTURNE — sequence studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171117'/%3E%3Crect x='3' y='3' width='4' height='10' fill='%23ff7a55'/%3E%3Crect x='9' y='3' width='2' height='10' fill='%23f3ebe4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#appMain">Skip to content</a>
+<header class="hdr">
+  <a class="brand" href="#/board" aria-label="Nocturne home"><span class="cue" aria-hidden="true"></span><span class="word">NOCTURNE</span><span class="strap">sequence studio</span></a>
+  <div class="search"><label class="sr" for="globalSearch">Search frames, scenes, notes</label>
+    <input id="globalSearch" type="search" placeholder="Search frames, scenes, notes" autocomplete="off"></div>
+  <nav class="nav" aria-label="Primary">
+    <a href="#/board" data-nav>Board</a>
+    <a href="#/sequence" data-nav>Sequence</a>
+    <a href="#/studio" data-nav>Studio</a>
+  </nav>
+  <button id="navToggle" class="burger" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+<div id="navDrawer" class="drawer" aria-label="Menu">
+  <a href="#/board" data-nav>Board</a>
+  <a href="#/sequence" data-nav>Sequence</a>
+  <a href="#/studio" data-nav>Studio</a>
+  <div class="drawer-foot">reel 02 · “Night Ferry” · 12 fps</div>
+</div>
+
+<main id="appMain" tabindex="-1"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+
+<div id="appDialog" class="dialog" hidden>
+  <form id="appForm" class="sheet" aria-labelledby="dlgTitle">
+    <p class="d-eyebrow">Board / new frame</p>
+    <h2 id="dlgTitle">Add a frame</h2>
+    <p class="d-note">Frames join the board and land at the end of the current sequence.</p>
+    <label for="frameTitle">Frame title</label>
+    <input id="frameTitle" name="title" required minlength="3" autocomplete="off" placeholder="e.g. Ferry horn, distance">
+    <div class="d-row">
+      <div><label for="frameScene">Scene</label>
+        <select id="frameScene"><option>Harbour</option><option>Deck</option><option>Cabin</option><option>Shore</option></select></div>
+      <div><label for="frameDur">Duration</label>
+        <select id="frameDur"><option>0:06</option><option selected>0:09</option><option>0:12</option><option>0:18</option></select></div>
+    </div>
+    <div class="d-actions"><button type="button" id="cancelDialog" class="btn">Cancel</button><button type="submit" class="btn solid">Add to board</button></div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

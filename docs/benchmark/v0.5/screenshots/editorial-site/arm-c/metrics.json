@@ -1,0 +1,244 @@
+{
+  "app": "editorial-site",
+  "arm": "arm-c",
+  "baseUrl": "http://127.0.0.1:53285",
+  "generatedAt": "2026-12-02T08:47:50.225Z",
+  "routes": [
+    "front",
+    "essay",
+    "letters"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "front": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 61,
+        "h1Text": "The last shift before the cranes go quiet",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 2280,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 58,
+        "h1Text": "The last shift before the cranes go quiet",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 2280,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.11,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 57,
+        "h1Text": "The last shift before the cranes go quiet",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 2280,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.11,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 57,
+        "h1Text": "The last shift before the cranes go quiet",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 2280,
+        "searchTruncated": false
+      }
+    },
+    "essay": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.2,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 33,
+        "h1Text": "A clock ruled by hand",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 1412,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.2,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 30,
+        "h1Text": "A clock ruled by hand",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 1412,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 1.78,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 29,
+        "h1Text": "A clock ruled by hand",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 1412,
+        "searchTruncated": false
+      }
+    },
+    "letters": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.2,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 44,
+        "h1Text": "Letters to the editor",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 1218,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.2,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 41,
+        "h1Text": "Letters to the editor",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 1218,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 1.78,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.76,
+        "contrastChecked": 40,
+        "h1Text": "Letters to the editor",
+        "docTitle": "BROADSIDE — the waterfront journal",
+        "mainText": 1218,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 6,
+    "search": {
+      "before": 7,
+      "afterNoise": 3,
+      "afterTerm": 5,
+      "term": "harbour"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 6.76,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.8,
+    "fontFamilies": [
+      "Georgia"
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 0,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

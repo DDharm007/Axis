@@ -1,0 +1,255 @@
+{
+  "app": "developer-platform",
+  "arm": "arm-c",
+  "baseUrl": "http://127.0.0.1:51471",
+  "generatedAt": "2026-12-02T08:34:02.769Z",
+  "routes": [
+    "overview",
+    "keys",
+    "usage"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "overview": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 2,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.22,
+        "contrastChecked": 128,
+        "h1Text": "Gateway health",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 1083,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 2,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.22,
+        "contrastChecked": 117,
+        "h1Text": "Gateway health",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 1121,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 2,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.22,
+        "contrastChecked": 117,
+        "h1Text": "Gateway health",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 1121,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 2,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.22,
+        "contrastChecked": 117,
+        "h1Text": "Gateway health",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 1121,
+        "searchTruncated": false
+      }
+    },
+    "keys": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 13,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.9,
+        "contrastChecked": 62,
+        "h1Text": "API keys",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 501,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 11,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.9,
+        "contrastChecked": 59,
+        "h1Text": "API keys",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 501,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 11,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.9,
+        "contrastChecked": 59,
+        "h1Text": "API keys",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 501,
+        "searchTruncated": false
+      }
+    },
+    "usage": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.88,
+        "contrastChecked": 86,
+        "h1Text": "Usage signal",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 623,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.88,
+        "contrastChecked": 83,
+        "h1Text": "Usage signal",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 623,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Bahnschrift"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 7.88,
+        "contrastChecked": 83,
+        "h1Text": "Usage signal",
+        "docTitle": "RELAY — API gateway",
+        "mainText": 623,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 12,
+      "afterNoise": 0,
+      "afterTerm": 2,
+      "term": "chat-gateway"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 7.22,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.4,
+    "fontFamilies": [
+      "Segoe UI",
+      "Bahnschrift"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 2,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 0,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

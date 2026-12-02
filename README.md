@@ -255,6 +255,59 @@ V3 tests whether the V0.3.0 UI Design Intelligence layer changes real output. Al
 
 **Honest reading:** this is a single-agent *process* comparison; metrics are proxies. Arm C's measurable wins are typography diversity, chart-idiom breadth, information architecture (ranked risk register, portfolio health, derived due-week panels) and type-scale hierarchy. Screenshots, per-iteration evidence, raw metrics, and limitations: [docs/benchmark/v3/README.md](docs/benchmark/v3/README.md) · [methodology](benchmark/v3/methodology.md) · [Arm B log](benchmark/v3/arm-b-looping/iterations.md) · [Arm C log](benchmark/v3/arm-c-axis/iterations.md).
 
+# AXIS V0.5.0 — Final UI Design Skill Refinement
+
+V0.5.0 completes the UI Design Intelligence mode. The skill was refined, not replaced: `SKILL.md` and its references now enforce **per-category composition**, **designed mobile/tablet layouts**, **a final design-quality checklist**, and a **browser-verified refinement loop** — with the completion rule that a screenshot that was captured is not a screenshot that was inspected.
+
+## What changed in the skill
+
+- **Final Design Quality Checklist** (`references/design-quality-checklist.md`): eight gates — DESIGN, TYPOGRAPHY, LAYOUT, COMPONENTS, RESPONSIVENESS, FUNCTIONALITY, ACCESSIBILITY, FINAL QUALITY — applied before any UI task is called done.
+- **Page composition recipes** (`references/page-composition-recipes.md`): a composition contract per product category, so dashboards stop defaulting to sidebar + four stat cards and marketing/marketplace/editorial pages get their own spine.
+- **Design brief template** (`references/design-brief-template.md`): product understanding → design spine → foundations → composition contract → components → interaction/a11y → verification plan, written before code.
+- **Quality budgets** (`references/quality-budgets.md`): target sizes (44×44), contrast floors, type-scale ratio, font/chart budgets, and the 320 px narrow viewport as a first-class check.
+- **Interaction & accessibility + content/microcopy references**: states, focus traps, Escape/restore-focus, reduced motion, empty/loading/error, and copy that belongs to the product.
+- **Visual verification protocol**: multi-route capture at 1440/768/390 + 320, genuine inspection of every shot, corrective edits, and re-capture.
+- **Final UI mode policy**: the UI mode is complete; subsequent work is maintenance and evidence, not a redesign of the Rust runtime.
+
+Root causes and the audit that motivated each change are in [docs/V0_5_ROOT_CAUSE_REPORT.md](docs/V0_5_ROOT_CAUSE_REPORT.md).
+
+## Six applications × three arms (measured, V0.5.0)
+
+Same six prompts, equalised conditions (plain HTML/CSS/JS, shared contract, 1440/768/390/320, real browser capture). Arm A = one pass; Arm B = up to three measured cycles without AXIS; Arm C = cycles + AXIS V0.5.0 with design brief, mobile-first composition and real inspection.
+
+| App (category) | Overflow A/B/C (px) | Contrast A/B/C | Small targets A/B/C | H1/body A/B/C | Functional |
+| --- | --- | --- | --- | --- | --- |
+| Developer platform | 0/0/0 | 6.78/6.06/**7.22** | 10/2/**0** | 2.00/2.00/**2.40** | 7/7 all |
+| Operations dashboard | 0/0/0 | 5.09/4.91/**5.78** | 21/14/**0** | 2.14/2.14/**2.62** | 7/7 all |
+| Marketplace | 0/0/0 | 5.04/5.75/**5.85** | 16/9/**0** | 2.93/2.71/**2.93** | 7/7 all |
+| Creative app | 0/0/0 | 6.17/6.10/**7.07** | 83/81/**0** | 2.14/2.00/**2.90** | 7/7 all |
+| Editorial site | 0/0/0 | 6.57/5.37/**6.76** | 16/4/**0** | 3.11/2.93/2.80 | 7/7 all |
+| Analytics product | 0/0/0 | 4.74/4.69/**5.56** | 5/4/**0** | 2.14/2.00/**2.62** | 7/7 all |
+
+Arm C's clearest, repeatable wins are **zero undersized touch targets in all six apps** (vs 2–83 for A/B), **the best contrast floor in five of six apps**, and **a larger type-scale ratio in four of six**. Overflow is saturated at 0 for every arm because each build was measured and corrected within its loop — it no longer separates methods, it only separates measured builds from unmeasured ones.
+
+## Evidence — Arm C, genuine captures
+
+| App | Desktop | Mobile |
+| --- | --- | --- |
+| Developer platform | ![RELAY desktop](docs/benchmark/v0.5/screenshots/developer-platform/arm-c/overview-desktop.png) | ![RELAY mobile](docs/benchmark/v0.5/screenshots/developer-platform/arm-c/overview-mobile.png) |
+| Operations dashboard | ![HARBOR desktop](docs/benchmark/v0.5/screenshots/operations-dashboard/arm-c/queues-desktop.png) | ![HARBOR mobile](docs/benchmark/v0.5/screenshots/operations-dashboard/arm-c/queues-mobile.png) |
+| Marketplace | ![DEPOT desktop](docs/benchmark/v0.5/screenshots/marketplace/arm-c/browse-desktop.png) | ![DEPOT mobile](docs/benchmark/v0.5/screenshots/marketplace/arm-c/browse-mobile.png) |
+| Creative app | ![NOCTURNE desktop](docs/benchmark/v0.5/screenshots/creative-app/arm-c/board-desktop.png) | ![NOCTURNE mobile](docs/benchmark/v0.5/screenshots/creative-app/arm-c/sequence-mobile.png) |
+| Editorial site | ![BROADSIDE desktop](docs/benchmark/v0.5/screenshots/editorial-site/arm-c/front-desktop.png) | ![BROADSIDE mobile](docs/benchmark/v0.5/screenshots/editorial-site/arm-c/front-mobile.png) |
+| Analytics product | ![TIDE desktop](docs/benchmark/v0.5/screenshots/analytics-product/arm-c/overview-desktop.png) | ![TIDE mobile](docs/benchmark/v0.5/screenshots/analytics-product/arm-c/retention-mobile.png) |
+
+Each app carries a `DESIGN-BRIEF.md`, a build/inspection log (`iterations.md` with measured cycles and honest weaknesses), and `metrics.json` per arm under `docs/benchmark/v0.5/screenshots/`.
+
+## Lessons
+
+1. **A brief before code changes the output.** Writing the product understanding, spine and composition contract first eliminated "generic purple dashboard" drift without adding decoration.
+2. **Mobile composition is a design decision, not a CSS media query.** Arm C apps render different structures on mobile (drawer nav, bottom-sheet dialogs, ticket stubs instead of tables, 2-col catalogues) rather than shrinking the desktop layout.
+3. **Inspection must be real.** Recapturing after edits caught defects that the first screenshots already contained: 43.2 px chips, inherited field colours at 1.08:1, a heat table forcing 188 px of page overflow, and dates wrapping into two lines.
+4. **Metrics saturate — keep the honest ones.** Overflow hit 0 everywhere; touch targets and contrast floors remained discriminating and were the differences the checklist actually produced.
+
+**Honest reading:** this is a single-agent process comparison with proxy metrics; aesthetics are judged from screenshots, not by users. Full method, per-app tables, definitions and limitations: [docs/benchmark/v0.5/README.md](docs/benchmark/v0.5/README.md) · [methodology](benchmark/v0.5/methodology.md) · [root-cause report](docs/V0_5_ROOT_CAUSE_REPORT.md).
+
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Dharm Patel.

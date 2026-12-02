@@ -1,0 +1,252 @@
+{
+  "app": "operations-dashboard",
+  "arm": "arm-c",
+  "baseUrl": "http://127.0.0.1:59353",
+  "generatedAt": "2026-12-02T08:37:59.228Z",
+  "routes": [
+    "queues",
+    "incidents",
+    "shifts"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "queues": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.62,
+        "svgCount": 0,
+        "interactiveCount": 11,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.78,
+        "contrastChecked": 144,
+        "h1Text": "Dispatch queue",
+        "docTitle": "HARBOR / control",
+        "mainText": 1137,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.62,
+        "svgCount": 0,
+        "interactiveCount": 9,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.78,
+        "contrastChecked": 141,
+        "h1Text": "Dispatch queue",
+        "docTitle": "HARBOR / control",
+        "mainText": 1137,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 9,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.78,
+        "contrastChecked": 130,
+        "h1Text": "Dispatch queue",
+        "docTitle": "HARBOR / control",
+        "mainText": 1056,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 9,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.78,
+        "contrastChecked": 130,
+        "h1Text": "Dispatch queue",
+        "docTitle": "HARBOR / control",
+        "mainText": 1056,
+        "searchTruncated": false
+      }
+    },
+    "incidents": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.62,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.25,
+        "contrastChecked": 75,
+        "h1Text": "Live incidents",
+        "docTitle": "HARBOR / control",
+        "mainText": 1162,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.62,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.25,
+        "contrastChecked": 72,
+        "h1Text": "Live incidents",
+        "docTitle": "HARBOR / control",
+        "mainText": 1162,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Consolas"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.25,
+        "contrastChecked": 72,
+        "h1Text": "Live incidents",
+        "docTitle": "HARBOR / control",
+        "mainText": 1162,
+        "searchTruncated": false
+      }
+    },
+    "shifts": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.62,
+        "svgCount": 0,
+        "interactiveCount": 7,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.33,
+        "contrastChecked": 71,
+        "h1Text": "Shift handover",
+        "docTitle": "HARBOR / control",
+        "mainText": 824,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.62,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.33,
+        "contrastChecked": 68,
+        "h1Text": "Shift handover",
+        "docTitle": "HARBOR / control",
+        "mainText": 824,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 0,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.33,
+        "contrastChecked": 68,
+        "h1Text": "Shift handover",
+        "docTitle": "HARBOR / control",
+        "mainText": 824,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 6,
+    "search": {
+      "before": 14,
+      "afterNoise": 0,
+      "afterTerm": 2,
+      "term": "HZ-1042"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 5.78,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.62,
+    "fontFamilies": [
+      "Segoe UI",
+      "Consolas"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 0,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

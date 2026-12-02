@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAY — API gateway</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230c1116'/><rect x='2' y='2' width='12' height='12' fill='none' stroke='%23c4f24e'/><rect x='6' y='6' width='4' height='4' fill='%23c4f24e'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#appMain">Skip to content</a>
+<header class="hdr">
+  <a class="brand" href="#/overview"><span class="glyph" aria-hidden="true"></span>RELAY<span class="rev">/edge</span></a>
+  <div class="search"><label class="sr" for="globalSearch">Search services</label><input id="globalSearch" type="search" placeholder="Query services, regions, owners" autocomplete="off"></div>
+  <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  <nav id="navDrawer" class="nav" aria-label="Primary">
+    <a href="#/overview" data-nav>Overview</a>
+    <a href="#/keys" data-nav>API keys</a>
+    <a href="#/usage" data-nav>Usage</a>
+  </nav>
+</header>
+<main id="appMain" class="main"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm" class="sheet">
+    <span class="sheet-code">POST /keys</span>
+    <h2 id="dlgTitle">Create API key</h2>
+    <p class="hint">The secret is shown once. Only the prefix is stored.</p>
+    <label for="keyName">Key name</label>
+    <input id="keyName" name="title" required minlength="3" placeholder="billing-worker" autocomplete="off">
+    <label for="keyScopes">Scopes</label>
+    <select id="keyScopes"><option>read</option><option>read, write</option><option>admin</option></select>
+    <div class="sheet-actions">
+      <button type="button" id="cancelDialog" class="btn ghost">Cancel</button>
+      <button type="submit" class="btn lime">Create key</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
