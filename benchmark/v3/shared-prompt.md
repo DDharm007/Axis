@@ -1,0 +1,7 @@
+# V3 Shared Prompt (identical for all three arms)
+
+Build **ATLAS**, a polished, advanced engineering operations command center for software teams, as a responsive web application using plain HTML, CSS, and JavaScript (no build step, no framework). It should feel like a real commercial product rather than a basic dashboard or CRUD demo. Provide four connected views — a **Command Center** overview, **Projects**, **Tasks** (with a Kanban board), and **Team** workload — connected by clear navigation.
+
+Include meaningful engineering analytics built on real, interconnected seed data (projects own tasks, tasks are assigned to real-looking teammates) with accurate computed metrics, and persist application state across reloads using localStorage. Users must be able to create, edit, delete, search, filter, and change the status or priority of tasks and projects, and manage team assignment, with proper form validation, useful empty/loading/error states, and accessible interactions.
+
+All four views must be genuinely complete and functional at desktop, tablet, and mobile widths. Create a cohesive and distinctive visual identity with professional typography, excellent spacing, sophisticated data visualization (real charts, not decoration), thoughtful information architecture, and carefully designed responsive behavior. Every important control must actually work, and the application must run reliably with zero console errors and no horizontal overflow at 1440px, 768px, or 390px.

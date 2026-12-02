@@ -1,0 +1,182 @@
+{
+  "arm": "arm-a-normal",
+  "baseUrl": "http://127.0.0.1:7801",
+  "generatedAt": "2026-12-02T07:05:30.757Z",
+  "routes": {
+    "command": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 1,
+        "interactive": 16,
+        "lowContrast": 4,
+        "minContrast": 2.62,
+        "contrastChecked": 65
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 1,
+        "interactive": 16,
+        "lowContrast": 4,
+        "minContrast": 2.62,
+        "contrastChecked": 65
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 1,
+        "interactive": 16,
+        "lowContrast": 4,
+        "minContrast": 2.62,
+        "contrastChecked": 64
+      }
+    },
+    "projects": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 16,
+        "lowContrast": 0,
+        "minContrast": 4.52,
+        "contrastChecked": 26
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 16,
+        "lowContrast": 0,
+        "minContrast": 4.52,
+        "contrastChecked": 26
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 16,
+        "lowContrast": 0,
+        "minContrast": 4.52,
+        "contrastChecked": 25
+      }
+    },
+    "tasks": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 34,
+        "lowContrast": 0,
+        "minContrast": 4.51,
+        "contrastChecked": 126
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 34,
+        "lowContrast": 0,
+        "minContrast": 4.51,
+        "contrastChecked": 126
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 34,
+        "lowContrast": 0,
+        "minContrast": 4.51,
+        "contrastChecked": 125
+      }
+    },
+    "team": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 16,
+        "lowContrast": 0,
+        "minContrast": 4.52,
+        "contrastChecked": 21
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 16,
+        "lowContrast": 0,
+        "minContrast": 4.52,
+        "contrastChecked": 21
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Inter"
+        ],
+        "h1BodyRatio": 1.71,
+        "svgCount": 0,
+        "interactive": 16,
+        "lowContrast": 0,
+        "minContrast": 4.52,
+        "contrastChecked": 20
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "create": true,
+    "search": true,
+    "statusChange": true,
+    "delete": true,
+    "persist": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "totalLowContrastNodes": 12,
+    "lowestContrast": 2.62,
+    "bestH1BodyRatio": 1.71,
+    "fontFamilies": [
+      "Inter"
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 1,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 5
+  }
+}
