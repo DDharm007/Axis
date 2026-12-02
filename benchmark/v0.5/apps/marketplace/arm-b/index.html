@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln — Objects with a maker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f6f0e4'/><ellipse cx='8' cy='8' rx='4' ry='5' fill='%23a34d2b'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#/discover"><span>Kiln</span></a>
+  <div class="search"><input id="globalSearch" type="search" placeholder="Search objects, makers…" aria-label="Search objects"></div>
+  <nav id="navDrawer" class="nav" aria-label="Primary">
+    <a href="#/discover" data-nav>Discover</a>
+    <a href="#/studio" data-nav>Studio</a>
+  </nav>
+  <button id="navToggle" class="menu" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+  <span class="cart">Cart · <b id="cartCount">0</b></span>
+</header>
+<main id="appMain"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm">
+    <h2 id="dlgTitle">Add a listing</h2>
+    <label for="listingTitle">Object name</label>
+    <input id="listingTitle" name="title" required placeholder="e.g. Raku Tea Jar">
+    <label for="listingPrice">Price (USD)</label>
+    <input id="listingPrice" type="number" min="1" placeholder="120">
+    <div class="actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn primary">Publish listing</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

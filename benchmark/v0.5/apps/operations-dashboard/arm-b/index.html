@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Control — Fulfillment</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231b2a41'/><rect x='3' y='9' width='10' height='3' fill='%23c2410c'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="sq">HC</span> Harbor Control</div>
+  <nav id="navDrawer" class="nav" aria-label="Primary">
+    <a href="#/command" data-nav>Command</a>
+    <a href="#/sites" data-nav>Sites</a>
+    <a href="#/tasks" data-nav>Tasks</a>
+  </nav>
+  <button id="navToggle" class="menu-btn" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+</header>
+<div class="subbar">
+  <input id="globalSearch" type="search" placeholder="Search work queue">
+</div>
+<main id="appMain"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm">
+    <h2 id="dlgTitle">New task</h2>
+    <label for="taskTitle">Task</label>
+    <input id="taskTitle" name="title" required placeholder="e.g. Audit aisle 6 face counts">
+    <div class="actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn accent">Add task</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

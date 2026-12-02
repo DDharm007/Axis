@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism — Product analytics</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f6f7f9'/><path d='M3 12L8 4l5 8z' fill='none' stroke='%230d7a70'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Prism</div>
+  <nav id="navDrawer" class="tabs" aria-label="Primary">
+    <a href="#/overview" data-nav>Overview</a>
+    <a href="#/funnels" data-nav>Funnels</a>
+    <a href="#/retention" data-nav>Retention</a>
+  </nav>
+  <button id="navToggle" class="menu" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+  <input id="globalSearch" type="search" placeholder="Search segments" aria-label="Search segments">
+</header>
+<main id="appMain"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm">
+    <h2 id="dlgTitle">New segment</h2>
+    <label for="segName">Name</label>
+    <input id="segName" name="title" required placeholder="e.g. Trial users in EU">
+    <label for="segDef">Definition</label>
+    <input id="segDef" placeholder="plan = trial AND region = eu">
+    <div class="actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn primary">Create segment</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

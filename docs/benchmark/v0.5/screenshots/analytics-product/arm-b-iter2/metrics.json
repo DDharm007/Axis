@@ -1,0 +1,244 @@
+{
+  "app": "analytics-product",
+  "arm": "arm-b-iter2",
+  "baseUrl": "http://127.0.0.1:52179",
+  "generatedAt": "2026-12-02T08:25:45.097Z",
+  "routes": [
+    "overview",
+    "funnels",
+    "retention"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "overview": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 1,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 62,
+        "h1Text": "Overview",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 554,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 1,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 60,
+        "h1Text": "Overview",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 554,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.64,
+        "svgCount": 1,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 60,
+        "h1Text": "Overview",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 554,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.64,
+        "svgCount": 1,
+        "interactiveCount": 4,
+        "smallTargets": 3,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 60,
+        "h1Text": "Overview",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 554,
+        "searchTruncated": false
+      }
+    },
+    "funnels": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 54,
+        "h1Text": "Funnels",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 377,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 2,
+        "smallTargets": 2,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 52,
+        "h1Text": "Funnels",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 377,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.64,
+        "svgCount": 0,
+        "interactiveCount": 2,
+        "smallTargets": 2,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.69,
+        "contrastChecked": 52,
+        "h1Text": "Funnels",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 377,
+        "searchTruncated": false
+      }
+    },
+    "retention": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 11,
+        "minContrast": 4.43,
+        "contrastChecked": 73,
+        "h1Text": "Retention",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 437,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 2,
+        "smallTargets": 2,
+        "clipped": 0,
+        "lowContrast": 11,
+        "minContrast": 4.43,
+        "contrastChecked": 71,
+        "h1Text": "Retention",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 437,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.64,
+        "svgCount": 0,
+        "interactiveCount": 2,
+        "smallTargets": 2,
+        "clipped": 0,
+        "lowContrast": 11,
+        "minContrast": 4.43,
+        "contrastChecked": 71,
+        "h1Text": "Retention",
+        "docTitle": "Prism — Product analytics",
+        "mainText": 437,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 4,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Power"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 4.43,
+    "totalLowContrastNodes": 33,
+    "bestH1BodyRatio": 2,
+    "fontFamilies": [
+      "Segoe UI"
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 1,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 4,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

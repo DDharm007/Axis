@@ -1,0 +1,244 @@
+{
+  "app": "creative-app",
+  "arm": "arm-b",
+  "baseUrl": "http://127.0.0.1:62266",
+  "generatedAt": "2026-12-02T08:16:30.745Z",
+  "routes": [
+    "studio",
+    "library",
+    "kits"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "studio": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 83,
+        "smallTargets": 83,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 35,
+        "h1Text": "Studio",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 388,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 81,
+        "smallTargets": 81,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 33,
+        "h1Text": "Studio",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 388,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.57,
+        "svgCount": 0,
+        "interactiveCount": 81,
+        "smallTargets": 81,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 34,
+        "h1Text": "Studio",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 422,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.57,
+        "svgCount": 0,
+        "interactiveCount": 81,
+        "smallTargets": 81,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 34,
+        "h1Text": "Studio",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 422,
+        "searchTruncated": false
+      }
+    },
+    "library": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 8,
+        "smallTargets": 8,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 22,
+        "h1Text": "Library",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 211,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 20,
+        "h1Text": "Library",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 211,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.57,
+        "svgCount": 0,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 20,
+        "h1Text": "Library",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 211,
+        "searchTruncated": false
+      }
+    },
+    "kits": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 8,
+        "smallTargets": 8,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 19,
+        "h1Text": "Kits",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 243,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2,
+        "svgCount": 0,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 17,
+        "h1Text": "Kits",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 243,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.57,
+        "svgCount": 0,
+        "interactiveCount": 6,
+        "smallTargets": 6,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 6.1,
+        "contrastChecked": 17,
+        "h1Text": "Kits",
+        "docTitle": "Tempo — Pattern studio",
+        "mainText": 243,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 3,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Aurora"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 6.1,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2,
+    "fontFamilies": [
+      "Segoe UI"
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 81,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

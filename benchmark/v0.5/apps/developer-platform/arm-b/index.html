@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay — API gateway</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230e1626'/><rect x='4' y='8' width='8' height='4' fill='%237ee787'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="logo">Relay</div>
+    <nav id="navDrawer" class="nav" aria-label="Primary">
+      <a href="#/overview" data-nav>Overview</a>
+      <a href="#/keys" data-nav>API keys</a>
+      <a href="#/usage" data-nav>Usage</a>
+    </nav>
+    <div class="side-foot">Acme Cloud<br><span>Production</span></div>
+  </aside>
+  <div class="body">
+    <header class="top">
+      <button id="navToggle" class="hamburger" aria-expanded="false" aria-controls="navDrawer">☰</button>
+      <input id="globalSearch" type="search" placeholder="Search services or keys">
+      <button id="primaryAction" class="btn">Create API key</button>
+    </header>
+    <main id="appMain"></main>
+  </div>
+</div>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm">
+    <h2 id="dlgTitle">Create API key</h2>
+    <label for="keyName">Key name</label>
+    <input id="keyName" name="title" required placeholder="e.g. billing-service">
+    <div class="actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn primary">Create</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

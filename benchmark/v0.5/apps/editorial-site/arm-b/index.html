@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Way — Essays on foot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23fbfaf6'/><path d='M1 11Q6 6 15 9' stroke='%23a12618' fill='none'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="top">
+    <span class="date">Independent · Issue 41</span>
+    <button id="navToggle" class="menu" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+    <nav id="navDrawer" class="nav" aria-label="Primary">
+      <a href="#/home" data-nav>Latest</a>
+      <a href="#/archive" data-nav>Archive</a>
+    </nav>
+  </div>
+  <a class="wordmark" href="#/home">The Long Way</a>
+  <p class="tagline">Essays on walking, place, and attention. Published when the walk is done.</p>
+  <div class="searchrow"><input id="globalSearch" type="search" placeholder="Search essays" aria-label="Search essays"></div>
+</header>
+<main id="appMain"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm">
+    <h2 id="dlgTitle">Pitch an essay</h2>
+    <label for="essayTitle">Working title</label>
+    <input id="essayTitle" name="title" required placeholder="e.g. The Road That Folds">
+    <div class="actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn ink">Submit pitch</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

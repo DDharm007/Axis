@@ -1,0 +1,258 @@
+{
+  "app": "marketplace",
+  "arm": "arm-b-iter1",
+  "baseUrl": "http://127.0.0.1:64932",
+  "generatedAt": "2026-12-02T08:05:41.036Z",
+  "routes": [
+    "discover",
+    "product",
+    "studio"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "discover": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 45,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      }
+    },
+    "product": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 45,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      }
+    },
+    "studio": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 5,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 44,
+        "h1Text": "Studio",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 511,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 43,
+        "h1Text": "Studio",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 511,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 2,
+        "minContrast": 4.47,
+        "contrastChecked": 43,
+        "h1Text": "Studio",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 511,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [
+    "1440px: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": false,
+    "escapeCloses": false,
+    "create": false,
+    "persist": false,
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#primaryAction').first()\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"primaryAction\" class=\"btn primary\">Add listing</button>\u001b[22m\n\u001b[2m  - attem"
+  },
+  "interactions": {
+    "navLinks": 2,
+    "search": {
+      "before": 6,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Ridgeline"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 4.47,
+    "totalLowContrastNodes": 20,
+    "bestH1BodyRatio": 2.71,
+    "fontFamilies": [
+      "Segoe UI",
+      "Georgia"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 9,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 1,
+    "requestFailureCount": 0,
+    "functionalPasses": 3
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "app": "operations-dashboard",
+  "arm": "arm-b-iter1",
+  "baseUrl": "http://127.0.0.1:65405",
+  "generatedAt": "2026-12-02T08:02:41.634Z",
+  "routes": [
+    "command",
+    "sites",
+    "tasks"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "command": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 1,
+        "interactiveCount": 16,
+        "smallTargets": 16,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 88,
+        "h1Text": "Command",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 734,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 1,
+        "interactiveCount": 14,
+        "smallTargets": 14,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 86,
+        "h1Text": "Command",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 734,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 1,
+        "interactiveCount": 14,
+        "smallTargets": 14,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 86,
+        "h1Text": "Command",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 734,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 15,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 1,
+        "interactiveCount": 14,
+        "smallTargets": 14,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 86,
+        "h1Text": "Command",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 734,
+        "searchTruncated": false
+      }
+    },
+    "sites": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.95,
+        "contrastChecked": 19,
+        "h1Text": "Sites",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 228,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 2,
+        "smallTargets": 2,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.95,
+        "contrastChecked": 17,
+        "h1Text": "Sites",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 228,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 0,
+        "interactiveCount": 2,
+        "smallTargets": 2,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.95,
+        "contrastChecked": 17,
+        "h1Text": "Sites",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 228,
+        "searchTruncated": false
+      }
+    },
+    "tasks": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 11,
+        "smallTargets": 11,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 62,
+        "h1Text": "Tasks",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 452,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 2.14,
+        "svgCount": 0,
+        "interactiveCount": 9,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 60,
+        "h1Text": "Tasks",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 452,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI"
+        ],
+        "h1BodyRatio": 1.79,
+        "svgCount": 0,
+        "interactiveCount": 9,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 4.91,
+        "contrastChecked": 60,
+        "h1Text": "Tasks",
+        "docTitle": "Harbor Control — Fulfillment",
+        "mainText": 452,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [
+    "1440px: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": false,
+    "escapeCloses": false,
+    "create": false,
+    "persist": false,
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#primaryAction').first()\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"primaryAction\" class=\"btn accent\">New task</button>\u001b[22m\n\u001b[2m  - attemptin"
+  },
+  "interactions": {
+    "navLinks": 3,
+    "search": {
+      "before": 6,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "HB-104"
+    }
+  },
+  "summary": {
+    "maxOverflowPx": 15,
+    "narrowOverflowPx": 15,
+    "lowestContrast": 4.91,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.14,
+    "fontFamilies": [
+      "Segoe UI"
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 1,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 14,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 1,
+    "requestFailureCount": 0,
+    "functionalPasses": 3
+  }
+}

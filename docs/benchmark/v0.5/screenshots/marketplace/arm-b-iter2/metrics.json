@@ -1,0 +1,255 @@
+{
+  "app": "marketplace",
+  "arm": "arm-b-iter2",
+  "baseUrl": "http://127.0.0.1:55199",
+  "generatedAt": "2026-12-02T08:07:04.196Z",
+  "routes": [
+    "discover",
+    "product",
+    "studio"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "discover": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 45,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      }
+    },
+    "product": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 16,
+        "smallTargets": 10,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 45,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 15,
+        "smallTargets": 9,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 44,
+        "h1Text": "Objects with a maker.",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 627,
+        "searchTruncated": false
+      }
+    },
+    "studio": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 5,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 44,
+        "h1Text": "Studio",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 511,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.71,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 43,
+        "h1Text": "Studio",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 511,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Segoe UI",
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.21,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.75,
+        "contrastChecked": 43,
+        "h1Text": "Studio",
+        "docTitle": "Kiln — Objects with a maker",
+        "mainText": 511,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": true,
+    "escapeCloses": true,
+    "create": true,
+    "persist": true
+  },
+  "interactions": {
+    "navLinks": 2,
+    "search": {
+      "before": 6,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "Ridgeline"
+    },
+    "drawer": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 5.75,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.71,
+    "fontFamilies": [
+      "Segoe UI",
+      "Georgia"
+    ],
+    "fontFamilyCount": 2,
+    "maxSvgPerView": 0,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 9,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 7
+  }
+}

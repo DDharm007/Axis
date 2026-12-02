@@ -1,0 +1,246 @@
+{
+  "app": "editorial-site",
+  "arm": "arm-b-iter1",
+  "baseUrl": "http://127.0.0.1:63818",
+  "generatedAt": "2026-12-02T08:18:26.477Z",
+  "routes": [
+    "home",
+    "article",
+    "archive"
+  ],
+  "viewports": [
+    "1440x1000",
+    "768x1024",
+    "390x844",
+    "320x640"
+  ],
+  "measurements": {
+    "home": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.93,
+        "svgCount": 6,
+        "interactiveCount": 11,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 33,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 730,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.93,
+        "svgCount": 6,
+        "interactiveCount": 10,
+        "smallTargets": 3,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 32,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 730,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.13,
+        "svgCount": 6,
+        "interactiveCount": 10,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 32,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 730,
+        "searchTruncated": false
+      },
+      "narrow": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.13,
+        "svgCount": 6,
+        "interactiveCount": 10,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 32,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 730,
+        "searchTruncated": false
+      }
+    },
+    "article": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.93,
+        "svgCount": 0,
+        "interactiveCount": 5,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 15,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 969,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.93,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 3,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 14,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 969,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.13,
+        "svgCount": 0,
+        "interactiveCount": 4,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 14,
+        "h1Text": "The Cartographer's Lunch",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 969,
+        "searchTruncated": false
+      }
+    },
+    "archive": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 11,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 25,
+        "h1Text": "Archive",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 304,
+        "searchTruncated": false
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 10,
+        "smallTargets": 3,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 24,
+        "h1Text": "Archive",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 304,
+        "searchTruncated": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "Georgia"
+        ],
+        "h1BodyRatio": 2.4,
+        "svgCount": 0,
+        "interactiveCount": 10,
+        "smallTargets": 4,
+        "clipped": 0,
+        "lowContrast": 0,
+        "minContrast": 5.37,
+        "contrastChecked": 24,
+        "h1Text": "Archive",
+        "docTitle": "The Long Way — Essays on foot",
+        "mainText": 304,
+        "searchTruncated": false
+      }
+    }
+  },
+  "consoleErrors": [
+    "1440px: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "requestFailures": [],
+  "functional": {
+    "nav": true,
+    "search": true,
+    "dialog": true,
+    "focusInDialog": false,
+    "escapeCloses": false,
+    "create": false,
+    "persist": false,
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#primaryAction').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"btn\" id=\"primaryAction\">Pitch an essay</button>\u001b[22m\n\u001b[2m  - attempting"
+  },
+  "interactions": {
+    "navLinks": 2,
+    "search": {
+      "before": 5,
+      "afterNoise": 0,
+      "afterTerm": 1,
+      "term": "INLAND"
+    }
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "narrowOverflowPx": 0,
+    "lowestContrast": 5.37,
+    "totalLowContrastNodes": 0,
+    "bestH1BodyRatio": 2.93,
+    "fontFamilies": [
+      "Georgia"
+    ],
+    "fontFamilyCount": 1,
+    "maxSvgPerView": 6,
+    "clippedNodes": 0,
+    "maxSmallTouchTargets": 4,
+    "mobileSearchTruncatedViews": 0,
+    "consoleErrorCount": 1,
+    "requestFailureCount": 0,
+    "functionalPasses": 3
+  }
+}

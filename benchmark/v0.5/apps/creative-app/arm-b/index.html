@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo — Pattern studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23121218'/><rect x='5' y='7' width='6' height='4' fill='%23f0b429'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">TEMPO</span>
+  <nav id="navDrawer" class="nav" aria-label="Primary">
+    <a href="#/studio" data-nav>Studio</a>
+    <a href="#/library" data-nav>Library</a>
+    <a href="#/kits" data-nav>Kits</a>
+  </nav>
+  <input id="globalSearch" type="search" placeholder="Search patterns">
+  <button id="navToggle" class="menu" aria-expanded="false" aria-controls="navDrawer">Menu</button>
+</header>
+<main id="appMain"></main>
+<div id="appStatus" class="status" role="status" aria-live="polite"></div>
+<div id="appDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <form id="appForm">
+    <h2 id="dlgTitle">Save pattern</h2>
+    <label for="patName">Pattern name</label>
+    <input id="patName" name="title" required placeholder="e.g. Night Ferry">
+    <div class="actions">
+      <button type="button" id="cancelDialog" class="btn">Cancel</button>
+      <button type="submit" class="btn accent">Save</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
