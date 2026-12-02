@@ -1,10 +1,10 @@
-# AXIS CLI Reference (`v0.2.0`)
+# AXIS CLI Reference (`v0.2.1`)
 
 Global flag: `--json` prints structured machine-readable JSON output for supported commands.
 
 ## Initialization & Diagnostics
 
-- `axis --version`: Print AXIS binary version (`0.2.0`).
+- `axis --version`: Print AXIS binary version (`0.2.1`).
 - `axis doctor [--repo <path>]`: Inspect external tool availability (`git`, `cargo`, `node`, `npm`, `python3`, `pytest`, `go`, `dotnet`), workspace `.axis/` state, SQLite store, anchor directory, and host CLI probes (`claude`, `codex`, `opencode`, `agy`, `cursor`).
 - `axis init [--repo <path>] [--budget eco|balanced|deep|team]`: Create `<repo>/.axis/config.json` and initialize SQLite WAL storage at `<repo>/.axis/axis.db`.
 
@@ -24,8 +24,10 @@ Global flag: `--json` prints structured machine-readable JSON output for support
 - `axis graph evolve [--repo <path>] [--run-id <id>] --target-node <nid> --title <title> --reason <why> [--scope <path>...]`: Insert a `DYNAMIC` prerequisite node, recompute acyclicity, bump graph version, and mark stale prior evidence.
 - `axis task next [--repo <path>] [--run-id <id>]`: Fetch the next dependency-ready `TaskContract`.
 - `axis task start [--repo <path>] [--run-id <id>] (--node-id <nid> | --all-ready)`: Transition ready node(s) to `RUNNING` and record checkpoints.
+- `axis task brief [--repo <path>] [--run-id <id>] [--node-id <nid>] [--all-ready]`: Emit a focused execution brief (linked requirements, page quality contracts, component specifications, prohibited anti-patterns, and acceptance rules).
 - `axis task complete [--repo <path>] [--run-id <id>] (--node-id <nid> | --all-running) [--summary <text>] [--changed <path>...]`: Transition running node(s) to `COMPLETED` (never auto-`VERIFIED`), invalidating stale evidence when files changed.
 - `axis verify-browser [--repo <path>] [--run-id <id>] --url <url> [--script <path>] [--screenshots-dir <dir>] [--out <file>] [--timeout-secs <n>]`: Execute headless browser & visual contract verification across `PageContract`s and viewports (`VERIF-BROWSER` / `VERIF-VISUAL`).
+- `axis verify-visual [--repo <path>] [--run-id <id>] --url <url> [--script <path>] [--iterations-dir <dir>] [--max-iterations <n>] [--no-spawn-tasks] [--timeout-secs <n>]`: Execute multi-route Desktop/Tablet/Mobile visual capture, evaluate 12 visual dimensions, preserve per-iteration screenshots, spawn `NODE-DYN-*` corrective tasks when Critical/Major findings appear, and record hash-linked `VERIF-VISUAL` evidence.
 - `axis recover [--repo <path>] [--run-id <id>] --node-id <nid> --action <cmd> --error <msg> [--path <p>...] [--diagnosis <text>] [--strategy <text>] [--context <text>]`: Diagnose runtime failures, block identical retries lacking a meaningful `RetryDelta`, and adapt the graph.
 
 ## Security, Verification, Multi-Agent & Benchmarks

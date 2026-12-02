@@ -4,6 +4,18 @@ All notable changes to AXIS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-02
+
+### Added
+- **V2.1 Frontend Quality Contracts (`axis-core`, `axis-graph`)**: Added `FrontendIntelligenceProfile`, `ComponentHierarchySpec`, `PageQualityContract`, `VisualCritiqueReport`, `VisualFinding`, `MeasuredPageVisualMetrics`, and `RefinementIterationRecord` (`crates/axis-core/src/v2_1.rs`), plus domain-adaptive frontend synthesis (`crates/axis-graph/src/frontend_intelligence.rs`) and dependency-ordered UI graph layers (`NODE-DESIGN-TOKENS` -> `NODE-COMP-*` / `NODE-DATA-STORE` -> `NODE-TASK-*` -> `NODE-PAGE-*` -> `NODE-CRITIQUE-VISUAL`).
+- **Focused Task Briefs (`axis-runtime`, `axis-cli`)**: Added `FocusedTaskBrief` (`axis task brief [--node-id <id> | --all-ready]`) scoping each coding-agent turn to its linked requirements, `PageQualityContract`, relevant `ComponentHierarchyItem`s, prohibited anti-patterns, and acceptance checks.
+- **Multi-Route Visual Capture, 12-Dimension Critique & Bounded Refinement Loop (`axis-verify`, `scripts/browser_probe.mjs`, `axis-cli`)**: Added `axis verify-visual` (`evaluate_12_dimension_critique` and `verify_visual_iteration`), capturing per-route Desktop/Tablet/Mobile screenshots and objective DOM/CSS visual telemetry (`heading/body` scale ratio, WCAG contrast, clipping, overflow, card `<select>` clutter, SVG geometry variety), preserving iteration directories (`iter-1/`, `iter-2/`, ...), automatically spawning `NODE-DYN-*` corrective tasks, and enforcing visual freshness in `run_completion_audit`.
+- **Root-Cause Report & Fresh V2.1 Benchmark (`docs/V2_1_ROOT_CAUSE_REPORT.md`, `docs/benchmark/v2.1/`)**: Published V2.0 failure investigation and fresh side-by-side ORBIT V2.1 experiment (`Arm A` vs `Arm B`) demonstrating real defect capture (`12` WCAG contrast findings + burndown curve + favicon 404) and verified convergence to `0` critical/major visual defects (`47/47` requirements verified).
+
+### Fixed
+- **Mobile Drawer Navigation Discovery (`scripts/browser_probe.mjs`)**: Automatically detects offscreen slide-over navigation drawers via `boundingBox()` viewport bounds and opens mobile menu toggles before routing assertions.
+- **Corrective Dynamic Node Tracking (`crates/axis-verify/src/visual_critique.rs`)**: Matched `NODE-DYN-` dynamic node prefixes accurately and flagged empty probe metrics as Critical `Completeness` defects.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

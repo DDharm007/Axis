@@ -1,6 +1,6 @@
 # AXIS — Graph-Guided, Requirement-Traceable Coding-Agent Execution System
 
-**AXIS** (`v0.2.0`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Prompt Intelligence, Application Architecture, Design Contracts, and Independent Browser Verification**, enforcing requirement traceability, grounded edits, failure recovery without blind retries, and fresh evidence completion audits.
+**AXIS** (`v0.2.1`) is a Rust runtime, CLI, and multi-host execution skill system that transforms natural-language software engineering requests and repository state into **five interconnected graph dimensions** plus **Domain-Adaptive Frontend Intelligence, Ordered Component Hierarchy, 12-Dimension Page Quality Contracts, Focused Task Briefs, and a Bounded Iterative Visual Critique Loop (`axis verify-visual`)**.
 
 ## Key Capabilities
 
@@ -238,6 +238,43 @@ To rigorously test **AXIS V2 (`0.2.0`)** against ordinary prompt-only developmen
 ## Honest conclusion
 
 Arm A demonstrated that ordinary prompting with a strong model already produces rich UI aesthetics and complete happy-path workflows (`17/20`, built 28.6% faster). However, stopping at `tsc --noEmit && vite build` left **three real defects undetected**: a **`74px` horizontal layout overflow at `768px` tablet width**, a **browser console `404` error**, and **zero automated unit tests or linter configuration**. By converting the same paragraph into `47` traced clauses, explicit `PageContract`s, mandatory `Vitest` + `0`-warning `oxlint` validation, and headless browser checks (`axis verify-browser`), **AXIS V2 achieved `20/20` (`100%`) with zero defects and a cryptographically verified `axis audit`**, trading `+186s` of runtime overhead for verified engineering reliability. See full artifacts in [docs/benchmark/v2/](docs/benchmark/v2/).
+
+# AXIS V2.1 — Frontend Intelligence & Visual Quality Breakthrough
+
+In V2.0, **AXIS** proved 100% requirement & functional reliability (`20/20`), yet visual inspection revealed Arm A looked more cohesive visually than Arm B ([V2_1_ROOT_CAUSE_REPORT.md](docs/V2_1_ROOT_CAUSE_REPORT.md)). **AXIS `v0.2.1`** fixes the root causes structurally inside the Rust engine:
+
+1. **Domain-Adaptive Frontend Intelligence & Layered UI Graph (`axis-graph`)**: Synthesizes product-specific `FrontendIntelligenceProfile`s (`EngineeringOps`, `AnalyticsBi`, `DeveloperTool`, `MarketplaceCommerce`, `CrmWorkflow`, `PortfolioEditorial`, or `NonUiSystem`), dependency-ordered `ComponentHierarchySpec`s (`COMP-TOKENS` -> `COMP-SHELL` -> `COMP-PRIMITIVES` -> `COMP-CHARTS` -> `COMP-CARDS-TABLES`), and 12-field `PageQualityContract`s compiled as ordered execution waves (`NODE-DESIGN-TOKENS` -> `NODE-COMP-*` -> `NODE-TASK-*` -> `NODE-PAGE-*` -> `NODE-CRITIQUE-VISUAL`).
+2. **Focused Execution Context (`axis task brief`)**: Delivers only the requirements, page quality contracts, component rules, prohibited anti-patterns, and acceptance conditions relevant to each ready node.
+3. **Multi-Route Visual Observation, 12-Dimension Critique & Bounded Refinement Loop (`axis verify-visual`)**: Captures Desktop (`1440×1000`), Tablet (`768×1024`), and Mobile (`390×844`) views across routes, evaluates objective DOM/CSS telemetry across 12 UI dimensions (contrast, heading-to-body ratio, clipping, overflow, card `<select>` clutter, chart primitive variety, console/network errors), preserves per-iteration screenshots (`iter-1/`, `iter-2/`, ...), spawns traceable `NODE-DYN-*` corrective tasks, and blocks `axis audit` until resolved.
+
+## Fresh V2.1 ORBIT Benchmark (`benchmark/v2.1/`)
+
+Both isolated fresh builds (`benchmark/v2.1/arm-a-prompt-only` vs `benchmark/v2.1/arm-b-axis`) received the **exact same single-paragraph prompt** (`sha256: D9363CEE...`) and were evaluated identically by [evaluate_orbit_v2_1.mjs](docs/benchmark/v2.1/logs/evaluate_orbit_v2_1.mjs):
+
+| Metric | Arm A (`Prompt-Only V2.1`) | Arm B (`AXIS V2.1`) |
+| --- | ---: | ---: |
+| Console / 404 errors | **1** (`404 Not Found`) | **0** |
+| Horizontal overflow (`1440px` / `768px` / `390px`) | `0px` / `0px` / **63px FAIL** | **`0px` / `0px` / `0px`** |
+| Lowest WCAG text contrast / low-contrast nodes | **2.15:1** (`12–26` nodes/view) | **`4.35:1–7.27:1`** (`0` nodes) |
+| Clipped headings/controls (`scrollWidth > clientWidth`) | `1` (`Analytics`) | **`0` across all 8 views** |
+| Raw `<select>` clutter inside Kanban cards | **18** | **`0`** (clean cards + drawer) |
+| Command Center SVG visualizations | **0** | **6** (`Sparklines` + `BurndownAreaChart` + `Donut`) |
+| Analytics SVG visualizations | **1** (`12 rects`, `0` curves) | **4** (`16 rects` + `16 curves/circles`) |
+| Command Center heading/body ratio | `1.50x` (`24px`/`16px`) | **`1.95x`** (`27.3px`/`14px`) |
+| Unit tests & lint | `9/9` Vitest, `0` warn (`eslint`) | `9/9` Vitest, `0` warn (`oxlint`) |
+| Traceable requirements & anchored audit | `N/A` | **`47 / 47` (`axis audit passed: true`, 22 records)** |
+
+### Side-by-Side V2.1 Visual Evidence
+
+| Arm A — Prompt-Only V2.1 (`02-kanban-board.png`) | Arm B — AXIS V2.1 (`02-kanban-board.png`) |
+|---|---|
+| ![Arm A V2.1 board](docs/benchmark/v2.1/screenshots/arm-a/02-kanban-board.png) | ![Arm B V2.1 board](docs/benchmark/v2.1/screenshots/arm-b/02-kanban-board.png) |
+
+| Arm B Iteration 2 (`iter-2-before` — `2.15:1` avatar contrast caught) | Arm B Iteration 4 (`iter-4-after` — resolved via `NODE-DYN-001..004`) |
+|---|---|
+| ![Arm B iter 2 team](docs/benchmark/v2.1/axis-evidence/iter-2-before/08-desktop-page-team.png) | ![Arm B iter 4 team](docs/benchmark/v2.1/axis-evidence/iter-4-after/08-desktop-page-team.png) |
+
+See complete measured data, before/after refinement artifacts, and honest limitations in [docs/benchmark/v2.1/REPORT.md](docs/benchmark/v2.1/REPORT.md).
 
 ## License
 
