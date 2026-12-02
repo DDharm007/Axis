@@ -40,15 +40,19 @@ PROMPT -> ANALYZE -> REQUIREMENTS -> LAYERED GRAPH (INTEL + COMPONENTS + 12-POIN
 
 When a task involves designing or implementing a frontend, follow [references/implementation-workflow.md](references/implementation-workflow.md) (a 15-step sequence from understanding the product to inspecting the rendered result). Load only the references that fit the task — do not load the whole library for every project.
 
-**Mandatory:** read [references/anti-generic-ui.md](references/anti-generic-ui.md) before building any frontend, and run [references/visual-quality-checklist.md](references/visual-quality-checklist.md) before claiming completion.
+**Mandatory:** fill [references/design-brief-template.md](references/design-brief-template.md) and read [references/anti-generic-ui.md](references/anti-generic-ui.md) + [references/quality-budgets.md](references/quality-budgets.md) before building any frontend; run [references/visual-quality-checklist.md](references/visual-quality-checklist.md) before claiming completion.
 
 | Moment | Load |
 | --- | --- |
 | Understand product, audience, workflows | [design-intelligence.md](references/design-intelligence.md) |
 | Inspect an existing codebase first | [existing-project-awareness.md](references/existing-project-awareness.md) |
+| Decide before coding (fill the brief) | [design-brief-template.md](references/design-brief-template.md) |
 | Choose or preserve a design language | [design-language-selection.md](references/design-language-selection.md) |
 | Chosen language: tactile / frosted / liquid / raw / calm / technical / editorial / retro | [skeuomorphism](references/skeuomorphism.md) · [glassmorphism](references/glassmorphism.md) · [liquid-glass](references/liquid-glass.md) · [brutalism](references/brutalism.md) · [minimalism](references/minimalism.md) · [neo-industrial](references/neo-industrial.md) · [swiss-editorial](references/swiss-editorial.md) · [retro-futurism](references/retro-futurism.md) |
 | Type, color, spacing systems | [typography](references/typography.md) · [color-systems](references/color-systems.md) · [spacing-and-layout](references/spacing-and-layout.md) |
+| Enforce measurable quality floors | [quality-budgets.md](references/quality-budgets.md) |
+| Compose a specific page/route | [page-composition-recipes.md](references/page-composition-recipes.md) |
+| Write real data and microcopy | [content-and-microcopy.md](references/content-and-microcopy.md) |
 | Components and category composition | [component-design](references/component-design.md) · [product-ui-patterns](references/product-ui-patterns.md) |
 | Motion, responsiveness, accessibility | [micro-interactions](references/micro-interactions.md) · [responsive-design](references/responsive-design.md) · [accessibility](references/accessibility.md) |
 
