@@ -1,6 +1,6 @@
 # AXIS Architecture
 
-Version: `0.2.0`  
+Version: `0.3.0`  
 Language: Rust (`2021` / `2024` compatible workspace) + Node/Playwright optional browser probe  
 Persistence: SQLite + append-only canonical JSONL evidence & external user-local anchors
 
