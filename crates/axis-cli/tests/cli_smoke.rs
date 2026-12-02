@@ -10,7 +10,7 @@ fn cli_end_to_end_stage2_lifecycle() {
     let ver = Command::new(bin).arg("--version").output().unwrap();
     assert!(ver.status.success());
     let ver_str = String::from_utf8_lossy(&ver.stdout);
-    assert!(ver_str.contains("0.1.0"), "unexpected version: {ver_str}");
+    assert!(ver_str.contains("0.2.0"), "unexpected version: {ver_str}");
 
     let init = Command::new(bin)
         .args(["--json", "init", "--repo"])
@@ -66,7 +66,7 @@ fn cli_end_to_end_stage2_lifecycle() {
         .unwrap();
     assert!(report.status.success());
     let rep_json: serde_json::Value = serde_json::from_slice(&report.stdout).unwrap();
-    assert_eq!(rep_json["version"], "0.1.0");
+    assert_eq!(rep_json["version"], "0.2.0");
     assert_eq!(rep_json["prompt"]["sha256"], run_json["prompt_sha256"]);
 
     let prompt_file = repo.join("request.md");
@@ -359,4 +359,54 @@ fn cli_approve_and_batch_task_lifecycle_reaches_passing_audit() {
     );
     let audit_json: serde_json::Value = serde_json::from_slice(&audit.stdout).unwrap();
     assert_eq!(audit_json["passed"], true);
+}
+
+#[test]
+fn cli_v2_architecture_synthesizes_entities_routes_and_design_contract() {
+    let bin = env!("CARGO_BIN_EXE_axis");
+    let dir = TempDir::new().unwrap();
+    let repo = dir.path();
+
+    assert!(Command::new(bin)
+        .args(["init", "--repo"])
+        .arg(repo)
+        .status()
+        .unwrap()
+        .success());
+    let prompt_path = repo.join("brief.txt");
+    std::fs::write(
+        &prompt_path,
+        "Build ORBIT, a SaaS engineering operations platform using React, TypeScript, and Vite, with a command center, multiple workspaces, project management, Kanban boards, task table, roadmap, team workload, analytics, global search, and settings, tested in a real browser.",
+    )
+    .unwrap();
+
+    let run = Command::new(bin)
+        .args(["--json", "run", "--repo"])
+        .arg(repo)
+        .arg("--prompt-file")
+        .arg(&prompt_path)
+        .args(["--mode", "implement"])
+        .output()
+        .unwrap();
+    assert!(run.status.success());
+
+    let arch = Command::new(bin)
+        .args(["--json", "architecture", "--repo"])
+        .arg(repo)
+        .output()
+        .unwrap();
+    assert!(
+        arch.status.success(),
+        "architecture failed: {}",
+        String::from_utf8_lossy(&arch.stderr)
+    );
+    let arch_json: serde_json::Value = serde_json::from_slice(&arch.stdout).unwrap();
+    let pages = arch_json["design_contract"]["pages"].as_array().unwrap();
+    assert!(
+        pages.len() >= 8,
+        "expected >= 8 design contract pages, got {}",
+        pages.len()
+    );
+    let entities = arch_json["intelligence"]["entities"].as_array().unwrap();
+    assert!(!entities.is_empty());
 }

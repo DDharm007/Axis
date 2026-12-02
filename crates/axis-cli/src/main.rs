@@ -11,7 +11,7 @@ use axis_graph::{
     CompileInput, GraphMutationRequest,
 };
 use axis_repo::inspect_repository;
-use axis_requirements::analyze_prompt;
+use axis_requirements::{analyze_prompt, analyze_prompt_intelligence};
 use axis_runtime::{
     inspect_repository_incremental, observe_and_adapt, run_doctor, select_planning_mode, AxisStore,
     ExecutionCoordinator, PlanningSignals, RuntimeEngine, RuntimeObservation,
@@ -20,7 +20,8 @@ use axis_security::scope::normalize_tool_action;
 use axis_security::{evaluate_action, PolicyInput};
 use axis_verify::{
     acquire_file_lock, create_worktree, delegate_contract, execute_validator, release_run_locks,
-    remove_worktree, run_completion_audit, verify_evidence_chain, ValidatorRunRequest,
+    remove_worktree, run_completion_audit, verify_browser_application, verify_evidence_chain,
+    BrowserVerifyRequest, ValidatorRunRequest,
 };
 use benchmark::{inspect_live_arms, run_deterministic_suite};
 use clap::{Parser, Subcommand};
@@ -261,6 +262,32 @@ enum Commands {
         #[arg(long, default_value = "Approved by operator")]
         note: String,
     },
+    /// Inspect or export the synthesized V2 Application Architecture, Entities, and Design Contract
+    Architecture {
+        #[arg(long, default_value = ".")]
+        repo: PathBuf,
+        #[arg(long)]
+        run_id: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Run independent headless-browser functional & visual verification against the run's Design Contract
+    VerifyBrowser {
+        #[arg(long, default_value = ".")]
+        repo: PathBuf,
+        #[arg(long)]
+        run_id: Option<String>,
+        #[arg(long)]
+        url: String,
+        #[arg(long)]
+        script: Option<PathBuf>,
+        #[arg(long)]
+        screenshots_dir: Option<PathBuf>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+        #[arg(long, default_value_t = 120)]
+        timeout_secs: u64,
+    },
     /// Generate a run status and traceability summary report
     Report {
         #[arg(long, default_value = ".")]
@@ -493,6 +520,7 @@ async fn main() -> Result<()> {
                 (None, None) => anyhow::bail!("provide either --prompt or --prompt-file"),
             };
             let analysis = analyze_prompt(RunId::generate(), &raw_prompt, "cli-analyze")?;
+            let intelligence = analyze_prompt_intelligence(&analysis);
             let signals = PlanningSignals {
                 requirement_count: analysis.requirements.len(),
                 ambiguity_count: analysis.ambiguities.len(),
@@ -510,6 +538,7 @@ async fn main() -> Result<()> {
                     serde_json::to_string_pretty(&serde_json::json!({
                         "repo": abs,
                         "analysis": analysis,
+                        "intelligence": intelligence,
                         "planning_decision": decision,
                     }))?
                 );
@@ -1486,6 +1515,129 @@ async fn main() -> Result<()> {
                     "Approved {} (state=VERIFIED). Newly ready: {:?}",
                     node_id, newly_ready
                 );
+            }
+        }
+        Commands::Architecture { repo, run_id, out } => {
+            let abs = resolve_repo(repo);
+            let config = AxisConfig::load_or_default(&abs)?;
+            let store = AxisStore::open(&config).await?;
+            let run = match run_id {
+                Some(id) => store.get_run(&RunId::new(id)).await?,
+                None => store
+                    .get_latest_run()
+                    .await?
+                    .context("no runs recorded in this workspace")?,
+            };
+            let graph = store.get_graph_snapshot(&run.id, None).await?;
+            let payload = serde_json::json!({
+                "run_id": run.id,
+                "graph_version": graph.version,
+                "intelligence": graph.intelligence,
+                "architecture": graph.architecture,
+                "design_contract": graph.design_contract,
+            });
+            if let Some(out_path) = out {
+                if let Some(parent) = out_path.parent() {
+                    std::fs::create_dir_all(parent)?;
+                }
+                std::fs::write(&out_path, serde_json::to_string_pretty(&payload)?)?;
+            }
+            if cli.json {
+                println!("{}", serde_json::to_string_pretty(&payload)?);
+            } else {
+                let category = graph
+                    .intelligence
+                    .as_ref()
+                    .map(|i| i.application_category.as_str())
+                    .unwrap_or("Unknown");
+                let pages = graph
+                    .design_contract
+                    .as_ref()
+                    .map(|d| d.pages.len())
+                    .unwrap_or(0);
+                let routes = graph
+                    .architecture
+                    .as_ref()
+                    .map(|a| a.routes.len())
+                    .unwrap_or(0);
+                println!(
+                    "AXIS V2 Architecture ({}) — category='{}' routes={} pages={}",
+                    run.id, category, routes, pages
+                );
+                if let Some(design) = &graph.design_contract {
+                    for p in &design.pages {
+                        println!("  [{}] {} ({}) — {}", p.id, p.name, p.route, p.purpose);
+                    }
+                }
+            }
+        }
+        Commands::VerifyBrowser {
+            repo,
+            run_id,
+            url,
+            script,
+            screenshots_dir,
+            out,
+            timeout_secs,
+        } => {
+            let abs = resolve_repo(repo);
+            let config = AxisConfig::load_or_default(&abs)?;
+            let store = AxisStore::open(&config).await?;
+            let run = match run_id {
+                Some(id) => store.get_run(&RunId::new(id)).await?,
+                None => store
+                    .get_latest_run()
+                    .await?
+                    .context("no runs recorded in this workspace")?,
+            };
+            let default_script = if let Ok(exe) = std::env::current_exe() {
+                let candidate = exe
+                    .parent()
+                    .and_then(|p| p.parent())
+                    .and_then(|p| p.parent())
+                    .map(|root| root.join("scripts").join("browser_probe.mjs"));
+                candidate
+                    .filter(|c| c.exists())
+                    .unwrap_or_else(|| PathBuf::from("scripts/browser_probe.mjs"))
+            } else {
+                PathBuf::from("scripts/browser_probe.mjs")
+            };
+            let runner_script = script.unwrap_or(default_script);
+            let run_dir = config.run_dir(run.id.as_str());
+            let shots = screenshots_dir.unwrap_or_else(|| run_dir.join("browser_screenshots"));
+            let report_out = out.unwrap_or_else(|| run_dir.join("browser_report.json"));
+            let outcome = verify_browser_application(
+                &config,
+                &store,
+                &BrowserVerifyRequest {
+                    run_id: run.id.clone(),
+                    url,
+                    runner_script,
+                    node_program: "node".into(),
+                    screenshots_dir: shots,
+                    report_out,
+                    timeout_secs,
+                },
+            )
+            .await?;
+            if cli.json {
+                println!("{}", serde_json::to_string_pretty(&outcome)?);
+            } else {
+                println!(
+                    "Browser Verification -> passed={} pages={} critical={} major={} functional={:?} visual={:?}",
+                    outcome.report.passed,
+                    outcome.report.pages_checked.len(),
+                    outcome.report.critical_defects,
+                    outcome.report.major_defects,
+                    outcome.functional_evidence.verdict,
+                    outcome.visual_evidence.verdict
+                );
+            }
+            if !outcome.report.passed
+                || outcome.functional_evidence.verdict != EvidenceVerdict::Pass
+                || outcome.visual_evidence.verdict != EvidenceVerdict::Pass
+            {
+                std::process::exit(1);
             }
         }
         Commands::Report { repo, run_id } => {
