@@ -10,6 +10,8 @@ const SKIP_DIRS: &[&str] = &[
     ".axis",
     "target",
     "node_modules",
+    "dist",
+    ".vite",
     "__pycache__",
     ".venv",
     "venv",
@@ -46,6 +48,9 @@ pub fn capture_workspace_snapshot(root: &Path) -> Result<WorkspaceSnapshot> {
             continue;
         };
         let rel_str = rel.to_string_lossy().replace('\\', "/");
+        if rel_str.ends_with(".tsbuildinfo") {
+            continue;
+        }
         if let Ok(bytes) = std::fs::read(entry.path()) {
             file_hashes.insert(rel_str, sha256_bytes(&bytes));
         }
