@@ -1,9 +1,9 @@
 ---
 name: axis
-description: Graph-guided, requirement-traceable, visually verified coding-agent execution system (V2.1). Use when planning, designing, implementing, verifying (including 12-dimension visual critique and bounded refinement loops), recovering, or auditing software projects under traceable requirements, design quality contracts, strict scope bounds, and fresh evidence gates.
+description: Graph-guided, requirement-traceable, visually verified coding-agent execution system with UI Design Intelligence (V0.3.0). Use when planning, designing, implementing, verifying (including 12-dimension visual critique and bounded refinement loops), recovering, or auditing software projects, and whenever building or improving frontend interfaces that must look deliberately designed rather than generically AI-generated.
 ---
 
-# AXIS V2.1 — Frontend Intelligence, Layered Execution & Visual Refinement
+# AXIS V0.3.0 — UI Design Intelligence, Layered Execution & Visual Refinement
 
 AXIS separates **host LLM reasoning and editing** from **deterministic runtime authority** (`axis` CLI + SQLite graph/architecture/evidence ledger). Never confuse file edits (`COMPLETED`) with fresh verified completion (`VERIFIED`), and never confuse initial compilation with visual quality.
 
