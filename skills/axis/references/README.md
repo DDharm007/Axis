@@ -60,3 +60,13 @@ This directory holds the on-demand knowledge loaded by the AXIS skill. `SKILL.md
 5. Load category guidance from `product-ui-patterns.md` for the matching product type.
 6. Load `micro-interactions.md`, `responsive-design.md`, and `accessibility.md` for any interactive product.
 7. Run `visual-quality-checklist.md` after rendering and before claiming completion.
+
+## Validating This Library
+
+After editing `SKILL.md` or any reference, run:
+
+```bash
+node scripts/validate_skill.mjs
+```
+
+It checks frontmatter, resolves every cited reference, flags orphan files, and enforces each design-language section contract (philosophy, typography, color, layout, surfaces, components, interaction, motion, responsive, accessibility, mistakes, checklist).
