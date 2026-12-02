@@ -70,7 +70,7 @@ axis verify --repo . -- cargo test
 axis audit --repo .
 ```
 
-See [docs/QUICKSTART.md](docs/QUICKSTART.md), [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md), [docs/GRAPH_MODEL.md](docs/GRAPH_MODEL.md), and [docs/HOST_COMPATIBILITY.md](docs/HOST_COMPATIBILITY.md) for complete usage guides.
+See [docs/QUICKSTART.md](docs/QUICKSTART.md), [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md), [docs/GRAPH_MODEL.md](docs/GRAPH_MODEL.md), and [docs/HOST_COMPATIBILITY.md](docs/HOST_COMPATIBILITY.md) for complete usage guides. For frontend work, start with [docs/UI_DESIGN_INTELLIGENCE.md](docs/UI_DESIGN_INTELLIGENCE.md) and the [skill reference index](skills/axis/references/README.md); V0.3.0 changes are summarized in the [release notes](docs/RELEASE_NOTES_V0_3_0.md).
 
 ## Verification & Benchmark Summary (`v0.1.0`)
 
