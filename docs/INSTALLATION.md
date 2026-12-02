@@ -36,6 +36,17 @@ Ensure `axis` is on your `PATH`, then configure the desired host adapter:
 - **Claude Code**: Copy `adapters/claude-code/CLAUDE.md` to repo root, merge `adapters/claude-code/settings.json` into `.claude/settings.json`, and copy `adapters/claude-code/skills/axis/` to `.claude/skills/axis/`.
 - **Cursor**: Copy `adapters/cursor/axis.mdc` to `.cursor/rules/axis.mdc` and `adapters/cursor/hooks.json` to `.cursor/hooks.json`.
 
+## Skill Reference Validation (Optional)
+
+The AXIS skill ships an on-demand UI Design Intelligence reference library under `skills/axis/references/`. Validate its structure (frontmatter, reference resolution, orphan detection, and per-language section contracts) with Node.js 18+:
+
+```bash
+node scripts/validate_skill.mjs
+# Exit 0 = valid
+```
+
+No `npm install` is required — the validator uses only Node built-ins.
+
 ## Persistent Data & External Anchors
 
 - Workspace state lives under `<repo>/.axis/` (`axis.db` SQLite WAL database, `config.json`, `runs/<run_id>/evidence.jsonl`).
