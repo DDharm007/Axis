@@ -14,3 +14,11 @@ AXIS maintains five connected graph dimensions sharing stable IDs (`REQ-*`, `NOD
 - `COMPLETED` **never** transitions automatically to `VERIFIED`.
 - `VERIFIED` requires fresh, non-timed-out `PASS` evidence matching the current graph version and live workspace tree SHA-256.
 - Any source mutation or graph evolution demotes `VERIFIED` nodes back to `COMPLETED` until re-verified.
+
+## Shared-ID Discipline
+
+All five dimensions reference the same stable identifiers, so a requirement, its execution nodes, its context, and its evidence stay linked across revisions. This shared-ID design is what lets requirement traceability survive planning changes and graph evolution instead of fragmenting into disconnected records.
+
+## Graph Evolution
+
+Graphs are versioned rather than rewritten in place. Runtime failures can propose validated mutations (`AddPrerequisiteTask`, `InsertValidateNode`, `SplitTask`, `MarkBlocked`, `RequestHumanApproval`, and similar), each recorded as a new graph version. Evolution preserves prompt traceability and invalidates stale downstream evidence, so history is never silently overwritten.

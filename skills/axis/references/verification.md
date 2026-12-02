@@ -17,3 +17,13 @@
 - Workspace tree SHA-256 differs from the latest passing validator snapshot
 - Any `FailureRecord` remains unresolved without a valid `RetryDelta`
 - Any requirement conflict remains unresolved or any requirement is unmapped/blocked/unverified
+
+## Freshness Lifecycle
+
+1. A validator `PASS` records the graph version and the live workspace tree SHA-256.
+2. Any subsequent source edit, scope change, or graph evolution demotes affected `VERIFIED` nodes to `COMPLETED`.
+3. Re-verification must run against the current tree; stale or mismatched evidence never satisfies the gate.
+
+## Honest Reporting
+
+AXIS distinguishes `COMPLETED` (edits made) from `VERIFIED` (fresh matching proof). Reports must not present unverified work as done, and must disclose unavailable hosts or validators rather than claim live behavior that was only unit-tested.
