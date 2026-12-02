@@ -21,6 +21,21 @@ pub fn render_ascii(graph: &UnifiedGraph) -> Result<String> {
         graph.edges.len()
     )
     .ok();
+    if let (Some(intel), Some(arch), Some(design)) = (
+        &graph.intelligence,
+        &graph.architecture,
+        &graph.design_contract,
+    ) {
+        writeln!(
+            out,
+            "  V2 Intelligence: category='{}' | entities={} | routes={} | design_pages={}",
+            intel.application_category,
+            intel.entities.len(),
+            arch.routes.len(),
+            design.pages.len()
+        )
+        .ok();
+    }
     writeln!(out, "\n[Execution Order]").ok();
     for nid in topological_execution_order(graph)? {
         if let Some(node) = graph.execution_nodes.get(&nid) {

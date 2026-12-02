@@ -168,3 +168,95 @@ fn rejects_cycle_and_unverified_state_invariant() {
     let err2 = validate_graph(&graph).expect_err("must reject VERIFIED without fresh evidence");
     assert!(matches!(err2, AxisError::VerificationGateFailed { .. }));
 }
+
+#[test]
+fn synthesizes_v2_architecture_design_contract_and_adapts_by_domain() {
+    use axis_core::{RequirementOrigin, VerifId};
+
+    let dir = TempDir::new().unwrap();
+    std::fs::write(
+        dir.path().join("package.json"),
+        r#"{"name":"orbit","scripts":{"build":"vite build"}}"#,
+    )
+    .unwrap();
+    std::fs::create_dir_all(dir.path().join("src")).unwrap();
+    std::fs::write(dir.path().join("src/main.tsx"), "").unwrap();
+
+    let repo_profile = inspect_repository(dir.path()).unwrap();
+    let orbit_prompt = "Build ORBIT, a polished SaaS engineering operations platform using React, TypeScript, and Vite, with a command center, workspaces, projects, Kanban boards, task table, roadmap, team workload, analytics, global search, and settings, tested in a real browser.";
+    let analysis = analyze_prompt(RunId::new("RUN-V2-UI"), orbit_prompt, "test").unwrap();
+    let graph = compile_unified_graph(CompileInput {
+        run_id: RunId::new("RUN-V2-UI"),
+        analysis: &analysis,
+        repo_profile: &repo_profile,
+        planning: &sample_decision(),
+        mode: ExecutionMode::Implement,
+        allowed_scope: vec!["src/".into()],
+        forbidden_scope: vec![],
+        max_retries: 3,
+    })
+    .unwrap();
+
+    let arch = graph
+        .architecture
+        .as_ref()
+        .expect("architecture synthesized");
+    let design = graph
+        .design_contract
+        .as_ref()
+        .expect("design contract synthesized");
+    let intel = graph
+        .intelligence
+        .as_ref()
+        .expect("intelligence synthesized");
+
+    assert!(
+        design.pages.len() >= 8,
+        "expected >= 8 pages for ORBIT, got {}",
+        design.pages.len()
+    );
+    assert!(arch.routes.iter().any(|r| r.path == "/board"));
+    assert!(arch.routes.iter().any(|r| r.path == "/roadmap"));
+    assert!(arch.routes.iter().any(|r| r.path == "/analytics"));
+    assert!(!design.inferred_decisions.is_empty());
+    assert!(intel
+        .classifications
+        .values()
+        .any(|c| c.origin == RequirementOrigin::Explicit));
+    assert!(graph
+        .verification_nodes
+        .contains_key(&VerifId::new("VERIF-BROWSER")));
+    assert!(graph
+        .verification_nodes
+        .contains_key(&VerifId::new("VERIF-VISUAL")));
+
+    // Non-UI Rust CLI domain adapts without generating fake web pages or browser gates.
+    let cli_dir = TempDir::new().unwrap();
+    std::fs::write(
+        cli_dir.path().join("Cargo.toml"),
+        "[package]\nname=\"cli\"\nversion=\"0.1.0\"\n",
+    )
+    .unwrap();
+    let cli_repo = inspect_repository(cli_dir.path()).unwrap();
+    let cli_analysis = analyze_prompt(
+        RunId::new("RUN-V2-CLI"),
+        "Add JSON output flag to `inspect` CLI subcommand.",
+        "test",
+    )
+    .unwrap();
+    let cli_graph = compile_unified_graph(CompileInput {
+        run_id: RunId::new("RUN-V2-CLI"),
+        analysis: &cli_analysis,
+        repo_profile: &cli_repo,
+        planning: &sample_decision(),
+        mode: ExecutionMode::Implement,
+        allowed_scope: vec![],
+        forbidden_scope: vec![],
+        max_retries: 2,
+    })
+    .unwrap();
+    assert!(cli_graph.design_contract.as_ref().unwrap().pages.is_empty());
+    assert!(!cli_graph
+        .verification_nodes
+        .contains_key(&VerifId::new("VERIF-BROWSER")));
+}

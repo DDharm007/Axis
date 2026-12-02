@@ -1,3 +1,4 @@
+use crate::architecture::synthesize_architecture_and_design;
 use crate::validator::validate_graph;
 use axis_core::{
     EdgeRelation, ExecutionMode, ExecutionNode, GraphDimension, GraphEdge, NodeId, NodeKind,
@@ -5,7 +6,7 @@ use axis_core::{
     UnifiedGraph, VerifId, VerificationMethod, VerificationNode,
 };
 use axis_repo::{build_context_graph, RepositoryProfile};
-use axis_requirements::{verify_zero_silent_drops, PromptAnalysis};
+use axis_requirements::{analyze_prompt_intelligence, verify_zero_silent_drops, PromptAnalysis};
 use chrono::Utc;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -526,6 +527,64 @@ pub fn compile_unified_graph(input: CompileInput<'_>) -> Result<UnifiedGraph> {
         cond_scope.clone()
     };
 
+    let req_ids_ordered: Vec<ReqId> = requirements.keys().cloned().collect();
+    let intelligence = analyze_prompt_intelligence(input.analysis);
+    let (architecture, design_contract) =
+        synthesize_architecture_and_design(input.analysis, &intelligence, input.repo_profile);
+
+    // Register V2 browser/visual verification nodes when the DesignContract specifies multi-page UI contracts.
+    let mut browser_verif_ids: Vec<VerifId> = Vec::new();
+    if !design_contract.pages.is_empty() {
+        let vid_browser = VerifId::new("VERIF-BROWSER");
+        verification_nodes.insert(
+            vid_browser.clone(),
+            VerificationNode {
+                id: vid_browser.clone(),
+                title: format!(
+                    "Independent browser functional & depth check ({} pages)",
+                    design_contract.pages.len()
+                ),
+                method: VerificationMethod::BrowserFunctional,
+                command_argv: Vec::new(),
+                required: design_contract.pages.len() >= 3
+                    || input
+                        .analysis
+                        .prompt
+                        .raw_text
+                        .to_ascii_lowercase()
+                        .contains("browser"),
+                req_ids: req_ids_ordered.clone(),
+                execution_node_ids: Vec::new(),
+                latest_evidence_id: None,
+                freshness: axis_core::EvidenceFreshness::Missing,
+            },
+        );
+        browser_verif_ids.push(vid_browser);
+
+        let vid_visual = VerifId::new("VERIF-VISUAL");
+        verification_nodes.insert(
+            vid_visual.clone(),
+            VerificationNode {
+                id: vid_visual.clone(),
+                title: "Responsive layout, asset health & visual screenshot check".into(),
+                method: VerificationMethod::VisualAudit,
+                command_argv: Vec::new(),
+                required: design_contract.pages.len() >= 3
+                    || input
+                        .analysis
+                        .prompt
+                        .raw_text
+                        .to_ascii_lowercase()
+                        .contains("browser"),
+                req_ids: req_ids_ordered.clone(),
+                execution_node_ids: Vec::new(),
+                latest_evidence_id: None,
+                freshness: axis_core::EvidenceFreshness::Missing,
+            },
+        );
+        browser_verif_ids.push(vid_visual);
+    }
+
     let retry_anchor = NodeId::new("NODE-RETRY-POLICY");
     execution_nodes.insert(
         retry_anchor.clone(),
@@ -552,6 +611,9 @@ pub fn compile_unified_graph(input: CompileInput<'_>) -> Result<UnifiedGraph> {
         "Diagnostic gate inspects merged/validated execution",
     );
 
+    let mut audit_verif_ids = primary_verif_ids;
+    audit_verif_ids.extend(browser_verif_ids.iter().cloned());
+
     let final_audit = NodeId::new("NODE-FINAL-AUDIT");
     execution_nodes.insert(
         final_audit.clone(),
@@ -559,11 +621,11 @@ pub fn compile_unified_graph(input: CompileInput<'_>) -> Result<UnifiedGraph> {
             id: final_audit.clone(),
             kind: NodeKind::FinalAudit,
             state: NodeState::Pending,
-            title: "Final requirement coverage and fresh-evidence completion audit".into(),
+            title: "Final requirement coverage, page depth and fresh-evidence completion audit".into(),
             description: "Blocks completion until all requirements are mapped, implemented, and backed by fresh evidence.".into(),
             req_ids: req_ids_ordered,
             context_ids: Vec::new(),
-            verification_ids: primary_verif_ids,
+            verification_ids: audit_verif_ids,
             allowed_scope: Vec::new(),
             forbidden_scope: derived_forbidden,
             retry_count: 0,
@@ -589,9 +651,9 @@ pub fn compile_unified_graph(input: CompileInput<'_>) -> Result<UnifiedGraph> {
         edges,
         conflicts: input.analysis.conflicts.clone(),
         ambiguities: input.analysis.ambiguities.clone(),
-        intelligence: None,
-        architecture: None,
-        design_contract: None,
+        intelligence: Some(intelligence),
+        architecture: Some(architecture),
+        design_contract: Some(design_contract),
         browser_verification: None,
     };
 
