@@ -1,0 +1,205 @@
+{
+  "arm": "arm-c-axis",
+  "baseUrl": "http://127.0.0.1:7803",
+  "generatedAt": "2026-12-02T07:17:23.790Z",
+  "routes": {
+    "command": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 8,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.84,
+        "contrastChecked": 102
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 8,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.84,
+        "contrastChecked": 100
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 0,
+        "svgCount": 8,
+        "interactive": 17,
+        "lowContrast": 0,
+        "minContrast": 5.84,
+        "contrastChecked": 97
+      }
+    },
+    "projects": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 3.4,
+        "svgCount": 4,
+        "interactive": 22,
+        "lowContrast": 0,
+        "minContrast": 5.63,
+        "contrastChecked": 104
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 4,
+        "interactive": 22,
+        "lowContrast": 0,
+        "minContrast": 5.63,
+        "contrastChecked": 102
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 4,
+        "interactive": 22,
+        "lowContrast": 0,
+        "minContrast": 5.63,
+        "contrastChecked": 89
+      }
+    },
+    "tasks": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 3.4,
+        "svgCount": 0,
+        "interactive": 36,
+        "lowContrast": 0,
+        "minContrast": 5.18,
+        "contrastChecked": 108
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 0,
+        "interactive": 36,
+        "lowContrast": 0,
+        "minContrast": 5.18,
+        "contrastChecked": 106
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 0,
+        "interactive": 36,
+        "lowContrast": 0,
+        "minContrast": 5.18,
+        "contrastChecked": 101
+      }
+    },
+    "team": {
+      "desktop": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 3.4,
+        "svgCount": 0,
+        "interactive": 32,
+        "lowContrast": 0,
+        "minContrast": 6.24,
+        "contrastChecked": 106
+      },
+      "tablet": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 0,
+        "interactive": 32,
+        "lowContrast": 0,
+        "minContrast": 6.24,
+        "contrastChecked": 104
+      },
+      "mobile": {
+        "overflow": 0,
+        "fonts": [
+          "\"Segoe UI\"",
+          "Bahnschrift",
+          "\"Cascadia Mono\""
+        ],
+        "h1BodyRatio": 2.8,
+        "svgCount": 0,
+        "interactive": 32,
+        "lowContrast": 0,
+        "minContrast": 6.24,
+        "contrastChecked": 99
+      }
+    }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "functional": {
+    "create": true,
+    "search": true,
+    "statusChange": true,
+    "delete": true,
+    "persist": true
+  },
+  "summary": {
+    "maxOverflowPx": 0,
+    "totalLowContrastNodes": 0,
+    "lowestContrast": 5.18,
+    "bestH1BodyRatio": 3.4,
+    "fontFamilies": [
+      "\"Segoe UI\"",
+      "\"Cascadia Mono\"",
+      "Bahnschrift"
+    ],
+    "fontFamilyCount": 3,
+    "maxSvgPerView": 8,
+    "consoleErrorCount": 0,
+    "requestFailureCount": 0,
+    "functionalPasses": 5
+  }
+}
