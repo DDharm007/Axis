@@ -54,6 +54,8 @@ When a task involves designing or implementing a frontend, follow [references/im
 
 These references guide the host coding agent's design decisions inside the user's real project; they never override explicit user style requests or the project's existing design system. When the AXIS runtime is active, the 12 dimensions inspected by `axis verify-visual` are the same dimensions detailed in the visual-quality checklist — treat non-passing critique findings as real defects to fix, not cosmetic suggestions.
 
+**Scope:** This is design guidance for the host agent working inside the user's own project, framework, and dependencies. AXIS does not ship a standalone UI builder, a design editor, or a new autonomous agent, and it must not replace a working design system wholesale.
+
 ## Detailed References
 
 - Lifecycle & planning modes (`DIRECT` / `COMPACT` / `DEEP` / `REPLAN`): [references/lifecycle.md](references/lifecycle.md)
