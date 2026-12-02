@@ -105,6 +105,10 @@ fn coverage_report_tracks_unmapped_implemented_and_verified() {
         edges: Vec::new(),
         conflicts: analysis.conflicts.clone(),
         ambiguities: analysis.ambiguities.clone(),
+        intelligence: None,
+        architecture: None,
+        design_contract: None,
+        browser_verification: None,
     };
     for mut req in analysis.requirements.clone() {
         if req.id == ReqId::new("REQ-001") {

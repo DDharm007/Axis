@@ -73,6 +73,10 @@ impl RuntimeEngine {
             edges: Vec::new(),
             conflicts: Vec::new(),
             ambiguities: Vec::new(),
+            intelligence: None,
+            architecture: None,
+            design_contract: None,
+            browser_verification: None,
         };
         self.store
             .save_graph_snapshot(&initial_graph, None, "initial empty run graph")

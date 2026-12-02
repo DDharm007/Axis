@@ -589,6 +589,10 @@ pub fn compile_unified_graph(input: CompileInput<'_>) -> Result<UnifiedGraph> {
         edges,
         conflicts: input.analysis.conflicts.clone(),
         ambiguities: input.analysis.ambiguities.clone(),
+        intelligence: None,
+        architecture: None,
+        design_contract: None,
+        browser_verification: None,
     };
 
     verify_zero_silent_drops(&input.analysis.requirements, &graph)?;

@@ -1,5 +1,8 @@
 use crate::ids::{CheckpointId, ContextId, EvidenceId, NodeId, ReqId, RunId, VerifId};
 use crate::lifecycle::{ExecutionMode, LifecyclePhase, NodeKind, NodeState, PlanningMode};
+use crate::v2::{
+    ApplicationArchitecture, BrowserVerificationReport, DesignContract, PromptIntelligenceProfile,
+};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -158,6 +161,9 @@ pub enum VerificationMethod {
     CompilerCheck,
     Linter,
     StaticAnalysis,
+    BrowserFunctional,
+    VisualAudit,
+    DepthCheck,
     CustomCommand,
     StructuralInvariant,
     ManualAudit,
@@ -213,6 +219,14 @@ pub struct UnifiedGraph {
     pub edges: Vec<GraphEdge>,
     pub conflicts: Vec<ConflictItem>,
     pub ambiguities: Vec<AmbiguityFlag>,
+    #[serde(default)]
+    pub intelligence: Option<PromptIntelligenceProfile>,
+    #[serde(default)]
+    pub architecture: Option<ApplicationArchitecture>,
+    #[serde(default)]
+    pub design_contract: Option<DesignContract>,
+    #[serde(default)]
+    pub browser_verification: Option<BrowserVerificationReport>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
