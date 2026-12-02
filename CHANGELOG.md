@@ -4,6 +4,24 @@ All notable changes to AXIS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-02
+
+### Added
+- **Final Design Quality Checklist (`skills/axis/references/design-quality-checklist.md`)**: Eight pre-completion gates — DESIGN, TYPOGRAPHY, LAYOUT, COMPONENTS, RESPONSIVENESS, FUNCTIONALITY, ACCESSIBILITY, FINAL QUALITY — with explicit evidence requirements, closing the gap where "captured" was mistaken for "inspected".
+- **V0.5 six-category benchmark (`benchmark/v0.5/`, `docs/benchmark/v0.5/`)**: Generalized harness and shared prompt contract across developer platform, operations dashboard, marketplace, creative app, editorial site and analytics product; three arms (one-pass, measured-looping, AXIS V0.5.0) built in isolated workspaces with four viewports (1440×1000, 768×1024, 390×844, 320×640), genuine screenshots, per-app `metrics.json`, design briefs and inspection logs.
+- **Published V0.5 results (`docs/benchmark/v0.5/README.md`)**: Per-app A/B/C tables, metric definitions, supported/unsupported claims, evidence index and honest limitations. Arm C reaches 0 undersized touch targets in all six apps (vs 2–83), the best contrast floor in five of six, and a larger type-scale ratio in four of six. Overflow saturated at 0 across all arms and is presented as such, not as a win.
+- **Root-cause report (`docs/V0_5_ROOT_CAUSE_REPORT.md`)**: V0.4 skill audit that motivated each reference change.
+
+### Changed
+- **Skill references (`skills/axis`)**: `typography`, `responsive-design`, `component-design`, `implementation-workflow`, `page-composition-recipes`, `quality-budgets` and `visual-verification` were refined for per-category composition, mobile-first structures, 44×44 budgets, the 320 px check, and a verify-then-correct loop; added `interaction-and-accessibility`. `SKILL.md` declares the UI mode complete and future work maintenance-only.
+- **Validation (`scripts/validate_skill.mjs`)**: Extended structural checks for the new reference contract.
+- **README**: Added the "AXIS V0.5.0 — Final UI Design Skill Refinement" section with skill changes, lessons, six-app three-arm tables and genuine desktop/mobile captures; V3 and V2.1 results retained as history.
+- **Version**: Workspace bumped to `0.5.0` (`Cargo.toml`, `Cargo.lock`).
+
+### Validation
+- All V0.5 numbers come from `benchmark/v0.5/capture.mjs` runs against served builds; every screenshot was inspected and corrective edits re-captured. No results are hand-written and no captures were manipulated.
+- Regression gates: `node scripts/validate_skill.mjs`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`.
+
 ## [0.4.0] - 2026-12-02
 
 ### Added

@@ -15,14 +15,17 @@ Start here for AXIS usage, architecture, and the UI Design Intelligence skill la
 - [Security Model](SECURITY_MODEL.md) — quote-aware shell/scope guards and redaction.
 - [Host Compatibility](HOST_COMPATIBILITY.md) — per-host enforcement matrix.
 - [V2.1 Root-Cause Report](V2_1_ROOT_CAUSE_REPORT.md) — visual-quality investigation.
+- [V0.5 Root-Cause Report](V0_5_ROOT_CAUSE_REPORT.md) — skill audit behind V0.5.0.
 
-## UI Design Intelligence (V0.3.0)
+## UI Design Intelligence (V0.5.0)
 - [UI Design Intelligence guide](UI_DESIGN_INTELLIGENCE.md) — languages, selection, adaptation, validation status.
 - [Skill reference index](../skills/axis/references/README.md) — the on-demand reference library.
 - [Release notes V0.3.0](RELEASE_NOTES_V0_3_0.md).
 - [Release notes V0.4.0](RELEASE_NOTES_V0_4_0.md) — V3 three-arm benchmark results.
+- [Release notes V0.5.0](RELEASE_NOTES_V0_5_0.md) — final skill refinement and six-category benchmark.
 
 ## Benchmarks
+- [V0.5 Six-Category Benchmark](benchmark/v0.5/README.md) — three arms × six product categories, four viewports, genuine captures.
 - [V3 Three-Arm Benchmark](benchmark/v3/README.md) — prompt-only vs. looping vs. looping + AXIS, with real screenshots and metrics.
 - [V2.1 Report](benchmark/v2.1/REPORT.md)
 - [Comparative Benchmark](benchmark/COMPARATIVE_BENCHMARK.md)

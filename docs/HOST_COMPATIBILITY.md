@@ -18,3 +18,8 @@ AXIS distinguishes **deterministic runtime guarantees** inside `.axis/` and `axi
 - **TESTED (fixture JSON)**: Exercised directly against `axis hook --host <host>` using host-documented stdin/stdout JSON payloads and exit codes (`0` / `2`).
 - **PARTIAL**: Supported with documented scope limits or unexercised GUI/host loop surfaces.
 - **NOT VERIFIED**: External host binary not available in the local test environment; adapters align with documented schemas without claiming live host runs.
+
+## UI Mode Status (V0.5.0)
+
+The UI Design Intelligence mode is complete as of V0.5.0 and is **maintenance-only** afterwards. In every host, the final design-quality checklist and the verify-then-correct protocol are delivered as skill/rule guidance (advisory), while `axis verify-visual` and the completion audit remain the deterministic backend where available. The V0.5 benchmark was captured with system Edge through `benchmark/v0.5/capture.mjs`; it does not claim live GUI runs in Codex or Claude Code.
+
