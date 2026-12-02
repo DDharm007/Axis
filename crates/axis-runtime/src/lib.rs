@@ -10,7 +10,7 @@ pub mod state_machine;
 pub mod store;
 
 pub use doctor::{run_doctor, DoctorReport};
-pub use executor::{ExecutionCoordinator, TaskContract};
+pub use executor::{ExecutionCoordinator, FocusedTaskBrief, TaskContract};
 pub use planner::{select_planning_mode, PlanningDecision, PlanningSignals};
 pub use recovery::{
     classify_failure, observe_and_adapt, FailureDiagnosis, RecoveryOutcome, RuntimeObservation,

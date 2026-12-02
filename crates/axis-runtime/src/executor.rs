@@ -1,8 +1,9 @@
 use crate::scheduler::{node_prerequisites, ready_nodes, refresh_readiness};
 use crate::state_machine::RuntimeEngine;
 use axis_core::{
-    sha256_canonical, AxisError, EvidenceFreshness, ExecutionMode, ExecutionNode,
-    GraphMutationKind, LifecyclePhase, NodeId, NodeKind, NodeState, ReqId, Result, RunId,
+    sha256_canonical, AxisError, ComponentHierarchyItem, DataEntitySpec, EvidenceFreshness,
+    ExecutionMode, ExecutionNode, FrontendIntelligenceProfile, GraphMutationKind, LifecyclePhase,
+    NodeId, NodeKind, NodeState, PageQualityContract, ReqId, Requirement, Result, RunId,
     TransitionPermit, UnifiedGraph, VerifId,
 };
 use chrono::Utc;
@@ -55,6 +56,122 @@ impl TaskContract {
         };
         contract.contract_sha256 = sha256_canonical(&contract)?;
         Ok(contract)
+    }
+}
+
+/// Focused execution brief providing a coding agent only the requirements, page contracts,
+/// component rules, data entities, and acceptance checks needed for one specific node.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FocusedTaskBrief {
+    pub contract: TaskContract,
+    pub upstream_dependencies: Vec<NodeId>,
+    pub linked_requirements: Vec<Requirement>,
+    pub frontend_intelligence: Option<FrontendIntelligenceProfile>,
+    pub relevant_components: Vec<ComponentHierarchyItem>,
+    pub relevant_pages: Vec<PageQualityContract>,
+    pub data_entities: Vec<DataEntitySpec>,
+    pub acceptance_conditions: Vec<String>,
+}
+
+impl FocusedTaskBrief {
+    pub fn build(
+        run_id: &RunId,
+        mode: ExecutionMode,
+        graph: &UnifiedGraph,
+        node: &ExecutionNode,
+    ) -> Result<Self> {
+        let contract = TaskContract::from_node(run_id, mode, graph, node)?;
+        let upstream_dependencies = node_prerequisites(graph, &node.id);
+
+        let linked_requirements: Vec<Requirement> = node
+            .req_ids
+            .iter()
+            .filter_map(|rid| graph.requirements.get(rid).cloned())
+            .collect();
+
+        let relevant_pages: Vec<PageQualityContract> = graph
+            .page_quality_contracts
+            .iter()
+            .filter(|p| {
+                p.implementation_node_id.as_ref() == Some(&node.id)
+                    || p.verification_node_id.as_ref() == Some(&node.id)
+                    || (!node.req_ids.is_empty()
+                        && p.linked_requirements
+                            .iter()
+                            .any(|r| node.req_ids.contains(r)))
+            })
+            .cloned()
+            .collect();
+
+        let nid_str = node.id.as_str();
+        let needed_comp_ids: Vec<String> = relevant_pages
+            .iter()
+            .flat_map(|p| p.component_requirements.iter().cloned())
+            .collect();
+
+        let relevant_components: Vec<ComponentHierarchyItem> = graph
+            .component_hierarchy
+            .as_ref()
+            .map(|h| {
+                h.layers_ordered
+                    .iter()
+                    .filter(|c| {
+                        (nid_str == "NODE-DESIGN-TOKENS" && c.id == "COMP-TOKENS")
+                            || (nid_str == "NODE-COMP-SHELL" && c.id == "COMP-SHELL")
+                            || (nid_str == "NODE-COMP-PRIMITIVES" && c.id == "COMP-PRIMITIVES")
+                            || (nid_str == "NODE-COMP-CHARTS" && c.id == "COMP-CHARTS")
+                            || needed_comp_ids.contains(&c.id)
+                            || nid_str == "NODE-CRITIQUE-VISUAL"
+                    })
+                    .cloned()
+                    .collect()
+            })
+            .unwrap_or_default();
+
+        let include_fe_profile = !relevant_pages.is_empty()
+            || !relevant_components.is_empty()
+            || nid_str.starts_with("NODE-DESIGN")
+            || nid_str.starts_with("NODE-COMP")
+            || nid_str.starts_with("NODE-PAGE")
+            || nid_str == "NODE-CRITIQUE-VISUAL";
+
+        let frontend_intelligence = if include_fe_profile {
+            graph.frontend_intelligence.clone()
+        } else {
+            None
+        };
+
+        let data_entities = graph
+            .architecture
+            .as_ref()
+            .map(|a| a.data_model.clone())
+            .unwrap_or_default();
+
+        let mut acceptance_conditions = Vec::new();
+        for page in &relevant_pages {
+            acceptance_conditions.extend(page.acceptance_conditions.clone());
+        }
+        for comp in &relevant_components {
+            for anti in &comp.prohibited_antipatterns {
+                acceptance_conditions.push(format!("Avoid anti-pattern [{}]: {}", comp.id, anti));
+            }
+        }
+        for req in &linked_requirements {
+            acceptance_conditions.push(format!("{} ({}): {}", req.id, req.title, req.text));
+        }
+        acceptance_conditions.sort();
+        acceptance_conditions.dedup();
+
+        Ok(Self {
+            contract,
+            upstream_dependencies,
+            linked_requirements,
+            frontend_intelligence,
+            relevant_components,
+            relevant_pages,
+            data_entities,
+            acceptance_conditions,
+        })
     }
 }
 
@@ -458,5 +575,36 @@ impl ExecutionCoordinator {
             .await?;
 
         Ok((running_ids, newly_ready))
+    }
+
+    /// Build a focused execution brief for a single node (or all currently READY nodes).
+    pub async fn focused_briefs(
+        &self,
+        run_id: &RunId,
+        node_id: Option<&NodeId>,
+        all_ready: bool,
+    ) -> Result<Vec<FocusedTaskBrief>> {
+        let run = self.runtime.store.get_run(run_id).await?;
+        let mut graph = self.runtime.store.get_graph_snapshot(run_id, None).await?;
+        refresh_readiness(&mut graph);
+
+        let target_ids: Vec<NodeId> = if all_ready {
+            ready_nodes(&graph)
+        } else if let Some(nid) = node_id {
+            if !graph.execution_nodes.contains_key(nid) {
+                return Err(AxisError::NotFound(format!("node {}", nid)));
+            }
+            vec![nid.clone()]
+        } else {
+            ready_nodes(&graph).into_iter().take(1).collect()
+        };
+
+        let mut briefs = Vec::new();
+        for nid in target_ids {
+            if let Some(node) = graph.execution_nodes.get(&nid) {
+                briefs.push(FocusedTaskBrief::build(&run.id, run.mode, &graph, node)?);
+            }
+        }
+        Ok(briefs)
     }
 }

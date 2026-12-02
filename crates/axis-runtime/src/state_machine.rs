@@ -77,6 +77,10 @@ impl RuntimeEngine {
             architecture: None,
             design_contract: None,
             browser_verification: None,
+            frontend_intelligence: None,
+            component_hierarchy: None,
+            page_quality_contracts: Vec::new(),
+            visual_critique: None,
         };
         self.store
             .save_graph_snapshot(&initial_graph, None, "initial empty run graph")

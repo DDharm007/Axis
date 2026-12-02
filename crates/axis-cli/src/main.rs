@@ -262,7 +262,7 @@ enum Commands {
         #[arg(long, default_value = "Approved by operator")]
         note: String,
     },
-    /// Inspect or export the synthesized V2 Application Architecture, Entities, and Design Contract
+    /// Inspect or export the synthesized V2/V2.1 Frontend Intelligence, Component Hierarchy, and Design Contracts
     Architecture {
         #[arg(long, default_value = ".")]
         repo: PathBuf,
@@ -366,6 +366,17 @@ enum TaskCommands {
         summary: String,
         #[arg(long)]
         changed: Vec<String>,
+    },
+    /// Emit a focused execution brief (relevant requirements, page contract, components, acceptance rules)
+    Brief {
+        #[arg(long, default_value = ".")]
+        repo: PathBuf,
+        #[arg(long)]
+        run_id: Option<String>,
+        #[arg(long)]
+        node_id: Option<String>,
+        #[arg(long)]
+        all_ready: bool,
     },
 }
 
@@ -933,6 +944,51 @@ async fn main() -> Result<()> {
                             "Completed {} (state=COMPLETED; awaiting verification). Newly ready: {:?}",
                             nid, newly_ready
                         );
+                    }
+                }
+            }
+            TaskCommands::Brief {
+                repo,
+                run_id,
+                node_id,
+                all_ready,
+            } => {
+                let abs = resolve_repo(repo);
+                let config = AxisConfig::load_or_default(&abs)?;
+                let store = AxisStore::open(&config).await?;
+                let run = match run_id {
+                    Some(id) => store.get_run(&RunId::new(id)).await?,
+                    None => store
+                        .get_latest_run()
+                        .await?
+                        .context("no runs recorded in this workspace")?,
+                };
+                let coord = ExecutionCoordinator::new(RuntimeEngine::new(config, store));
+                let target_nid = node_id.map(NodeId::new);
+                let briefs = coord
+                    .focused_briefs(&run.id, target_nid.as_ref(), all_ready)
+                    .await?;
+                if cli.json {
+                    println!("{}", serde_json::to_string_pretty(&briefs)?);
+                } else if briefs.is_empty() {
+                    println!("No matching or ready tasks for focused brief.");
+                } else {
+                    for b in &briefs {
+                        println!(
+                            "[{}] {} | reqs={} pages={} components={} acceptance={}",
+                            b.contract.node_id,
+                            b.contract.title,
+                            b.linked_requirements.len(),
+                            b.relevant_pages.len(),
+                            b.relevant_components.len(),
+                            b.acceptance_conditions.len()
+                        );
+                        for p in &b.relevant_pages {
+                            println!("  Page {} ({}): primary='{}'", p.page_id, p.route, p.primary_action);
+                        }
+                        for c in &b.relevant_components {
+                            println!("  Component {} ({:?}): {}", c.id, c.layer, c.responsibility);
+                        }
                     }
                 }
             }
@@ -1533,8 +1589,11 @@ async fn main() -> Result<()> {
                 "run_id": run.id,
                 "graph_version": graph.version,
                 "intelligence": graph.intelligence,
+                "frontend_intelligence": graph.frontend_intelligence,
                 "architecture": graph.architecture,
+                "component_hierarchy": graph.component_hierarchy,
                 "design_contract": graph.design_contract,
+                "page_quality_contracts": graph.page_quality_contracts,
             });
             if let Some(out_path) = out {
                 if let Some(parent) = out_path.parent() {

@@ -259,4 +259,105 @@ fn synthesizes_v2_architecture_design_contract_and_adapts_by_domain() {
     assert!(!cli_graph
         .verification_nodes
         .contains_key(&VerifId::new("VERIF-BROWSER")));
+    assert_eq!(
+        cli_graph.frontend_intelligence.as_ref().unwrap().category,
+        axis_core::FrontendCategory::NonUiSystem
+    );
+    assert!(!cli_graph
+        .execution_nodes
+        .contains_key(&NodeId::new("NODE-DESIGN-TOKENS")));
+}
+
+#[test]
+fn v2_1_synthesizes_layered_frontend_graph_and_page_quality_contracts() {
+    let dir = TempDir::new().unwrap();
+    std::fs::create_dir_all(dir.path().join("src")).unwrap();
+    std::fs::write(
+        dir.path().join("package.json"),
+        r#"{"name":"orbit","dependencies":{"react":"18.3.0","vite":"5.0.0"}}"#,
+    )
+    .unwrap();
+    let repo = inspect_repository(dir.path()).unwrap();
+
+    let ops_analysis = analyze_prompt(
+        RunId::new("RUN-V21-OPS"),
+        "Build a modern responsive engineering project management web application with Command Center, Projects, Kanban board, Task table, Roadmap, Team workload, Analytics, and Settings.",
+        "test",
+    )
+    .unwrap();
+    let ops_graph = compile_unified_graph(CompileInput {
+        run_id: RunId::new("RUN-V21-OPS"),
+        analysis: &ops_analysis,
+        repo_profile: &repo,
+        planning: &sample_decision(),
+        mode: ExecutionMode::Implement,
+        allowed_scope: vec!["src/".into()],
+        forbidden_scope: vec![],
+        max_retries: 3,
+    })
+    .unwrap();
+
+    assert_eq!(
+        ops_graph.frontend_intelligence.as_ref().unwrap().category,
+        axis_core::FrontendCategory::EngineeringOps
+    );
+    assert!(ops_graph.component_hierarchy.is_some());
+    assert!(!ops_graph.page_quality_contracts.is_empty());
+    assert!(ops_graph
+        .execution_nodes
+        .contains_key(&NodeId::new("NODE-DESIGN-TOKENS")));
+    assert!(ops_graph
+        .execution_nodes
+        .contains_key(&NodeId::new("NODE-COMP-SHELL")));
+    assert!(ops_graph
+        .execution_nodes
+        .contains_key(&NodeId::new("NODE-COMP-CHARTS")));
+    assert!(ops_graph
+        .execution_nodes
+        .contains_key(&NodeId::new("NODE-CRITIQUE-VISUAL")));
+    for p in &ops_graph.page_quality_contracts {
+        assert!(!p.primary_action.is_empty());
+        assert!(p.implementation_node_id.is_some());
+        assert_eq!(
+            p.verification_node_id,
+            Some(NodeId::new("NODE-CRITIQUE-VISUAL"))
+        );
+    }
+    let report = validate_graph(&ops_graph).unwrap();
+    assert!(report.valid);
+    let pos = |id: &str| {
+        report
+            .topological_order
+            .iter()
+            .position(|n| n.as_str() == id)
+            .unwrap()
+    };
+    assert!(pos("NODE-DESIGN-TOKENS") < pos("NODE-COMP-SHELL"));
+    assert!(pos("NODE-DESIGN-TOKENS") < pos("NODE-COMP-PRIMITIVES"));
+    assert!(pos("NODE-COMP-PRIMITIVES") < pos("NODE-COMP-CHARTS"));
+    assert!(pos("NODE-COMP-CHARTS") < pos("NODE-CRITIQUE-VISUAL"));
+    assert!(pos("NODE-CRITIQUE-VISUAL") < pos("NODE-FINAL-AUDIT"));
+
+    // Different product domain (Analytics BI) produces distinct FrontendCategory.
+    let bi_analysis = analyze_prompt(
+        RunId::new("RUN-V21-BI"),
+        "Build a React web application for customer cohort analytics, retention funnels, and revenue telemetry.",
+        "test",
+    )
+    .unwrap();
+    let bi_graph = compile_unified_graph(CompileInput {
+        run_id: RunId::new("RUN-V21-BI"),
+        analysis: &bi_analysis,
+        repo_profile: &repo,
+        planning: &sample_decision(),
+        mode: ExecutionMode::Implement,
+        allowed_scope: vec!["src/".into()],
+        forbidden_scope: vec![],
+        max_retries: 2,
+    })
+    .unwrap();
+    assert_eq!(
+        bi_graph.frontend_intelligence.as_ref().unwrap().category,
+        axis_core::FrontendCategory::AnalyticsBi
+    );
 }

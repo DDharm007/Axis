@@ -117,6 +117,10 @@ async fn dependency_scheduler_enforces_dag_order_and_stale_invalidation() {
         architecture: None,
         design_contract: None,
         browser_verification: None,
+        frontend_intelligence: None,
+        component_hierarchy: None,
+        page_quality_contracts: Vec::new(),
+        visual_critique: None,
     };
     engine
         .store

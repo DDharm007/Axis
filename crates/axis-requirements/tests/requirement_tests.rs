@@ -109,6 +109,10 @@ fn coverage_report_tracks_unmapped_implemented_and_verified() {
         architecture: None,
         design_contract: None,
         browser_verification: None,
+        frontend_intelligence: None,
+        component_hierarchy: None,
+        page_quality_contracts: Vec::new(),
+        visual_critique: None,
     };
     for mut req in analysis.requirements.clone() {
         if req.id == ReqId::new("REQ-001") {

@@ -3,6 +3,9 @@ use crate::lifecycle::{ExecutionMode, LifecyclePhase, NodeKind, NodeState, Plann
 use crate::v2::{
     ApplicationArchitecture, BrowserVerificationReport, DesignContract, PromptIntelligenceProfile,
 };
+use crate::v2_1::{
+    ComponentHierarchySpec, FrontendIntelligenceProfile, PageQualityContract, VisualCritiqueReport,
+};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -227,6 +230,14 @@ pub struct UnifiedGraph {
     pub design_contract: Option<DesignContract>,
     #[serde(default)]
     pub browser_verification: Option<BrowserVerificationReport>,
+    #[serde(default)]
+    pub frontend_intelligence: Option<FrontendIntelligenceProfile>,
+    #[serde(default)]
+    pub component_hierarchy: Option<ComponentHierarchySpec>,
+    #[serde(default)]
+    pub page_quality_contracts: Vec<PageQualityContract>,
+    #[serde(default)]
+    pub visual_critique: Option<VisualCritiqueReport>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]

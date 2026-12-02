@@ -8,6 +8,7 @@ pub mod lifecycle;
 pub mod model;
 pub mod trust;
 pub mod v2;
+pub mod v2_1;
 
 pub use config::{AxisConfig, BudgetProfile};
 pub use error::{AxisError, Result};
@@ -30,4 +31,9 @@ pub use v2::{
     DataEntitySpec, DefectSeverity, DesignContract, PageContract, PageDepthCheckReport,
     PromptIntelligenceProfile, RequirementClassification, RequirementDomainRole, RequirementOrigin,
     RouteSpec, VerificationDefect, VisualCheckReport,
+};
+pub use v2_1::{
+    ComponentHierarchyItem, ComponentHierarchySpec, ComponentLayerKind, FrontendCategory,
+    FrontendIntelligenceProfile, MeasuredPageVisualMetrics, PageQualityContract,
+    RefinementIterationRecord, VisualCritiqueReport, VisualDimension, VisualFinding,
 };
