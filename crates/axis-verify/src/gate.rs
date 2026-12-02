@@ -60,6 +60,24 @@ pub async fn run_completion_audit(
         ));
     }
 
+    if let Some(ref bv) = graph.browser_verification {
+        if bv.tree_snapshot_sha256.as_deref() != Some(current_snapshot.tree_sha256.as_str()) {
+            blockers.push(
+                "browser/visual verification report is stale (workspace modified after browser run)"
+                    .into(),
+            );
+        }
+        if bv.critical_defects > 0 {
+            blockers.push(format!(
+                "{} critical browser/visual defect(s) remain unresolved",
+                bv.critical_defects
+            ));
+        }
+        if !bv.passed {
+            blockers.push("independent browser/visual verification did not pass".into());
+        }
+    }
+
     // Reconcile verification node freshness against latest passing evidence + current workspace snapshot.
     for (vid, vnode) in graph.verification_nodes.iter_mut() {
         let latest_for_v = evidence.iter().rev().find(|e| &e.verif_id == vid);

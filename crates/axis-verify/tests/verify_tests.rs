@@ -321,3 +321,140 @@ async fn unavailable_validator_never_passes() {
     .unwrap();
     assert_eq!(ev.verdict, EvidenceVerdict::Unavailable);
 }
+
+#[tokio::test]
+async fn browser_verification_fails_closed_when_runner_missing_and_invalidates_on_mutation() {
+    use axis_verify::{verify_browser_application, BrowserVerifyRequest};
+
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    std::fs::create_dir_all(root.join("src")).unwrap();
+    std::fs::write(
+        root.join("src/App.tsx"),
+        "export function App() { return null; }\n",
+    )
+    .unwrap();
+
+    let mut config = AxisConfig::for_workspace(root);
+    config.anchor_dir = Some(root.join(".anchors"));
+    let store = AxisStore::open(&config).await.unwrap();
+    let runtime = RuntimeEngine::new(config.clone(), store);
+    let (run, _) = runtime
+        .start_run(
+            "Build dashboard in React.",
+            "test",
+            ExecutionMode::Implement,
+            &PlanningSignals::default(),
+        )
+        .await
+        .unwrap();
+
+    // Missing script must fail closed with Unavailable evidence.
+    let unavail = verify_browser_application(
+        &config,
+        &runtime.store,
+        &BrowserVerifyRequest {
+            run_id: run.id.clone(),
+            url: "http://127.0.0.1:4999".into(),
+            runner_script: root.join("missing_probe.mjs"),
+            node_program: "node".into(),
+            screenshots_dir: root.join("shots"),
+            report_out: root.join("report_missing.json"),
+            timeout_secs: 15,
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        unavail.functional_evidence.verdict,
+        EvidenceVerdict::Unavailable
+    );
+    assert_eq!(
+        unavail.visual_evidence.verdict,
+        EvidenceVerdict::Unavailable
+    );
+    assert!(!unavail.report.passed);
+    assert_eq!(unavail.report.critical_defects, 1);
+
+    // If Node exists, test genuine probe process + audit invalidation on mutation.
+    if std::process::Command::new("node")
+        .arg("--version")
+        .output()
+        .is_ok()
+    {
+        let probe = root.join(".axis").join("test_probe.mjs");
+        std::fs::write(
+            &probe,
+            r#"import fs from 'node:fs';
+const out = process.argv[3];
+fs.writeFileSync(out, JSON.stringify({
+  url: 'http://127.0.0.1:4999',
+  tree_snapshot_sha256: null,
+  pages_checked: [{
+    page_id: 'page-command-center',
+    route: '/',
+    route_exists: true,
+    has_meaningful_content: true,
+    text_length: 250,
+    interactive_controls: 6,
+    horizontal_overflow_px: 0,
+    chart_count: 1,
+    passed: true,
+    notes: []
+  }],
+  viewport_checks: [{
+    viewport_label: 'desktop',
+    width_px: 1440,
+    height_px: 1000,
+    screenshot_path: 'desktop.png',
+    horizontal_overflow_px: 0,
+    console_error_count: 0,
+    failed_asset_count: 0,
+    broken_image_count: 0,
+    passed: true
+  }],
+  console_errors: [],
+  network_failures: [],
+  defects: [],
+  critical_defects: 0,
+  major_defects: 0,
+  passed: true
+}));"#,
+        )
+        .unwrap();
+
+        let ok = verify_browser_application(
+            &config,
+            &runtime.store,
+            &BrowserVerifyRequest {
+                run_id: run.id.clone(),
+                url: "http://127.0.0.1:4999".into(),
+                runner_script: probe,
+                node_program: "node".into(),
+                screenshots_dir: root.join(".axis").join("shots"),
+                report_out: root.join(".axis").join("report_ok.json"),
+                timeout_secs: 15,
+            },
+        )
+        .await
+        .unwrap();
+        assert_eq!(ok.functional_evidence.verdict, EvidenceVerdict::Pass);
+        assert_eq!(ok.visual_evidence.verdict, EvidenceVerdict::Pass);
+        assert!(ok.report.passed);
+
+        // Mutate workspace source -> audit must reject stale browser verification report.
+        std::fs::write(
+            root.join("src/App.tsx"),
+            "export function App() { return 1; }\n",
+        )
+        .unwrap();
+        let audit = run_completion_audit(&config, &runtime.store, &run.id)
+            .await
+            .unwrap();
+        assert!(!audit.passed);
+        assert!(audit
+            .blockers
+            .iter()
+            .any(|b| b.contains("browser/visual verification report is stale")));
+    }
+}

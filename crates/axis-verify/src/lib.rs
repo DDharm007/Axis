@@ -1,12 +1,14 @@
 //! Verification gates, workspace snapshot integrity, hash-linked evidence chains,
 //! external anchors, freshness invalidation, and multi-agent worktree coordination.
 
+pub mod browser;
 pub mod coordinator;
 pub mod gate;
 pub mod ledger;
 pub mod runner;
 pub mod snapshot;
 
+pub use browser::{verify_browser_application, BrowserVerifyOutcome, BrowserVerifyRequest};
 pub use coordinator::{
     acquire_file_lock, check_scope_overlap, create_worktree, delegate_contract, release_run_locks,
     remove_worktree, DelegatedWorkItem,

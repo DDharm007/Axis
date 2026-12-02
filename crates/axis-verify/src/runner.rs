@@ -63,7 +63,27 @@ pub async fn execute_validator(
         .stderr(Stdio::piped())
         .kill_on_drop(true);
 
-    let child = match cmd.spawn() {
+    let spawn_result = match cmd.spawn() {
+        Ok(c) => Ok(c),
+        Err(err) if cfg!(windows) && err.kind() == std::io::ErrorKind::NotFound => {
+            let prog = &req.command_argv[0];
+            if !prog.contains('.') && !prog.contains('\\') && !prog.contains('/') {
+                let mut cmd_win = Command::new(format!("{prog}.cmd"));
+                cmd_win
+                    .args(&req.command_argv[1..])
+                    .current_dir(&cwd)
+                    .stdout(Stdio::piped())
+                    .stderr(Stdio::piped())
+                    .kill_on_drop(true);
+                cmd_win.spawn()
+            } else {
+                Err(err)
+            }
+        }
+        Err(err) => Err(err),
+    };
+
+    let child = match spawn_result {
         Ok(c) => c,
         Err(err) => {
             let rec = EvidenceRecord {
